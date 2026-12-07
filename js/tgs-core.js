@@ -9,6 +9,7 @@
     // ── Тексты интерфейса для новых функций (5 языков) ──
     const UI = {
         en: {
+            q_wa: "Message us on WhatsApp", q_tg: "Message us on Telegram", tp_ask_wa: "Ask on WhatsApp", tp_ask_tg: "Ask on Telegram", tp_wa_text: "Hello! I'm interested in the tour",
             nav_account: "My Account", nav_login: "Sign in",
             tp_where: "Where?", tp_who: "Who?", tp_why: "Why?",
             tp_days: "Days", tp_duration: "Duration", tp_from: "from", tp_price_pp: "Price Per Person",
@@ -28,6 +29,7 @@
             bk_cancel: "Cancel", bk_max_bonus: "up to {p}% of the price can be paid with bonuses"
         },
         ru: {
+            q_wa: "Написать в WhatsApp", q_tg: "Написать в Telegram", tp_ask_wa: "Спросить в WhatsApp", tp_ask_tg: "Спросить в Telegram", tp_wa_text: "Здравствуйте! Меня интересует тур",
             nav_account: "Кабинет", nav_login: "Войти",
             tp_where: "Куда?", tp_who: "Для кого?", tp_why: "Почему?",
             tp_days: "дней", tp_duration: "Длительность", tp_from: "от", tp_price_pp: "Цена за человека",
@@ -47,6 +49,7 @@
             bk_cancel: "Отмена", bk_max_bonus: "бонусами можно оплатить до {p}% стоимости"
         },
         fr: {
+            q_wa: "Écrivez-nous sur WhatsApp", q_tg: "Écrivez-nous sur Telegram", tp_ask_wa: "Question sur WhatsApp", tp_ask_tg: "Question sur Telegram", tp_wa_text: "Bonjour ! Je suis intéressé(e) par le circuit",
             nav_account: "Mon compte", nav_login: "Connexion",
             tp_where: "Où ?", tp_who: "Pour qui ?", tp_why: "Pourquoi ?",
             tp_days: "jours", tp_duration: "Durée", tp_from: "à partir de", tp_price_pp: "Prix par personne",
@@ -66,6 +69,7 @@
             bk_cancel: "Annuler", bk_max_bonus: "jusqu'à {p}% du prix payable en bonus"
         },
         de: {
+            q_wa: "Schreiben Sie uns auf WhatsApp", q_tg: "Schreiben Sie uns auf Telegram", tp_ask_wa: "Frage per WhatsApp", tp_ask_tg: "Frage per Telegram", tp_wa_text: "Hallo! Ich interessiere mich für die Tour",
             nav_account: "Mein Konto", nav_login: "Anmelden",
             tp_where: "Wohin?", tp_who: "Für wen?", tp_why: "Warum?",
             tp_days: "Tage", tp_duration: "Dauer", tp_from: "ab", tp_price_pp: "Preis pro Person",
@@ -85,6 +89,7 @@
             bk_cancel: "Abbrechen", bk_max_bonus: "bis zu {p}% des Preises mit Bonus bezahlbar"
         },
         tr: {
+            q_wa: "WhatsApp'tan yazın", q_tg: "Telegram'dan yazın", tp_ask_wa: "WhatsApp'tan sor", tp_ask_tg: "Telegram'dan sor", tp_wa_text: "Merhaba! Şu tur ile ilgileniyorum:",
             nav_account: "Hesabım", nav_login: "Giriş",
             tp_where: "Nereye?", tp_who: "Kimler için?", tp_why: "Neden?",
             tp_days: "Gün", tp_duration: "Süre", tp_from: "başlayan fiyatlarla", tp_price_pp: "Kişi Başı Fiyat",
@@ -140,10 +145,135 @@
             .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     };
+    // Сумма в долларах (бронирования, бонусы, админка — всегда USD)
     TGS.money = function (n) {
         const v = Number(n || 0);
         return "$" + v.toLocaleString("en-US", { maximumFractionDigits: v % 1 ? 2 : 0 });
     };
+
+    // ── Валюта для показа цен туров (USD / EUR / RUB / UZS) ──
+    // Цены в базе в долларах; остальные валюты — пересчёт по курсу (≈).
+    const CUR = {
+        USD: { sign: "$", round: 1 },
+        EUR: { sign: "€", round: 1 },
+        RUB: { sign: "₽", round: 100, after: true },
+        UZS: { sign: "so'm", round: 10000, after: true }
+    };
+    const FALLBACK_RATES = { USD: 1, EUR: 0.92, RUB: 90, UZS: 12700 };
+    let rates = FALLBACK_RATES;
+    try {
+        const saved = JSON.parse(localStorage.getItem("tgs_rates") || "null");
+        if (saved && saved.rates) rates = Object.assign({}, FALLBACK_RATES, saved.rates);
+    } catch (e) { /* ignore */ }
+    TGS.currency = function () {
+        const c = localStorage.getItem("tgs_cur");
+        return CUR[c] ? c : "USD";
+    };
+    TGS.formatPrice = function (usd, cur) {
+        cur = cur || TGS.currency();
+        const c = CUR[cur], v = Number(usd || 0) * (rates[cur] || 1);
+        const r = Math.round(v / c.round) * c.round;
+        if (cur === "USD") return TGS.money(usd);
+        const num = r.toLocaleString(cur === "EUR" ? "en-US" : "ru-RU");
+        const sign = cur === "UZS" ? (window.tgsLang === "ru" ? "сум" : "UZS") : c.sign;
+        return "≈ " + (c.after ? num + " " + sign : sign + num);
+    };
+    // HTML-цена, которая сама пересчитывается при смене валюты
+    TGS.price = function (usd) {
+        return '<span data-usd="' + Number(usd || 0) + '">' + TGS.formatPrice(usd) + "</span>";
+    };
+    function refreshPrices() {
+        document.querySelectorAll("[data-usd]").forEach((el) => { el.textContent = TGS.formatPrice(el.getAttribute("data-usd")); });
+        document.querySelectorAll(".tgs-cur-select").forEach((s) => { s.value = TGS.currency(); });
+        document.querySelectorAll(".tgs-cur-row [data-cur]").forEach((b) => {
+            const on = b.dataset.cur === TGS.currency();
+            b.className = "py-2 text-sm font-medium border rounded transition " + (on ? "bg-teal-900 text-cream border-teal-900" : "border-teal-900/20 text-teal-900");
+        });
+    }
+    TGS.setCurrency = function (cur) {
+        if (!CUR[cur]) return;
+        localStorage.setItem("tgs_cur", cur);
+        refreshPrices();
+        window.dispatchEvent(new CustomEvent("currencyChanged", { detail: { cur } }));
+    };
+    async function loadRates() {
+        try {
+            const saved = JSON.parse(localStorage.getItem("tgs_rates") || "null");
+            if (saved && Date.now() - saved.time < 12 * 3600 * 1000) return;
+            const res = await fetch("https://open.er-api.com/v6/latest/USD");
+            const j = await res.json();
+            if (j && j.rates && j.rates.EUR) {
+                const r = { USD: 1, EUR: j.rates.EUR, RUB: j.rates.RUB, UZS: j.rates.UZS };
+                localStorage.setItem("tgs_rates", JSON.stringify({ time: Date.now(), rates: r }));
+                rates = Object.assign({}, FALLBACK_RATES, r);
+                refreshPrices();
+            }
+        } catch (e) { /* остаёмся на сохранённом курсе */ }
+    }
+    window.addEventListener("languageChanged", () => setTimeout(refreshPrices, 0));
+
+    // ── WhatsApp / Telegram ──
+    const PHONE = "998931849144";
+    TGS.whatsappUrl = function (text) { return "https://wa.me/" + PHONE + (text ? "?text=" + encodeURIComponent(text) : ""); };
+    TGS.telegramUrl = function () { return "https://t.me/+" + PHONE; };
+    const SVG = {
+        whatsapp: '<path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>' +
+            '<path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.7l-.6.7c-.1.2-.2.4 0 .6.4.7 1 1.4 1.6 1.9.6.5 1.2.9 1.9 1.2.2.1.4 0 .6-.1l.8-.9c.2-.2.4-.3.7-.2l1.9.9c.3.1.4.3.4.5 0 .5-.1 1.1-.5 1.5-.5.5-1.3.9-2.1.8-1.1-.1-2.6-.6-4.2-2-1.7-1.5-2.7-3.2-3-4.3-.3-1 0-1.8.5-2.3z"/>',
+        instagram: '<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>',
+        facebook: '<path fill="currentColor" d="M13.5 21.5v-8h2.7l.4-3.2h-3.1V8.3c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4v3.2h2.8v8h3.3z"/>',
+        telegram: '<path fill="currentColor" d="M21.9 4.3 18.6 20c-.2 1.1-.9 1.4-1.8.9l-5.1-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.2 9.4-8.5c.4-.4-.1-.6-.6-.2L5.8 13.5l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/>'
+    };
+    TGS.icon = function (name, cls) {
+        return '<svg viewBox="0 0 24 24" class="' + (cls || "w-5 h-5") + '" aria-hidden="true">' + SVG[name] + "</svg>";
+    };
+    // В новых версиях иконок lucide нет логотипов соцсетей — рисуем их сами
+    function fixSocialIcons() {
+        document.querySelectorAll('i[data-lucide="instagram"], i[data-lucide="facebook"]').forEach((el) => {
+            const span = document.createElement("span");
+            span.className = "inline-flex";
+            span.innerHTML = TGS.icon(el.getAttribute("data-lucide"), el.getAttribute("class") || "w-5 h-5");
+            el.replaceWith(span);
+        });
+    }
+
+    function mountQuickContacts() {
+        if (document.getElementById("tgs-quick") || /admin\.html$/.test(location.pathname)) return;
+        const box = document.createElement("div");
+        box.id = "tgs-quick";
+        box.className = "fixed right-5 bottom-20 z-[89] flex flex-col items-end gap-3";
+        const btn = (href, icon, bg, key, label) =>
+            '<a href="' + href + '" target="_blank" rel="noopener" aria-label="' + label + '" class="group flex items-center gap-2">' +
+            '<span class="hidden md:inline-block opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition bg-white text-teal-900 text-xs font-medium px-3 py-1.5 rounded-full shadow" data-i18n="' + key + '">' + label + "</span>" +
+            '<span class="w-12 h-12 rounded-full flex items-center justify-center text-white shadow-xl hover:scale-110 transition" style="background:' + bg + '">' + TGS.icon(icon, "w-6 h-6") + "</span></a>";
+        box.innerHTML = btn(TGS.whatsappUrl(""), "whatsapp", "#25D366", "q_wa", "WhatsApp") + btn(TGS.telegramUrl(), "telegram", "#229ED9", "q_tg", "Telegram");
+        document.body.appendChild(box);
+    }
+
+    function mountCurrencySelect() {
+        const switchers = document.querySelectorAll("nav .lang-switcher");
+        if (!switchers.length || document.querySelector(".tgs-cur-select")) return;
+        // Компьютер: выпадающий список рядом с языком
+        const sw = switchers[0];
+        const s = document.createElement("select");
+        s.className = "tgs-cur-select bg-transparent text-teal-900 font-medium border border-teal-900/20 rounded cursor-pointer hover:border-gold focus:border-gold px-2 py-2 text-sm";
+        s.setAttribute("aria-label", "Currency");
+        s.innerHTML = Object.keys(CUR).map((c) => '<option value="' + c + '">' + (c === "UZS" ? "" : CUR[c].sign + " ") + c + "</option>").join("");
+        s.value = TGS.currency();
+        s.addEventListener("change", () => TGS.setCurrency(s.value));
+        sw.parentNode.insertBefore(s, sw);
+
+        // Телефон: кнопки валют внутри мобильного меню (в шапке нет места)
+        const mm = document.getElementById("mobile-menu");
+        if (mm) {
+            const row = document.createElement("div");
+            row.className = "tgs-cur-row grid grid-cols-4 gap-2 mb-6 border-b border-teal-900/10 pb-6";
+            row.innerHTML = Object.keys(CUR).map((c) => '<button type="button" data-cur="' + c + '" class="py-2 text-sm font-medium border rounded transition">' + c + "</button>").join("");
+            row.querySelectorAll("[data-cur]").forEach((b) => b.addEventListener("click", () => TGS.setCurrency(b.dataset.cur)));
+            const home = mm.querySelector("a");
+            if (home && home.nextSibling) mm.insertBefore(row, home.nextSibling); else mm.appendChild(row);
+        }
+        refreshPrices();
+    }
     TGS.t = function (key, vars) {
         let s = (window.tgsTranslate && window.tgsTranslate(key)) || "";
         if (vars) Object.keys(vars).forEach((k) => { s = s.split("{" + k + "}").join(vars[k]); });
@@ -177,7 +307,7 @@
         const id = "dbt_" + tour.id.replace(/-/g, "").slice(0, 12);
         const priceHtml = (l) => {
             const from = (UI[l] && UI[l].tp_from) || "from";
-            return from + ' <span class="text-gold font-bold">' + TGS.money(tour.price) + "</span>";
+            return from + ' <span class="text-gold font-bold">' + TGS.price(tour.price) + "</span>";
         };
         TGS.registerTexts({
             [id + "_cities"]: (l) => TGS.pick(tour.content, l).cities_line || "",
@@ -268,7 +398,11 @@
     }
 
     function init() {
+        mountCurrencySelect();
+        mountQuickContacts();
+        fixSocialIcons();
         mountAccountButton();
+        loadRates();
         renderTourGrids();
         loadPageTexts();
     }

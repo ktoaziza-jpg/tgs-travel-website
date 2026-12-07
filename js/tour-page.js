@@ -93,7 +93,7 @@
         // Подпись карточки: своя из тура (c.<field>) или стандартная
         const lab = (l, field, uiKey) => esc(val(l, (c) => c[field]) || ui(l, uiKey));
         if (tour.duration_days) cards += infoCard("hourglass", "t_ic1", (l) => '<span class="text-gold">' + tour.duration_days + " " + esc(ui(l, "tp_days")) + "</span> " + lab(l, "duration_label", "tp_duration"), "t_ic1_d", (c) => c.duration_note, "tp_dur_note");
-        cards += infoCard("circle-dollar-sign", "t_ic2", (l) => esc(ui(l, "tp_from")) + ' <span class="text-gold">' + TGS.money(tour.price) + "</span> " + lab(l, "price_label", "tp_price_pp"), "t_ic2_d", (c) => c.price_note, "tp_price_note");
+        cards += infoCard("circle-dollar-sign", "t_ic2", (l) => esc(ui(l, "tp_from")) + ' <span class="text-gold">' + TGS.price(tour.price) + "</span> " + lab(l, "price_label", "tp_price_pp"), "t_ic2_d", (c) => c.price_note, "tp_price_note");
         if (tour.group_size) cards += infoCard("users", "t_ic3", (l) => { const pre = val(l, (c) => c.group_prefix); return (pre ? esc(pre) + " " : "") + '<span class="text-gold">' + esc(tour.group_size) + "</span> " + lab(l, "group_label", "tp_people"); }, "t_ic3_d", (c) => c.group_note, "tp_group_note");
         if (tour.discount || r.discount_value) cards += infoCard("tag", "t_ic4", (l) => '<span class="text-gold">' + esc(val(l, (c) => c.discount_value) || tour.discount) + "</span> " + lab(l, "discount_label", "tp_discount"), "t_ic4_d", (c) => c.discount_note, "tp_disc_note");
         texts.t_cashback = (l) => ui(l, "tp_cashback").split("{p}").join(pct);
@@ -107,6 +107,10 @@
             '<div class="mb-10">' +
             '<button type="button" id="book-btn" class="inline-flex items-center gap-2 bg-gold text-cream px-8 py-4 font-medium tracking-wide hover:bg-teal-900 transition duration-300 shadow-lg"><i data-lucide="calendar-check" class="w-5 h-5"></i><span data-i18n="tp_book">Book this tour</span></button>' +
             '<div class="flex items-center gap-2 text-sm text-teal-900/70 mt-3"><i data-lucide="gift" class="w-4 h-4 text-gold"></i><span data-i18n="t_cashback"></span></div>' +
+            '<div class="flex flex-wrap gap-3 mt-6">' +
+            '<a id="ask-wa" target="_blank" rel="noopener" href="' + TGS.whatsappUrl("") + '" class="inline-flex items-center gap-2 border border-[#25D366] text-[#128C7E] px-5 py-3 text-sm font-medium hover:bg-[#25D366] hover:text-white transition">' + TGS.icon("whatsapp", "w-5 h-5") + '<span data-i18n="tp_ask_wa">Ask on WhatsApp</span></a>' +
+            '<a target="_blank" rel="noopener" href="' + TGS.telegramUrl() + '" class="inline-flex items-center gap-2 border border-[#229ED9] text-[#1c8ac0] px-5 py-3 text-sm font-medium hover:bg-[#229ED9] hover:text-white transition">' + TGS.icon("telegram", "w-5 h-5") + '<span data-i18n="tp_ask_tg">Ask on Telegram</span></a>' +
+            "</div>" +
             "</div>" +
             '<div class="flex items-center"><div class="bg-cream rounded-full p-4 mr-4 flex-shrink-0"><i data-lucide="mail" class="w-6 h-6 text-gold"></i></div>' +
             '<div><div class="font-bold text-teal-900" data-i18n="email_us">Email Us</div><a href="mailto:info@tgstraveluz.com" class="text-teal-500 font-medium hover:text-gold transition">info@tgstraveluz.com</a></div></div>' +
@@ -184,6 +188,47 @@
         bindAccordions();
         initRouteMap();
         document.getElementById("book-btn").addEventListener("click", openBooking);
+        const wa = document.getElementById("ask-wa");
+        const waText = () => (TGS.t("tp_wa_text") || "Hello! I'm interested in the tour") + " \"" + val(window.tgsLang || "en", (c) => c.title) + "\" — " + location.href;
+        wa.href = TGS.whatsappUrl(waText());
+        window.addEventListener("languageChanged", () => { wa.href = TGS.whatsappUrl(waText()); });
+        addSeo();
+    }
+
+    // ── SEO: описание страницы и разметка Schema.org для Google ──
+    function addSeo() {
+        const c = TGS.pick(tour.content, "en");
+        const desc = c.short_desc || c.subtitle || "";
+        const setMeta = (attr, name, content) => {
+            if (!content) return;
+            let m = document.head.querySelector("meta[" + attr + '="' + name + '"]');
+            if (!m) { m = document.createElement("meta"); m.setAttribute(attr, name); document.head.appendChild(m); }
+            m.setAttribute("content", content);
+        };
+        const url = location.origin + location.pathname + "?t=" + encodeURIComponent(tour.slug);
+        const img = tour.cover_image || tour.main_image || "";
+        setMeta("name", "description", desc);
+        setMeta("property", "og:title", (c.title || "") + " | TGS Travel");
+        setMeta("property", "og:description", desc);
+        setMeta("property", "og:image", img);
+        setMeta("property", "og:url", url);
+        let canon = document.head.querySelector('link[rel="canonical"]');
+        if (!canon) { canon = document.createElement("link"); canon.rel = "canonical"; document.head.appendChild(canon); }
+        canon.href = url;
+        const ld = {
+            "@context": "https://schema.org", "@type": "TouristTrip",
+            name: c.title, description: desc, url: url,
+            image: [tour.cover_image, tour.main_image].concat(arr(tour.gallery)).filter(Boolean).slice(0, 6),
+            touristType: "Cultural tourism",
+            itinerary: arr(tour.route).length ? { "@type": "ItemList", itemListElement: arr(tour.route).map((s, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Place", name: (s.names && s.names.en) || s.name } })) } : undefined,
+            offers: { "@type": "Offer", price: Number(tour.price), priceCurrency: "USD", availability: "https://schema.org/InStock", url: url },
+            provider: { "@type": "TravelAgency", name: "TGS Travel", url: location.origin + "/", telephone: "+998931849144", email: "info@tgstraveluz.com" }
+        };
+        if (tour.duration_days) ld.duration = "P" + tour.duration_days + "D";
+        const sc = document.createElement("script");
+        sc.type = "application/ld+json";
+        sc.textContent = JSON.stringify(ld);
+        document.head.appendChild(sc);
     }
 
     function renderNotFound() {
@@ -314,6 +359,7 @@
             document.getElementById("bk-total").innerHTML = bonus
                 ? '<span class="text-base text-teal-900/40 line-through mr-2">' + TGS.money(total) + "</span>" + TGS.money(total - bonus)
                 : TGS.money(total);
+            if (TGS.currency() !== "USD") document.getElementById("bk-total").insertAdjacentHTML("beforeend", '<div class="text-xs font-sans font-normal text-teal-900/50 text-right">' + TGS.formatPrice(total - bonus) + "</div>");
             return { people, bonus };
         }
         form.addEventListener("input", calc);

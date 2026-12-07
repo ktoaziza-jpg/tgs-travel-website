@@ -71,7 +71,7 @@
     function openTab(name) {
         $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
         history.replaceState(null, "", "#" + name);
-        ({ tours: renderTours, bookings: renderBookings, clients: renderClients, gallery: renderGallery, pages: renderPages, settings: renderSettings }[name] || renderTours)();
+        ({ tours: renderTours, bookings: renderBookings, clients: renderClients, gallery: renderGallery, blog: renderBlog, pages: renderPages, settings: renderSettings }[name] || renderTours)();
     }
 
     async function refreshNewCount() {
@@ -527,6 +527,155 @@
             };
         });
         icons();
+    }
+
+    // ═══════════════ БЛОГ ═══════════════
+    // Текст статьи → «скелет» строк (## , - , ![]()) + тексты для перевода
+    function splitBody(body) {
+        const skel = [], texts = [];
+        String(body || "").replace(/\r/g, "").split("\n").forEach((line) => {
+            const l = line.trim();
+            let m;
+            if (!l) skel.push({ pre: "", post: "", t: false });
+            else if ((m = l.match(/^!\[(.*?)\](\(.+\))$/))) { skel.push({ pre: "![", post: "]" + m[2], t: !!m[1] }); if (m[1]) texts.push(m[1]); }
+            else if ((m = l.match(/^(##\s+|[-•]\s+)(.*)$/))) { skel.push({ pre: m[1], post: "", t: true }); texts.push(m[2]); }
+            else { skel.push({ pre: "", post: "", t: true }); texts.push(l); }
+        });
+        return { skel, texts };
+    }
+    function joinBody(skel, texts) {
+        let k = 0;
+        return skel.map((s) => s.pre + (s.t ? texts[k++] || "" : "") + s.post).join("\n");
+    }
+    const forTr = (c) => ({ title: (c && c.title) || "", excerpt: (c && c.excerpt) || "", lines: splitBody(c && c.body).texts });
+
+    async function renderBlog() {
+        root.innerHTML = '<div class="flex flex-wrap justify-between items-center gap-3 mb-6"><div><h1 class="font-serif text-3xl font-bold">Блог</h1>' +
+            '<p class="text-sm text-teal-900/60">Статьи на странице <a class="text-teal-500" target="_blank" href="blog.html">blog.html</a>. Пишите на русском — остальные языки переводятся автоматически.</p></div>' +
+            '<button id="new-post" class="btn btn-gold"><i data-lucide="plus" class="w-4 h-4"></i>Новая статья</button></div><div id="post-list" class="card overflow-x-auto">Загрузка…</div>';
+        $("#new-post").onclick = () => renderPostEditor(null);
+        icons();
+        const { data, error } = await db.from("posts").select("id,slug,status,cover_image,content,published_at").order("published_at", { ascending: false });
+        if (error) return ($("#post-list").innerHTML = "Ошибка: " + esc(error.message) + '<div class="hint">Если таблицы нет — выполните supabase/07_blog.sql в Supabase → SQL Editor.</div>');
+        if (!data.length) return ($("#post-list").innerHTML = '<p class="text-sm text-teal-900/60 py-6 text-center">Статей пока нет. Нажмите «Новая статья».</p>');
+        $("#post-list").innerHTML = '<table class="w-full text-sm"><thead class="text-xs uppercase text-teal-900/50"><tr><th></th><th>Заголовок</th><th>Дата</th><th>Статус</th><th></th></tr></thead><tbody>' +
+            data.map((p) => {
+                const title = (p.content && p.content.ru && p.content.ru.title) || p.slug;
+                return '<tr><td class="w-20"><img src="' + esc(p.cover_image || "tgslogo.png") + '" class="w-16 h-12 object-cover rounded"></td>' +
+                    '<td><div class="font-medium">' + esc(title) + '</div><div class="text-xs text-teal-900/50">' + esc(p.slug) + "</div></td><td>" + fmtDate(p.published_at) + "</td>" +
+                    '<td><span class="text-xs px-2 py-1 rounded-full ' + (p.status === "published" ? "bg-emerald-100 text-emerald-800" : "bg-teal-900/10") + '">' + (p.status === "published" ? "Опубликована" : "Черновик") + "</span></td>" +
+                    '<td class="whitespace-nowrap text-right"><a class="btn btn-line !px-2" target="_blank" title="Открыть на сайте" href="blog.html?p=' + encodeURIComponent(p.slug) + '"><i data-lucide="external-link" class="w-4 h-4"></i></a> ' +
+                    '<button class="btn btn-line" data-pedit="' + p.id + '"><i data-lucide="pencil" class="w-4 h-4"></i>Изменить</button> ' +
+                    '<button class="btn btn-red !px-2" title="Удалить" data-pdel="' + p.id + '" data-title="' + esc(title) + '"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td></tr>';
+            }).join("") + "</tbody></table>";
+        $$("[data-pedit]").forEach((b) => b.onclick = async () => {
+            const { data: p } = await db.from("posts").select("*").eq("id", b.dataset.pedit).single();
+            renderPostEditor(p);
+        });
+        $$("[data-pdel]").forEach((b) => b.onclick = async () => {
+            if (!confirm("Удалить статью «" + b.dataset.title + "» навсегда? Чтобы просто скрыть её с сайта — поставьте статус «Черновик».")) return;
+            const { error } = await db.from("posts").delete().eq("id", b.dataset.pdel);
+            if (error) return toast("Ошибка: " + error.message, false);
+            toast("Статья удалена"); renderBlog();
+        });
+        icons();
+    }
+
+    function renderPostEditor(p) {
+        const isNew = !p;
+        p = p || { status: "draft", content: {}, published_at: new Date().toISOString() };
+        const r = (p.content && p.content.ru) || {};
+        root.innerHTML =
+            '<form id="post-form" class="space-y-6 pb-24 max-w-4xl">' +
+            '<div><button type="button" id="back" class="text-sm text-teal-500 hover:text-gold">← Все статьи</button>' +
+            '<h1 class="font-serif text-3xl font-bold">' + (isNew ? "Новая статья" : "Редактирование статьи") + "</h1></div>" +
+            '<section class="card space-y-4">' +
+            '<label class="block"><span class="lbl">Заголовок</span><input name="title" class="fld text-lg" value="' + esc(r.title || "") + '" placeholder="Например: 10 блюд, которые нужно попробовать в Узбекистане"></label>' +
+            '<label class="block"><span class="lbl">Краткое описание (2–3 предложения)</span><textarea name="excerpt" rows="3" class="fld" placeholder="Показывается в списке статей, в Google и при отправке ссылки в мессенджеры">' + esc(r.excerpt || "") + "</textarea></label>" +
+            imageField("cover_image", "Обложка", p.cover_image, "Горизонтальное фото, лучше 1600×900") +
+            "</section>" +
+            '<section class="card space-y-3"><div class="flex flex-wrap justify-between items-end gap-3"><span class="lbl !mb-0">Текст статьи</span>' +
+            '<label class="btn btn-line cursor-pointer"><i data-lucide="image-plus" class="w-4 h-4"></i>Вставить фото в текст<input type="file" accept="image/*" id="body-img" class="hidden"></label></div>' +
+            '<textarea name="body" rows="22" class="fld leading-relaxed" placeholder="Абзацы разделяйте пустой строкой.">' + esc(r.body || "") + "</textarea>" +
+            '<div class="hint bg-cream/60 p-3 rounded leading-6">Как оформлять: <b>абзацы</b> — через пустую строку · <b>## Подзаголовок</b> — строка начинается с двух решёток · <b>- пункт списка</b> — строка начинается с дефиса · фото — кнопка «Вставить фото в текст» (подпись можно написать внутри квадратных скобок).</div></section>' +
+            '<section class="card grid md:grid-cols-3 gap-4">' +
+            '<label class="block"><span class="lbl">Статус</span><select name="status" class="fld"><option value="draft"' + (p.status !== "published" ? " selected" : "") + '>Черновик (не видна на сайте)</option><option value="published"' + (p.status === "published" ? " selected" : "") + ">Опубликована</option></select></label>" +
+            '<label class="block"><span class="lbl">Дата публикации</span><input name="date" type="date" class="fld" value="' + esc(String(p.published_at || "").slice(0, 10)) + '"></label>' +
+            '<label class="block"><span class="lbl">Адрес страницы</span><input name="slug" class="fld" value="' + esc(p.slug || "") + '" placeholder="заполнится сам"><div class="hint">blog.html?p=<b>адрес</b></div></label>' +
+            (isNew ? "" : '<label class="md:col-span-3 flex items-center gap-2 text-sm"><input type="checkbox" name="retranslate" checked> Перевести изменённые тексты на EN/FR/DE/TR (неизменённые переводы останутся прежними)</label>') +
+            "</section>" +
+            '<div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-teal-900/10 z-50"><div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-3 justify-end">' +
+            '<span id="save-status" class="text-sm text-teal-900/60 mr-auto"></span><button type="button" id="cancel" class="btn btn-line">Отмена</button>' +
+            '<button type="submit" class="btn btn-gold"><i data-lucide="save" class="w-4 h-4"></i>Сохранить</button></div></div></form>';
+        icons();
+        const f = $("#post-form");
+        $("#back").onclick = $("#cancel").onclick = () => renderBlog();
+        if (isNew) f.title.addEventListener("input", () => { f.slug.value = slugify(f.title.value); });
+
+        $$(".img-field").forEach((box) => {
+            const prev = $(".img-prev", box), urlIn = $(".img-url", box);
+            $('input[type="file"]', box).addEventListener("change", async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                prev.classList.add("opacity-30");
+                try {
+                    const url = await uploadImage(file, "blog");
+                    urlIn.value = url; prev.src = url; prev.classList.remove("opacity-30");
+                    toast("Фото загружено");
+                } catch (err) { toast("Не удалось загрузить фото: " + (err.message || err), false); }
+            });
+            urlIn.addEventListener("change", () => { prev.src = urlIn.value || "tgslogo.png"; prev.classList.toggle("opacity-30", !urlIn.value); });
+        });
+
+        $("#body-img").addEventListener("change", async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const ta = f.body, st = $("#save-status");
+            st.textContent = "Загружаю фото…";
+            try {
+                const url = await uploadImage(file, "blog");
+                const pos = ta.selectionStart || ta.value.length;
+                const ins = "\n\n![](" + url + ")\n\n";
+                ta.value = (ta.value.slice(0, pos).replace(/\s+$/, "") + ins + ta.value.slice(pos).replace(/^\s+/, "")).replace(/^\s+/, "");
+                toast("Фото вставлено в текст");
+            } catch (err) { toast("Не удалось загрузить фото: " + (err.message || err), false); }
+            st.textContent = ""; e.target.value = "";
+        });
+
+        f.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const st = $("#save-status"), btn = f.querySelector('button[type="submit"]');
+            if (!f.title.value.trim()) return toast("Укажите заголовок", false);
+            const ru = { title: f.title.value.trim(), excerpt: f.excerpt.value.trim(), body: f.body.value.replace(/\r/g, "").trim() };
+            btn.disabled = true;
+            try {
+                let content = Object.assign({}, p.content || {}, { ru });
+                if (isNew || f.retranslate.checked) {
+                    const prev = {};
+                    if (!isNew) Object.keys(p.content || {}).forEach((l) => { prev[l] = forTr(p.content[l]); });
+                    const tr = await TGSTranslate.translateContent(forTr(ru), (l) => (st.textContent = "Перевожу (" + l.toUpperCase() + ")…"), isNew ? null : prev);
+                    const skel = splitBody(ru.body).skel;
+                    TGSTranslate.TARGETS.forEach((l) => { content[l] = { title: tr[l].title, excerpt: tr[l].excerpt, body: joinBody(skel, tr[l].lines || []) }; });
+                }
+                st.textContent = "Сохраняю…";
+                const row = {
+                    slug: (f.slug.value.trim() || slugify(ru.title)).toLowerCase(),
+                    status: f.status.value,
+                    cover_image: $('.img-field[data-name="cover_image"] .img-url').value.trim() || null,
+                    content,
+                    published_at: f.date.value ? new Date(f.date.value + "T09:00:00").toISOString() : new Date().toISOString(),
+                    updated_at: new Date().toISOString()
+                };
+                const q = isNew ? db.from("posts").insert(row) : db.from("posts").update(row).eq("id", p.id);
+                const { error } = await q;
+                if (error) throw error;
+                toast(row.status === "published" ? "Статья опубликована" : "Черновик сохранён");
+                renderBlog();
+            } catch (err) {
+                toast("Ошибка: " + (err.message || err) + (String(err.message || "").includes("duplicate") ? " — такой адрес уже есть, измените его" : ""), false);
+                btn.disabled = false; st.textContent = "";
+            }
+        });
     }
 
     // ═══════════════ ТЕКСТЫ СТРАНИЦ ═══════════════

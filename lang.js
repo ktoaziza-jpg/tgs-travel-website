@@ -6,7 +6,7 @@ window.TGS_COMMON_TRANSLATIONS = {
         nav_destinations: "Destinations",
         nav_tours: "Tours",
         nav_about: "About",
-        nav_contacts: "Contacts",
+        nav_contacts: "Contacts", nav_blog: "Blog",
         nav_quote: "Get a Quote",
 
         country_uzbekistan: "Uzbekistan",
@@ -60,7 +60,7 @@ window.TGS_COMMON_TRANSLATIONS = {
         nav_destinations: "Направления",
         nav_tours: "Туры",
         nav_about: "О нас",
-        nav_contacts: "Контакты",
+        nav_contacts: "Контакты", nav_blog: "Блог",
         nav_quote: "Получить расчёт",
 
         country_uzbekistan: "Узбекистан",
@@ -114,7 +114,7 @@ window.TGS_COMMON_TRANSLATIONS = {
         nav_destinations: "Destinations",
         nav_tours: "Circuits",
         nav_about: "À propos",
-        nav_contacts: "Contact",
+        nav_contacts: "Contact", nav_blog: "Blog",
         nav_quote: "Demander un devis",
 
         country_uzbekistan: "Ouzbékistan",
@@ -168,7 +168,7 @@ window.TGS_COMMON_TRANSLATIONS = {
         nav_destinations: "Reiseziele",
         nav_tours: "Touren",
         nav_about: "Über uns",
-        nav_contacts: "Kontakt",
+        nav_contacts: "Kontakt", nav_blog: "Blog",
         nav_quote: "Angebot anfordern",
 
         country_uzbekistan: "Usbekistan",
@@ -222,7 +222,7 @@ window.TGS_COMMON_TRANSLATIONS = {
         nav_destinations: "Destinasyonlar",
         nav_tours: "Turlar",
         nav_about: "Hakkımızda",
-        nav_contacts: "İletişim",
+        nav_contacts: "İletişim", nav_blog: "Blog",
         nav_quote: "Teklif Al",
 
         country_uzbekistan: "Özbekistan",
@@ -543,7 +543,7 @@ window.TGS_COMMON_TRANSLATIONS = {
     // ── База данных: кабинет клиента и туры из админки (js/tgs-core.js) ──
     if (!window.TGS && !document.querySelector('script[src^="js/tgs-core.js"]')) {
         const core = document.createElement("script");
-        core.src = "js/tgs-core.js?v=2";
+        core.src = "js/tgs-core.js?v=3";
         document.head.appendChild(core);
     }
 })();
