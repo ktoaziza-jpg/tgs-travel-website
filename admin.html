@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Админ-панель | TGS Travel</title>
+    <link rel="icon" type="image/png" href="tgslogo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                colors: { cream: '#EDE7E3', teal: { 900: '#16697A', 500: '#489FB5', 300: '#82C0CC' }, gold: '#FFA62B' },
+                fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] }
+            } }
+        };
+    </script>
+    <style>
+        input, textarea, select { outline: none; }
+        .fld { width: 100%; background: #fff; border: 1px solid rgba(22,105,122,.18); padding: .6rem .8rem; font-size: .875rem; color: #16697A; border-radius: 4px; }
+        .fld:focus { border-color: #FFA62B; }
+        .lbl { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(22,105,122,.65); margin-bottom: .35rem; }
+        .hint { font-size: .75rem; color: rgba(22,105,122,.55); margin-top: .25rem; }
+        .card { background: #fff; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+        .btn { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem 1rem; font-size: .875rem; font-weight: 500; border-radius: 4px; transition: all .2s; }
+        .btn-main { background: #16697A; color: #EDE7E3; } .btn-main:hover { background: #FFA62B; }
+        .btn-gold { background: #FFA62B; color: #fff; } .btn-gold:hover { background: #16697A; }
+        .btn-line { border: 1px solid rgba(22,105,122,.3); color: #16697A; } .btn-line:hover { border-color: #FFA62B; color: #FFA62B; }
+        .btn-red { border: 1px solid #fecaca; color: #b91c1c; } .btn-red:hover { background: #fef2f2; }
+        .btn:disabled { opacity: .55; cursor: wait; }
+        .tab.active { color: #FFA62B; border-color: #FFA62B; }
+        table td, table th { padding: .65rem .75rem; text-align: left; vertical-align: middle; }
+        table tr { border-bottom: 1px solid rgba(22,105,122,.08); }
+    </style>
+</head>
+<body class="bg-cream text-teal-900 font-sans antialiased min-h-screen">
+
+    <header class="bg-teal-900 text-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-3">
+                <span class="font-serif text-2xl font-bold text-gold">TGS</span>
+                <span class="text-sm text-cream/70 hidden sm:inline">Админ-панель</span>
+            </a>
+            <div id="admin-user" class="flex items-center gap-3 text-sm"></div>
+        </div>
+        <nav id="admin-tabs" class="hidden max-w-7xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto text-sm">
+            <button class="tab active px-4 py-3 border-b-2 border-transparent whitespace-nowrap" data-tab="tours">Туры</button>
+            <button class="tab px-4 py-3 border-b-2 border-transparent whitespace-nowrap" data-tab="bookings">Заявки <span id="new-count" class="hidden ml-1 bg-gold text-white text-xs px-1.5 rounded-full"></span></button>
+            <button class="tab px-4 py-3 border-b-2 border-transparent whitespace-nowrap" data-tab="clients">Клиенты</button>
+            <button class="tab px-4 py-3 border-b-2 border-transparent whitespace-nowrap" data-tab="settings">Telegram-бот</button>
+        </nav>
+    </header>
+
+    <main id="admin-root" class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        <div class="flex justify-center py-24"><div class="w-10 h-10 border-4 border-gold border-t-transparent rounded-full animate-spin"></div></div>
+    </main>
+
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[200] px-5 py-3 text-sm shadow-xl rounded"></div>
+
+    <script src="js/tgs-config.js?v=1"></script>
+    <script src="js/tgs-core.js?v=1"></script>
+    <script src="js/tgs-translate.js?v=1"></script>
+    <script src="js/admin-page.js?v=1"></script>
+</body>
+</html>

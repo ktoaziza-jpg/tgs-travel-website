@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour | TGS Travel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#EDE7E3',
+                        teal: {
+                            900: '#16697A',
+                            500: '#489FB5',
+                            300: '#82C0CC',
+                        },
+                        gold: '#FFA62B',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .image-zoom:hover img { transform: scale(1.05); transition: transform 0.7s ease; }
+        input, textarea { outline: none; }
+
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        .group:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Мобильное меню */
+        #mobile-menu { transition: transform 0.4s ease-in-out; }
+        .mobile-menu-open { transform: translateX(0) !important; }
+
+        /* Accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 600px;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        /* Карта маршрута */
+        .leaflet-tile-pane { filter: saturate(0.25) brightness(1.08) contrast(0.9) sepia(0.12); }
+        .route-tooltip {
+            background: #16697A !important;
+            color: #EDE7E3 !important;
+            border: none !important;
+            border-radius: 6px !important;
+            padding: 6px 10px !important;
+            font-family: 'Inter', sans-serif !important;
+            font-size: 12px !important;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+        }
+        .leaflet-tooltip-top.route-tooltip::before {
+            border-top-color: #16697A !important;
+        }
+    </style>
+</head>
+<body class="bg-cream text-teal-900 font-sans antialiased selection:bg-gold selection:text-white">
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="fixed w-full z-50 bg-cream/95 backdrop-blur-md border-b border-teal-900/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex-shrink-0 flex items-center">
+                <a href="index.html">
+                    <img src="tgslogo.png" alt="TGS Logo" class="h-12 md:h-20 w-auto object-contain">
+                </a>
+            </div>
+
+            <div class="hidden lg:flex items-center space-x-10 text-sm font-medium tracking-wide">
+                <a href="index.html" class="hover:text-gold transition" data-i18n="nav_home">Home</a>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_destinations">Destinations</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-52 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="uzbekistan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_uzbekistan">Uzbekistan</a>
+                        <a href="kazakhstan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_kazakhstan">Kazakhstan</a>
+                        <a href="kyrgyzstan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_kyrgyzstan">Kyrgyzstan</a>
+                        <a href="tajikistan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_tajikistan">Tajikistan</a>
+                        <a href="turkmenistan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_turkmenistan">Turkmenistan</a>
+                        <a href="turkey.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_turkey">Turkey</a>
+                        <a href="azerbaijan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_azerbaijan">Azerbaijan</a>
+                        <a href="georgia.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_georgia">Georgia</a>
+                        <a href="armenia.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_armenia">Armenia</a>
+                    </div>
+                </div>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition text-gold font-bold">
+                        <span data-i18n="nav_tours">Tours</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-56 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="uzbekistan-tours.html" class="block px-4 py-2 text-sm text-gold font-bold hover:bg-cream transition" data-i18n="tours_uzbekistan">Uzbekistan tours</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="tours_central_asia">Central Asia tours</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="tours_worldwide">Worldwide tours</a>
+                    </div>
+                </div>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_about">About</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-52 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="about.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="about_us">About Us</a>
+                        <a href="uzbekistan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="about_uzbekistan">About Uzbekistan</a>
+                    </div>
+                </div>
+
+                <a href="index.html#contact" class="hover:text-gold transition" data-i18n="nav_contacts">Contacts</a>
+            </div>
+
+            <!-- Правый блок (ПК) -->
+            <div class="hidden lg:flex items-center space-x-5">
+                <div class="relative lang-switcher">
+                    <button type="button" class="lang-toggle-btn flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-teal-900 hover:text-gold border border-teal-900/20 rounded transition">
+                        <i data-lucide="globe" class="w-4 h-4 text-gold"></i>
+                        <span class="current-lang-label">EN</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <div class="lang-dropdown-list hidden absolute right-0 mt-2 w-40 bg-white shadow-xl border-t-2 border-gold py-1.5 z-50">
+                        <button type="button" data-lang-option="en" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>English</span><span class="text-xs opacity-60">EN</span></button>
+                        <button type="button" data-lang-option="ru" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Русский</span><span class="text-xs opacity-60">RU</span></button>
+                        <button type="button" data-lang-option="fr" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Français</span><span class="text-xs opacity-60">FR</span></button>
+                        <button type="button" data-lang-option="de" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Deutsch</span><span class="text-xs opacity-60">DE</span></button>
+                        <button type="button" data-lang-option="tr" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Türkçe</span><span class="text-xs opacity-60">TR</span></button>
+                    </div>
+                </div>
+                <a href="index.html#contact" class="px-6 py-3 border border-teal-900 text-teal-900 hover:bg-teal-900 hover:text-cream transition duration-300 text-sm font-medium whitespace-nowrap" data-i18n="nav_quote">Get a Quote</a>
+            </div>
+
+            <!-- Язык + Бургер-меню (Мобилки) -->
+            <div class="lg:hidden flex items-center gap-3">
+                <div class="relative lang-switcher">
+                    <button type="button" class="lang-toggle-btn flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-teal-900 border border-teal-900/20 rounded">
+                        <i data-lucide="globe" class="w-3.5 h-3.5 text-gold"></i>
+                        <span class="current-lang-label">EN</span>
+                        <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                    </button>
+                    <div class="lang-dropdown-list hidden absolute right-0 mt-2 w-36 bg-white shadow-xl border-t-2 border-gold py-1.5 z-50">
+                        <button type="button" data-lang-option="en" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">English</button>
+                        <button type="button" data-lang-option="ru" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Русский</button>
+                        <button type="button" data-lang-option="fr" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Français</button>
+                        <button type="button" data-lang-option="de" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Deutsch</button>
+                        <button type="button" data-lang-option="tr" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Türkçe</button>
+                    </div>
+                </div>
+                <button id="mobile-menu-btn" class="text-teal-900 focus:outline-none">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ВЫЕЗЖАЮЩЕЕ МОБИЛЬНОЕ МЕНЮ -->
+    <div id="mobile-menu" class="fixed inset-0 bg-cream z-[60] transform translate-x-full flex flex-col pt-20 px-6 pb-6 overflow-y-auto">
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-teal-900 focus:outline-none">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+
+        <a href="index.html" class="font-serif text-3xl font-bold text-teal-900 mb-6 border-b border-teal-900/10 pb-4" data-i18n="nav_home">Home</a>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_destinations">Destinations</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="uzbekistan.html" class="text-teal-900 text-lg" data-i18n="country_uzbekistan">Uzbekistan</a>
+                <a href="kazakhstan.html" class="text-teal-900 text-lg" data-i18n="country_kazakhstan">Kazakhstan</a>
+                <a href="kyrgyzstan.html" class="text-teal-900 text-lg" data-i18n="country_kyrgyzstan">Kyrgyzstan</a>
+                <a href="tajikistan.html" class="text-teal-900 text-lg" data-i18n="country_tajikistan">Tajikistan</a>
+                <a href="turkmenistan.html" class="text-teal-900 text-lg" data-i18n="country_turkmenistan">Turkmenistan</a>
+                <a href="turkey.html" class="text-teal-900 text-lg" data-i18n="country_turkey">Turkey</a>
+                <a href="azerbaijan.html" class="text-teal-900 text-lg" data-i18n="country_azerbaijan">Azerbaijan</a>
+                <a href="georgia.html" class="text-teal-900 text-lg" data-i18n="country_georgia">Georgia</a>
+                <a href="armenia.html" class="text-teal-900 text-lg" data-i18n="country_armenia">Armenia</a>
+            </div>
+        </div>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_tours">Tours</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="uzbekistan-tours.html" class="text-gold font-bold text-lg" data-i18n="tours_uzbekistan">Uzbekistan tours</a>
+                <a href="#" class="text-teal-900 text-lg" data-i18n="tours_central_asia">Central Asia tours</a>
+                <a href="#" class="text-teal-900 text-lg" data-i18n="tours_worldwide">Worldwide tours</a>
+            </div>
+        </div>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_about">About</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="about.html" class="text-teal-900 text-lg" data-i18n="about_us">About Us</a>
+                <a href="uzbekistan.html" class="text-teal-900 text-lg" data-i18n="about_uzbekistan">About Uzbekistan</a>
+            </div>
+        </div>
+
+        <a href="index.html#contact" class="font-serif text-2xl font-bold text-teal-900 mb-8" id="mobile-contact-link" data-i18n="nav_contacts">Contacts</a>
+        <a href="index.html#contact" class="bg-teal-900 text-cream text-center py-4 rounded font-medium text-lg shadow-lg" data-i18n="nav_quote">Get a Quote</a>
+    </div>
+
+
+    <!-- СОДЕРЖИМОЕ ТУРА (заполняется из базы, см. скрипт внизу) -->
+    <main id="tour-root">
+        <section class="pt-48 pb-40 flex flex-col items-center justify-center text-teal-900/60">
+            <div class="w-10 h-10 border-4 border-gold border-t-transparent rounded-full animate-spin mb-4"></div>
+            <div class="text-sm tracking-widest uppercase">TGS Travel</div>
+        </section>
+    </main>
+
+    <!-- ОКНО БРОНИРОВАНИЯ -->
+    <div id="booking-modal" class="hidden fixed inset-0 z-[100] bg-teal-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cream w-full max-w-md shadow-2xl relative max-h-[92vh] overflow-y-auto">
+            <button type="button" id="booking-close" class="absolute top-4 right-4 text-teal-900/60 hover:text-gold text-2xl leading-none">×</button>
+            <div class="bg-teal-900 text-cream px-6 py-5">
+                <div class="text-xs font-bold tracking-widest text-gold uppercase mb-1" data-i18n="bk_title">Tour booking</div>
+                <div class="font-serif text-2xl font-bold" data-i18n="t_title"></div>
+            </div>
+            <div id="booking-body" class="p-6"></div>
+        </div>
+    </div>
+
+
+    <!-- AUDIO GUIDE BANNER -->
+    <section class="bg-gold py-10 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+            <div>
+                <h3 class="font-serif text-2xl md:text-3xl font-bold text-cream mb-1" data-i18n="ag_t">Get a Free Audio Guide!</h3>
+                <p class="text-cream/90 text-sm font-light" data-i18n="ag_d">When you purchase any of our tours, you get a free audio guide. You can explore the spot with it or follow our guide.</p>
+            </div>
+            <a href="index.html#contact" class="inline-block bg-teal-900 text-cream px-8 py-4 font-medium tracking-wide hover:bg-white hover:text-teal-900 transition duration-300 whitespace-nowrap" data-i18n="btn_learn_more">Learn More</a>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24 px-6 bg-teal-900 text-cream">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div data-aos="fade-right">
+                <div class="text-xs font-bold tracking-widest text-gold uppercase mb-4" data-i18n="nav_contacts">Contacts</div>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6" data-i18n="contact_title">Contact Us Now</h2>
+                <p class="text-cream/70 font-light mb-6 max-w-md" data-i18n="contact_desc">Feel free to contact us if you have any questions related to our tours, custom packages, or special offers. We offer both group and individual tours. If you have a special request, we'll be happy to discuss it with you. Feel free to contact us to book your next adventure to the city of your dreams!</p>
+                <a href="mailto:info@tgstraveluz.com" class="inline-block bg-gold text-cream px-8 py-4 font-medium tracking-wide hover:bg-cream hover:text-teal-900 transition duration-300" data-i18n="contact_btn">Get Free Consultation</a>
+            </div>
+            <div data-aos="fade-left" data-aos-delay="200" class="bg-teal-900/40 p-10 border border-cream/10">
+                <h4 class="font-serif text-xl font-bold mb-6 text-gold" data-i18n="box_hours">Hours</h4>
+                <p class="text-cream/70 text-sm mb-1" data-i18n="box_mon_sat">Monday - Saturday: 11 AM - 9 PM</p>
+                <p class="text-cream/70 text-sm mb-6" data-i18n="box_sun">Sunday: 11 AM - 7 PM</p>
+
+                <h4 class="font-serif text-xl font-bold mb-6 text-gold">Instagram</h4>
+                <p class="text-cream/70 text-sm mb-6">@tgs.travel</p>
+
+                <h4 class="font-serif text-xl font-bold mb-6 text-gold" data-i18n="nav_contacts">Contacts</h4>
+                <p class="text-cream/70 text-sm">+998 93 1849144</p>
+                <p class="text-cream/70 text-sm">info@tgstraveluz.com</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-teal-900 text-cream pt-20 pb-10 px-6 border-t border-cream/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-cream/10 pb-12">
+            <div class="md:col-span-1">
+                <div class="font-serif text-3xl font-bold tracking-tight mb-6 text-gold">TGS</div>
+                <p class="text-cream/60 font-light text-sm mb-6" data-i18n="footer_desc">TGS Travel is a travel expert providing 5-star group & private tours in Europe and Asia. We sell not tours but emotions.</p>
+                <div class="flex items-center space-x-4 text-cream/60">
+                    <a href="https://instagram.com/tgs.travel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="https://t.me/tgs_travel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="send" class="w-5 h-5"></i></a>
+                    <a href="https://facebook.com/tgstravel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_nav">Navigation</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light">
+                    <li><a href="index.html" class="hover:text-gold transition" data-i18n="nav_home">Home</a></li>
+                    <li><a href="uzbekistan-tours.html" class="hover:text-gold transition" data-i18n="footer_uzbekistan_tours">Uzbekistan Tours</a></li>
+                    <li><a href="about.html" class="hover:text-gold transition" data-i18n="about_us">About Us</a></li>
+                    <li><a href="index.html#contact" class="hover:text-gold transition" data-i18n="nav_contacts">Contacts</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_popular">Popular Tours</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light">
+                    <li><a href="tour-orient-journey.html" class="hover:text-gold transition" data-i18n="footer_tour_orient">Orient Journey</a></li>
+                    <li><a href="tour-echoes-silk-road.html" class="hover:text-gold transition" data-i18n="footer_tour_silk">Echoes of the Silk Road</a></li>
+                    <li><a href="tour-3stan.html" class="hover:text-gold transition" data-i18n="footer_tour_3stan">3Stan Tour</a></li>
+                    <li><a href="tour-majestic-minarets.html" class="hover:text-gold transition" data-i18n="footer_tour_minarets">Majestic Minarets Tour</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_hours">Working Hours</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light mb-6">
+                    <li data-i18n="footer_mon_fri">Monday - Friday: 10 AM - 6 PM</li>
+                    <li data-i18n="footer_sat">Saturday: 10 AM - 3 PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto text-center text-cream/40 text-xs mt-8" data-i18n="footer_rights">
+            © 2026 TGS Travel. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ОБЩИЕ ТЕКСТЫ СТРАНИЦЫ ТУРА (тексты самого тура приходят из базы) -->
+    <script>
+        window.PAGE_TRANSLATIONS = {
+            en: {
+                page_title: "Tour | TGS Travel",
+                email_us: "Email Us", have_q: "Do You Have Any Questions?", call_us: "Call us ",
+                ag_t: "Get a Free Audio Guide!", ag_d: "When you purchase any of our tours, you get a free audio guide. You can explore the spot with it or follow our guide.",
+                btn_learn_more: "Learn More",
+                contact_title: "Contact Us Now",
+                contact_desc: "Feel free to contact us if you have any questions related to our tours, custom packages, or special offers. We offer both group and individual tours. If you have a special request, we'll be happy to discuss it with you. Feel free to contact us to book your next adventure to the city of your dreams!",
+                contact_btn: "Get Free Consultation",
+                box_hours: "Hours", box_mon_sat: "Monday - Saturday: 11 AM - 9 PM", box_sun: "Sunday: 11 AM - 7 PM"
+            },
+            ru: {
+                page_title: "Тур | TGS Travel",
+                email_us: "Напишите нам", have_q: "Остались вопросы?", call_us: "Позвоните нам: ",
+                ag_t: "Получите бесплатный аудиогид!", ag_d: "При покупке любого нашего тура вы получаете бесплатный аудиогид — исследуйте локации в своём ритме или вместе с гидом.",
+                btn_learn_more: "Подробнее",
+                contact_title: "Свяжитесь с нами",
+                contact_desc: "Напишите нам по любым вопросам о турах, индивидуальных маршрутах и спецпредложениях. Мы организуем групповые и частные поездки и с радостью обсудим ваши пожелания!",
+                contact_btn: "Бесплатная консультация",
+                box_hours: "Часы работы", box_mon_sat: "Понедельник – Суббота: 11:00 – 21:00", box_sun: "Воскресенье: 11:00 – 19:00"
+            },
+            fr: {
+                page_title: "Circuit | TGS Travel",
+                email_us: "Écrivez-nous", have_q: "Des questions ?", call_us: "Appelez-nous au ",
+                ag_t: "Audioguide gratuit offert !", ag_d: "Pour l'achat de chacun de nos circuits, recevez un audioguide gratuit pour explorer librement ou en complément de notre guide.",
+                btn_learn_more: "En savoir plus",
+                contact_title: "Contactez-nous",
+                contact_desc: "Écrivez-nous pour toute question sur nos circuits, voyages sur mesure ou offres spéciales. Nous proposons des voyages en groupe et privés adaptés à toutes vos envies !",
+                contact_btn: "Consultation gratuite",
+                box_hours: "Horaires", box_mon_sat: "Lundi – Samedi : 11h00 – 21h00", box_sun: "Dimanche : 11h00 – 19h00"
+            },
+            de: {
+                page_title: "Tour | TGS Travel",
+                email_us: "Schreiben Sie uns", have_q: "Haben Sie Fragen?", call_us: "Rufen Sie uns an: ",
+                ag_t: "Kostenloser Audioguide inklusive!", ag_d: "Bei Buchung jeder unserer Touren erhalten Sie einen kostenlosen Audioguide als ideale Ergänzung zum Reiseleiter.",
+                btn_learn_more: "Mehr erfahren",
+                contact_title: "Kontaktieren Sie uns",
+                contact_desc: "Melden Sie sich gerne bei Fragen zu unseren Touren, individuellen Paketen oder Sonderangeboten. Wir bieten Gruppen- und Privatreisen ganz nach Ihren Wünschen!",
+                contact_btn: "Kostenlose Beratung",
+                box_hours: "Öffnungszeiten", box_mon_sat: "Montag – Samstag: 11:00 – 21:00 Uhr", box_sun: "Sonntag: 11:00 – 19:00 Uhr"
+            },
+            tr: {
+                page_title: "Tur | TGS Travel",
+                email_us: "Bize E-posta Gönderin", have_q: "Sorularınız mı var?", call_us: "Bizi arayın: ",
+                ag_t: "Ücretsiz Sesli Rehber Kazanın!", ag_d: "Turlarımızdan herhangi birini satın aldığınızda ücretsiz sesli rehber hediye ediyoruz; ister kendi temponuzda ister rehberimizle keşfedin.",
+                btn_learn_more: "Detayları Gör",
+                contact_title: "Hemen İletişime Geçin",
+                contact_desc: "Turlarımız, özel paketlerimiz veya kampanyalarımız hakkında her türlü sorunuz için bize ulaşabilirsiniz. Hem grup hem bireysel turlar düzenliyoruz!",
+                contact_btn: "Ücretsiz Danışmanlık Al",
+                box_hours: "Çalışma Saatleri", box_mon_sat: "Pazartesi – Cumartesi: 11:00 – 21:00", box_sun: "Pazar: 11:00 – 19:00"
+            }
+        };
+    </script>
+    <script src="lang.js?v=3"></script>
+    <script src="js/tgs-config.js?v=1"></script>
+    <script src="js/tgs-core.js?v=1"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, easing: 'ease-in-out-quad', once: true });
+
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileContactLink = document.getElementById('mobile-contact-link');
+        function toggleMobileMenu() {
+            if (mobileMenu) {
+                mobileMenu.classList.toggle('mobile-menu-open');
+                document.body.classList.toggle('overflow-hidden');
+            }
+        }
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', toggleMobileMenu);
+        if (mobileContactLink) mobileContactLink.addEventListener('click', toggleMobileMenu);
+    </script>
+    <script src="js/tour-page.js?v=1"></script>
+</body>
+</html>

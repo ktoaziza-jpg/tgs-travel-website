@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | TGS Travel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#EDE7E3',
+                        teal: {
+                            900: '#16697A',
+                            500: '#489FB5',
+                            300: '#82C0CC',
+                        },
+                        gold: '#FFA62B',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .image-zoom:hover img { transform: scale(1.05); transition: transform 0.7s ease; }
+        input, textarea { outline: none; }
+
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        .group:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Мобильное меню */
+        #mobile-menu { transition: transform 0.4s ease-in-out; }
+        .mobile-menu-open { transform: translateX(0) !important; }
+
+        /* Accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 600px;
+        }
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        /* Карта маршрута */
+        .leaflet-tile-pane { filter: saturate(0.25) brightness(1.08) contrast(0.9) sepia(0.12); }
+        .route-tooltip {
+            background: #16697A !important;
+            color: #EDE7E3 !important;
+            border: none !important;
+            border-radius: 6px !important;
+            padding: 6px 10px !important;
+            font-family: 'Inter', sans-serif !important;
+            font-size: 12px !important;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+        }
+        .leaflet-tooltip-top.route-tooltip::before {
+            border-top-color: #16697A !important;
+        }
+    </style>
+</head>
+<body class="bg-cream text-teal-900 font-sans antialiased selection:bg-gold selection:text-white">
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="fixed w-full z-50 bg-cream/95 backdrop-blur-md border-b border-teal-900/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex-shrink-0 flex items-center">
+                <a href="index.html">
+                    <img src="tgslogo.png" alt="TGS Logo" class="h-12 md:h-20 w-auto object-contain">
+                </a>
+            </div>
+
+            <div class="hidden lg:flex items-center space-x-10 text-sm font-medium tracking-wide">
+                <a href="index.html" class="hover:text-gold transition" data-i18n="nav_home">Home</a>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_destinations">Destinations</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-52 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="uzbekistan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_uzbekistan">Uzbekistan</a>
+                        <a href="kazakhstan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_kazakhstan">Kazakhstan</a>
+                        <a href="kyrgyzstan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_kyrgyzstan">Kyrgyzstan</a>
+                        <a href="tajikistan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_tajikistan">Tajikistan</a>
+                        <a href="turkmenistan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_turkmenistan">Turkmenistan</a>
+                        <a href="turkey.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_turkey">Turkey</a>
+                        <a href="azerbaijan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_azerbaijan">Azerbaijan</a>
+                        <a href="georgia.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_georgia">Georgia</a>
+                        <a href="armenia.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_armenia">Armenia</a>
+                    </div>
+                </div>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition text-gold font-bold">
+                        <span data-i18n="nav_tours">Tours</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-56 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="uzbekistan-tours.html" class="block px-4 py-2 text-sm text-gold font-bold hover:bg-cream transition" data-i18n="tours_uzbekistan">Uzbekistan tours</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="tours_central_asia">Central Asia tours</a>
+                        <a href="#" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="tours_worldwide">Worldwide tours</a>
+                    </div>
+                </div>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_about">About</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-52 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="about.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="about_us">About Us</a>
+                        <a href="uzbekistan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="about_uzbekistan">About Uzbekistan</a>
+                    </div>
+                </div>
+
+                <a href="index.html#contact" class="hover:text-gold transition" data-i18n="nav_contacts">Contacts</a>
+            </div>
+
+            <!-- Правый блок (ПК) -->
+            <div class="hidden lg:flex items-center space-x-5">
+                <div class="relative lang-switcher">
+                    <button type="button" class="lang-toggle-btn flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-teal-900 hover:text-gold border border-teal-900/20 rounded transition">
+                        <i data-lucide="globe" class="w-4 h-4 text-gold"></i>
+                        <span class="current-lang-label">EN</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <div class="lang-dropdown-list hidden absolute right-0 mt-2 w-40 bg-white shadow-xl border-t-2 border-gold py-1.5 z-50">
+                        <button type="button" data-lang-option="en" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>English</span><span class="text-xs opacity-60">EN</span></button>
+                        <button type="button" data-lang-option="ru" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Русский</span><span class="text-xs opacity-60">RU</span></button>
+                        <button type="button" data-lang-option="fr" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Français</span><span class="text-xs opacity-60">FR</span></button>
+                        <button type="button" data-lang-option="de" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Deutsch</span><span class="text-xs opacity-60">DE</span></button>
+                        <button type="button" data-lang-option="tr" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Türkçe</span><span class="text-xs opacity-60">TR</span></button>
+                    </div>
+                </div>
+                <a href="index.html#contact" class="px-6 py-3 border border-teal-900 text-teal-900 hover:bg-teal-900 hover:text-cream transition duration-300 text-sm font-medium whitespace-nowrap" data-i18n="nav_quote">Get a Quote</a>
+            </div>
+
+            <!-- Язык + Бургер-меню (Мобилки) -->
+            <div class="lg:hidden flex items-center gap-3">
+                <div class="relative lang-switcher">
+                    <button type="button" class="lang-toggle-btn flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-teal-900 border border-teal-900/20 rounded">
+                        <i data-lucide="globe" class="w-3.5 h-3.5 text-gold"></i>
+                        <span class="current-lang-label">EN</span>
+                        <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                    </button>
+                    <div class="lang-dropdown-list hidden absolute right-0 mt-2 w-36 bg-white shadow-xl border-t-2 border-gold py-1.5 z-50">
+                        <button type="button" data-lang-option="en" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">English</button>
+                        <button type="button" data-lang-option="ru" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Русский</button>
+                        <button type="button" data-lang-option="fr" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Français</button>
+                        <button type="button" data-lang-option="de" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Deutsch</button>
+                        <button type="button" data-lang-option="tr" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Türkçe</button>
+                    </div>
+                </div>
+                <button id="mobile-menu-btn" class="text-teal-900 focus:outline-none">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ВЫЕЗЖАЮЩЕЕ МОБИЛЬНОЕ МЕНЮ -->
+    <div id="mobile-menu" class="fixed inset-0 bg-cream z-[60] transform translate-x-full flex flex-col pt-20 px-6 pb-6 overflow-y-auto">
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-teal-900 focus:outline-none">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+
+        <a href="index.html" class="font-serif text-3xl font-bold text-teal-900 mb-6 border-b border-teal-900/10 pb-4" data-i18n="nav_home">Home</a>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_destinations">Destinations</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="uzbekistan.html" class="text-teal-900 text-lg" data-i18n="country_uzbekistan">Uzbekistan</a>
+                <a href="kazakhstan.html" class="text-teal-900 text-lg" data-i18n="country_kazakhstan">Kazakhstan</a>
+                <a href="kyrgyzstan.html" class="text-teal-900 text-lg" data-i18n="country_kyrgyzstan">Kyrgyzstan</a>
+                <a href="tajikistan.html" class="text-teal-900 text-lg" data-i18n="country_tajikistan">Tajikistan</a>
+                <a href="turkmenistan.html" class="text-teal-900 text-lg" data-i18n="country_turkmenistan">Turkmenistan</a>
+                <a href="turkey.html" class="text-teal-900 text-lg" data-i18n="country_turkey">Turkey</a>
+                <a href="azerbaijan.html" class="text-teal-900 text-lg" data-i18n="country_azerbaijan">Azerbaijan</a>
+                <a href="georgia.html" class="text-teal-900 text-lg" data-i18n="country_georgia">Georgia</a>
+                <a href="armenia.html" class="text-teal-900 text-lg" data-i18n="country_armenia">Armenia</a>
+            </div>
+        </div>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_tours">Tours</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="uzbekistan-tours.html" class="text-gold font-bold text-lg" data-i18n="tours_uzbekistan">Uzbekistan tours</a>
+                <a href="#" class="text-teal-900 text-lg" data-i18n="tours_central_asia">Central Asia tours</a>
+                <a href="#" class="text-teal-900 text-lg" data-i18n="tours_worldwide">Worldwide tours</a>
+            </div>
+        </div>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_about">About</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="about.html" class="text-teal-900 text-lg" data-i18n="about_us">About Us</a>
+                <a href="uzbekistan.html" class="text-teal-900 text-lg" data-i18n="about_uzbekistan">About Uzbekistan</a>
+            </div>
+        </div>
+
+        <a href="index.html#contact" class="font-serif text-2xl font-bold text-teal-900 mb-8" id="mobile-contact-link" data-i18n="nav_contacts">Contacts</a>
+        <a href="index.html#contact" class="bg-teal-900 text-cream text-center py-4 rounded font-medium text-lg shadow-lg" data-i18n="nav_quote">Get a Quote</a>
+    </div>
+
+    <!-- ЛИЧНЫЙ КАБИНЕТ (содержимое рисует js/account-page.js) -->
+    <main class="pt-36 md:pt-44 pb-24 px-6 min-h-[75vh]">
+        <div id="account-root">
+            <div class="flex justify-center py-24"><div class="w-10 h-10 border-4 border-gold border-t-transparent rounded-full animate-spin"></div></div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-teal-900 text-cream pt-20 pb-10 px-6 border-t border-cream/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-cream/10 pb-12">
+            <div class="md:col-span-1">
+                <div class="font-serif text-3xl font-bold tracking-tight mb-6 text-gold">TGS</div>
+                <p class="text-cream/60 font-light text-sm mb-6" data-i18n="footer_desc">TGS Travel is a travel expert providing 5-star group & private tours in Europe and Asia. We sell not tours but emotions.</p>
+                <div class="flex items-center space-x-4 text-cream/60">
+                    <a href="https://instagram.com/tgs.travel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="https://t.me/tgs_travel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="send" class="w-5 h-5"></i></a>
+                    <a href="https://facebook.com/tgstravel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_nav">Navigation</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light">
+                    <li><a href="index.html" class="hover:text-gold transition" data-i18n="nav_home">Home</a></li>
+                    <li><a href="uzbekistan-tours.html" class="hover:text-gold transition" data-i18n="footer_uzbekistan_tours">Uzbekistan Tours</a></li>
+                    <li><a href="about.html" class="hover:text-gold transition" data-i18n="about_us">About Us</a></li>
+                    <li><a href="index.html#contact" class="hover:text-gold transition" data-i18n="nav_contacts">Contacts</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_popular">Popular Tours</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light">
+                    <li><a href="tour-orient-journey.html" class="hover:text-gold transition" data-i18n="footer_tour_orient">Orient Journey</a></li>
+                    <li><a href="tour-echoes-silk-road.html" class="hover:text-gold transition" data-i18n="footer_tour_silk">Echoes of the Silk Road</a></li>
+                    <li><a href="tour-3stan.html" class="hover:text-gold transition" data-i18n="footer_tour_3stan">3Stan Tour</a></li>
+                    <li><a href="tour-majestic-minarets.html" class="hover:text-gold transition" data-i18n="footer_tour_minarets">Majestic Minarets Tour</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_hours">Working Hours</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light mb-6">
+                    <li data-i18n="footer_mon_fri">Monday - Friday: 10 AM - 6 PM</li>
+                    <li data-i18n="footer_sat">Saturday: 10 AM - 3 PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto text-center text-cream/40 text-xs mt-8" data-i18n="footer_rights">
+            © 2026 TGS Travel. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        window.PAGE_TRANSLATIONS = {
+            en: {
+                page_title: "My Account | TGS Travel",
+                acc_tab_login: "Sign in", acc_tab_register: "Register",
+                acc_promo_tpl: "Register and get {p}% cashback from every tour to your TGS account. Use bonuses to pay for your next trip!",
+                acc_email: "Email", acc_password: "Password", acc_name: "Full name", acc_phone: "Phone", acc_telegram: "Telegram (optional)",
+                acc_login_btn: "Sign in", acc_register_btn: "Create account", acc_forgot: "Forgot password?",
+                acc_login_error: "Wrong email or password.", acc_register_error: "Error:",
+                acc_check_email: "Almost done! We sent you an email — click the link in it to confirm your account.",
+                acc_enter_email: "Enter your email first.", acc_reset_sent: "We sent a password reset link to your email.",
+                acc_new_password: "Set a new password", acc_save: "Save", acc_saved: "Saved!",
+                acc_hello: "Hello", acc_logout: "Sign out", acc_balance: "Bonus balance",
+                acc_how_tpl: "You get {p}% of the price of every paid tour. Bonuses can cover up to 50% of your next tour.",
+                acc_my_tours: "My tours", acc_no_tours: "You have no bookings yet.", acc_choose_tour: "Choose a tour",
+                acc_profile: "Profile", acc_history: "Bonus history", acc_no_history: "No transactions yet.",
+                acc_pers: "pers.", acc_bonus_word: "bonuses", acc_cashback_word: "cashback",
+                acc_st_new: "New", acc_st_confirmed: "Confirmed", acc_st_paid: "Paid", acc_st_cancelled: "Cancelled"
+            },
+            ru: {
+                page_title: "Личный кабинет | TGS Travel",
+                acc_tab_login: "Вход", acc_tab_register: "Регистрация",
+                acc_promo_tpl: "Зарегистрируйтесь и получайте {p}% кэшбэка с каждого тура на ваш счёт TGS. Оплачивайте бонусами следующие поездки!",
+                acc_email: "Email", acc_password: "Пароль", acc_name: "Имя и фамилия", acc_phone: "Телефон", acc_telegram: "Telegram (необязательно)",
+                acc_login_btn: "Войти", acc_register_btn: "Зарегистрироваться", acc_forgot: "Забыли пароль?",
+                acc_login_error: "Неверный email или пароль.", acc_register_error: "Ошибка:",
+                acc_check_email: "Почти готово! Мы отправили письмо — перейдите по ссылке в нём, чтобы подтвердить аккаунт.",
+                acc_enter_email: "Сначала введите email.", acc_reset_sent: "Ссылка для смены пароля отправлена на ваш email.",
+                acc_new_password: "Новый пароль", acc_save: "Сохранить", acc_saved: "Сохранено!",
+                acc_hello: "Здравствуйте", acc_logout: "Выйти", acc_balance: "Бонусный баланс",
+                acc_how_tpl: "Вы получаете {p}% от стоимости каждого оплаченного тура. Бонусами можно оплатить до 50% следующего тура.",
+                acc_my_tours: "Мои туры", acc_no_tours: "У вас пока нет бронирований.", acc_choose_tour: "Выбрать тур",
+                acc_profile: "Профиль", acc_history: "История бонусов", acc_no_history: "Операций пока нет.",
+                acc_pers: "чел.", acc_bonus_word: "бонусами", acc_cashback_word: "кэшбэк",
+                acc_st_new: "Новая", acc_st_confirmed: "Подтверждена", acc_st_paid: "Оплачена", acc_st_cancelled: "Отменена"
+            },
+            fr: {
+                page_title: "Mon compte | TGS Travel",
+                acc_tab_login: "Connexion", acc_tab_register: "Inscription",
+                acc_promo_tpl: "Inscrivez-vous et recevez {p}% de cashback sur chaque circuit. Utilisez vos bonus pour votre prochain voyage !",
+                acc_email: "E-mail", acc_password: "Mot de passe", acc_name: "Nom complet", acc_phone: "Téléphone", acc_telegram: "Telegram (facultatif)",
+                acc_login_btn: "Se connecter", acc_register_btn: "Créer un compte", acc_forgot: "Mot de passe oublié ?",
+                acc_login_error: "E-mail ou mot de passe incorrect.", acc_register_error: "Erreur :",
+                acc_check_email: "Presque fini ! Nous vous avons envoyé un e-mail — cliquez sur le lien pour confirmer votre compte.",
+                acc_enter_email: "Saisissez d'abord votre e-mail.", acc_reset_sent: "Un lien de réinitialisation a été envoyé à votre e-mail.",
+                acc_new_password: "Nouveau mot de passe", acc_save: "Enregistrer", acc_saved: "Enregistré !",
+                acc_hello: "Bonjour", acc_logout: "Se déconnecter", acc_balance: "Solde bonus",
+                acc_how_tpl: "Vous recevez {p}% du prix de chaque circuit payé. Les bonus couvrent jusqu'à 50% du prochain circuit.",
+                acc_my_tours: "Mes circuits", acc_no_tours: "Aucune réservation pour le moment.", acc_choose_tour: "Choisir un circuit",
+                acc_profile: "Profil", acc_history: "Historique des bonus", acc_no_history: "Aucune opération.",
+                acc_pers: "pers.", acc_bonus_word: "bonus", acc_cashback_word: "cashback",
+                acc_st_new: "Nouvelle", acc_st_confirmed: "Confirmée", acc_st_paid: "Payée", acc_st_cancelled: "Annulée"
+            },
+            de: {
+                page_title: "Mein Konto | TGS Travel",
+                acc_tab_login: "Anmelden", acc_tab_register: "Registrieren",
+                acc_promo_tpl: "Registrieren Sie sich und erhalten Sie {p}% Cashback für jede Tour. Bezahlen Sie Ihre nächste Reise mit Bonus!",
+                acc_email: "E-Mail", acc_password: "Passwort", acc_name: "Vollständiger Name", acc_phone: "Telefon", acc_telegram: "Telegram (optional)",
+                acc_login_btn: "Anmelden", acc_register_btn: "Konto erstellen", acc_forgot: "Passwort vergessen?",
+                acc_login_error: "Falsche E-Mail oder falsches Passwort.", acc_register_error: "Fehler:",
+                acc_check_email: "Fast geschafft! Wir haben Ihnen eine E-Mail gesendet — klicken Sie auf den Link, um Ihr Konto zu bestätigen.",
+                acc_enter_email: "Bitte zuerst die E-Mail eingeben.", acc_reset_sent: "Ein Link zum Zurücksetzen wurde an Ihre E-Mail gesendet.",
+                acc_new_password: "Neues Passwort", acc_save: "Speichern", acc_saved: "Gespeichert!",
+                acc_hello: "Hallo", acc_logout: "Abmelden", acc_balance: "Bonusguthaben",
+                acc_how_tpl: "Sie erhalten {p}% des Preises jeder bezahlten Tour. Mit Bonus bis zu 50% der nächsten Tour bezahlen.",
+                acc_my_tours: "Meine Touren", acc_no_tours: "Noch keine Buchungen.", acc_choose_tour: "Tour auswählen",
+                acc_profile: "Profil", acc_history: "Bonusverlauf", acc_no_history: "Noch keine Buchungen.",
+                acc_pers: "Pers.", acc_bonus_word: "Bonus", acc_cashback_word: "Cashback",
+                acc_st_new: "Neu", acc_st_confirmed: "Bestätigt", acc_st_paid: "Bezahlt", acc_st_cancelled: "Storniert"
+            },
+            tr: {
+                page_title: "Hesabım | TGS Travel",
+                acc_tab_login: "Giriş", acc_tab_register: "Kayıt ol",
+                acc_promo_tpl: "Kayıt olun ve her turdan TGS hesabınıza %{p} nakit iade kazanın. Bir sonraki seyahatinizi bonusla ödeyin!",
+                acc_email: "E-posta", acc_password: "Şifre", acc_name: "Ad Soyad", acc_phone: "Telefon", acc_telegram: "Telegram (isteğe bağlı)",
+                acc_login_btn: "Giriş yap", acc_register_btn: "Hesap oluştur", acc_forgot: "Şifremi unuttum",
+                acc_login_error: "E-posta veya şifre hatalı.", acc_register_error: "Hata:",
+                acc_check_email: "Neredeyse bitti! Size bir e-posta gönderdik — hesabınızı onaylamak için bağlantıya tıklayın.",
+                acc_enter_email: "Önce e-postanızı girin.", acc_reset_sent: "Şifre sıfırlama bağlantısı e-postanıza gönderildi.",
+                acc_new_password: "Yeni şifre", acc_save: "Kaydet", acc_saved: "Kaydedildi!",
+                acc_hello: "Merhaba", acc_logout: "Çıkış", acc_balance: "Bonus bakiyesi",
+                acc_how_tpl: "Ödenen her turun fiyatının %{p}'ini kazanırsınız. Bonuslarla sonraki turun %50'sine kadarını ödeyebilirsiniz.",
+                acc_my_tours: "Turlarım", acc_no_tours: "Henüz rezervasyonunuz yok.", acc_choose_tour: "Tur seç",
+                acc_profile: "Profil", acc_history: "Bonus geçmişi", acc_no_history: "Henüz işlem yok.",
+                acc_pers: "kişi", acc_bonus_word: "bonus", acc_cashback_word: "nakit iade",
+                acc_st_new: "Yeni", acc_st_confirmed: "Onaylandı", acc_st_paid: "Ödendi", acc_st_cancelled: "İptal"
+            }
+        };
+    </script>
+    <script src="lang.js?v=3"></script>
+    <script src="js/tgs-config.js?v=1"></script>
+    <script src="js/tgs-core.js?v=1"></script>
+    <script>lucide.createIcons();</script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, easing: 'ease-in-out-quad', once: true });
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileContactLink = document.getElementById('mobile-contact-link');
+        function toggleMobileMenu() { if (mobileMenu) { mobileMenu.classList.toggle('mobile-menu-open'); document.body.classList.toggle('overflow-hidden'); } }
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', toggleMobileMenu);
+        if (mobileContactLink) mobileContactLink.addEventListener('click', toggleMobileMenu);
+    </script>
+    <script src="js/account-page.js?v=1"></script>
+</body>
+</html>
