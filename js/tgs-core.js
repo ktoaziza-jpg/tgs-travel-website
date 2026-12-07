@@ -13,6 +13,7 @@
             tp_where: "Where?", tp_who: "Who?", tp_why: "Why?",
             tp_days: "Days", tp_duration: "Duration", tp_from: "from", tp_price_pp: "Price Per Person",
             tp_people: "People", tp_discount: "Discount", tp_itinerary: "Itinerary",
+            tp_inc_title: "What's Included", tp_inc_yes: "Included", tp_inc_no: "Not Included",
             tp_dur_note: "This will be enough to explore and go on excursions.",
             tp_price_note: "Accommodation, insurance, transport, and excursions are included.",
             tp_group_note: "We enjoy organizing tours for small groups of like-minded people.",
@@ -31,6 +32,7 @@
             tp_where: "Куда?", tp_who: "Для кого?", tp_why: "Почему?",
             tp_days: "дней", tp_duration: "Длительность", tp_from: "от", tp_price_pp: "Цена за человека",
             tp_people: "человек", tp_discount: "Скидка", tp_itinerary: "Программа тура",
+            tp_inc_title: "Что включено", tp_inc_yes: "Включено", tp_inc_no: "Не включено",
             tp_dur_note: "Этого достаточно, чтобы всё увидеть и съездить на экскурсии.",
             tp_price_note: "Проживание, страховка, транспорт и экскурсии включены.",
             tp_group_note: "Мы любим собирать небольшие группы единомышленников.",
@@ -49,6 +51,7 @@
             tp_where: "Où ?", tp_who: "Pour qui ?", tp_why: "Pourquoi ?",
             tp_days: "jours", tp_duration: "Durée", tp_from: "à partir de", tp_price_pp: "Prix par personne",
             tp_people: "personnes", tp_discount: "Réduction", tp_itinerary: "Itinéraire",
+            tp_inc_title: "Ce qui est inclus", tp_inc_yes: "Inclus", tp_inc_no: "Non inclus",
             tp_dur_note: "Suffisant pour tout découvrir et profiter des excursions.",
             tp_price_note: "Hébergement, assurance, transport et excursions inclus.",
             tp_group_note: "Nous aimons organiser des voyages en petits groupes.",
@@ -67,6 +70,7 @@
             tp_where: "Wohin?", tp_who: "Für wen?", tp_why: "Warum?",
             tp_days: "Tage", tp_duration: "Dauer", tp_from: "ab", tp_price_pp: "Preis pro Person",
             tp_people: "Personen", tp_discount: "Rabatt", tp_itinerary: "Reiseverlauf",
+            tp_inc_title: "Leistungen", tp_inc_yes: "Inklusive", tp_inc_no: "Nicht inklusive",
             tp_dur_note: "Genug Zeit für Besichtigungen und Ausflüge.",
             tp_price_note: "Unterkunft, Versicherung, Transport und Ausflüge inklusive.",
             tp_group_note: "Wir organisieren gerne Reisen für kleine Gruppen.",
@@ -85,6 +89,7 @@
             tp_where: "Nereye?", tp_who: "Kimler için?", tp_why: "Neden?",
             tp_days: "Gün", tp_duration: "Süre", tp_from: "başlayan fiyatlarla", tp_price_pp: "Kişi Başı Fiyat",
             tp_people: "Kişi", tp_discount: "İndirim", tp_itinerary: "Tur Programı",
+            tp_inc_title: "Fiyata Dahil Olanlar", tp_inc_yes: "Dahil", tp_inc_no: "Dahil Değil",
             tp_dur_note: "Keşfetmek ve gezilere katılmak için yeterli bir süre.",
             tp_price_note: "Konaklama, sigorta, ulaşım ve geziler dahildir.",
             tp_group_note: "Benzer ruhlu küçük gruplar için turlar düzenliyoruz.",
@@ -247,9 +252,25 @@
         }
     }
 
+    // ── Тексты страницы, исправленные в админке (таблица page_texts) ──
+    TGS.pageName = function () {
+        return (location.pathname.split("/").pop() || "index.html").toLowerCase();
+    };
+    async function loadPageTexts() {
+        if (!window.PAGE_TRANSLATIONS) return;
+        const db = await TGS.ready;
+        if (!db) return;
+        const { data, error } = await db.from("page_texts").select("key,lang,value").eq("page", TGS.pageName());
+        if (error || !data || !data.length) return;
+        const pt = window.PAGE_TRANSLATIONS;
+        data.forEach((r) => { pt[r.lang] = pt[r.lang] || {}; pt[r.lang][r.key] = r.value; });
+        TGS.applyLang();
+    }
+
     function init() {
         mountAccountButton();
         renderTourGrids();
+        loadPageTexts();
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
     else init();

@@ -58,7 +58,7 @@
 
     function render() {
         const r = ru();
-        const cover = tour.cover_image || tour.main_image || "tgslogo.png";
+        const cover = tour.hero_image || tour.cover_image || tour.main_image || "tgslogo.png";
         const main = tour.main_image || tour.cover_image;
         const gallery = arr(tour.gallery);
         texts.t_title = (l) => val(l, (c) => c.title);
@@ -71,7 +71,8 @@
             '<div class="absolute inset-0 z-0"><img src="' + esc(cover) + '" alt="" class="w-full h-full object-cover opacity-30"><div class="absolute inset-0 bg-teal-900/60"></div></div>' +
             '<div class="relative z-10 text-center px-6 max-w-3xl">' +
             '<div class="text-xs font-bold tracking-widest text-gold uppercase mb-4" data-aos="fade-up"><a href="index.html" class="hover:text-cream transition" data-i18n="nav_home">Home</a> > <span data-i18n="t_title"></span></div>' +
-            '<h1 class="font-serif text-5xl md:text-6xl text-cream font-bold leading-tight" data-aos="fade-up" data-aos-delay="100" data-i18n="t_title"></h1>' +
+            '<h1 class="font-serif text-4xl md:text-6xl text-cream font-bold leading-tight' + (r.subtitle ? " mb-4" : "") + '" data-aos="fade-up" data-aos-delay="100" ' + tx("t_heading", (c) => c.page_heading || c.title) + "></h1>" +
+            (r.subtitle ? '<p class="text-cream/85 text-sm md:text-lg font-light" data-aos="fade-up" data-aos-delay="200" ' + tx("t_subtitle", (c) => c.subtitle) + "></p>" : "") +
             "</div></section>";
 
         // MAIN IMAGE
@@ -89,17 +90,20 @@
         // JOIN US + INFO CARDS + БРОНИРОВАНИЕ
         const pct = TGS.cashbackPercent();
         let cards = "";
-        if (tour.duration_days) cards += infoCard("hourglass", "t_ic1", (l) => '<span class="text-gold">' + tour.duration_days + " " + esc(ui(l, "tp_days")) + "</span> " + esc(ui(l, "tp_duration")), "t_ic1_d", (c) => c.duration_note, "tp_dur_note");
-        cards += infoCard("circle-dollar-sign", "t_ic2", (l) => esc(ui(l, "tp_from")) + ' <span class="text-gold">' + TGS.money(tour.price) + "</span> " + esc(ui(l, "tp_price_pp")), "t_ic2_d", (c) => c.price_note, "tp_price_note");
-        if (tour.group_size) cards += infoCard("users", "t_ic3", (l) => '<span class="text-gold">' + esc(tour.group_size) + "</span> " + esc(ui(l, "tp_people")), "t_ic3_d", (c) => c.group_note, "tp_group_note");
-        if (tour.discount) cards += infoCard("tag", "t_ic4", (l) => '<span class="text-gold">' + esc(tour.discount) + "</span> " + esc(ui(l, "tp_discount")), "t_ic4_d", (c) => c.discount_note, "tp_disc_note");
+        // Подпись карточки: своя из тура (c.<field>) или стандартная
+        const lab = (l, field, uiKey) => esc(val(l, (c) => c[field]) || ui(l, uiKey));
+        if (tour.duration_days) cards += infoCard("hourglass", "t_ic1", (l) => '<span class="text-gold">' + tour.duration_days + " " + esc(ui(l, "tp_days")) + "</span> " + lab(l, "duration_label", "tp_duration"), "t_ic1_d", (c) => c.duration_note, "tp_dur_note");
+        cards += infoCard("circle-dollar-sign", "t_ic2", (l) => esc(ui(l, "tp_from")) + ' <span class="text-gold">' + TGS.money(tour.price) + "</span> " + lab(l, "price_label", "tp_price_pp"), "t_ic2_d", (c) => c.price_note, "tp_price_note");
+        if (tour.group_size) cards += infoCard("users", "t_ic3", (l) => { const pre = val(l, (c) => c.group_prefix); return (pre ? esc(pre) + " " : "") + '<span class="text-gold">' + esc(tour.group_size) + "</span> " + lab(l, "group_label", "tp_people"); }, "t_ic3_d", (c) => c.group_note, "tp_group_note");
+        if (tour.discount || r.discount_value) cards += infoCard("tag", "t_ic4", (l) => '<span class="text-gold">' + esc(val(l, (c) => c.discount_value) || tour.discount) + "</span> " + lab(l, "discount_label", "tp_discount"), "t_ic4_d", (c) => c.discount_note, "tp_disc_note");
         texts.t_cashback = (l) => ui(l, "tp_cashback").split("{p}").join(pct);
 
         h += '<section class="py-20 px-6 max-w-7xl mx-auto bg-white"><div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">' +
             '<div data-aos="fade-right">' +
             (r.join_badge ? '<div class="text-xs font-bold tracking-widest text-gold uppercase mb-4" ' + tx("t_join_badge", (c) => c.join_badge) + "></div>" : "") +
             '<h2 class="font-serif text-4xl md:text-5xl font-bold text-teal-900 mb-6 leading-tight" ' + tx("t_join_title", (c) => c.join_title || c.title) + "></h2>" +
-            (r.join_p ? '<p class="text-teal-900/70 font-light mb-8 leading-relaxed" ' + tx("t_join_p", (c) => c.join_p) + "></p>" : "") +
+            String(r.join_p || "").split(/\n\s*\n/).filter((s) => s.trim()).map((_, i) =>
+                '<p class="text-teal-900/70 font-light mb-6 leading-relaxed" ' + tx("t_join_p" + i, (c) => String(c.join_p || "").split(/\n\s*\n/)[i]) + "></p>").join("") +
             '<div class="mb-10">' +
             '<button type="button" id="book-btn" class="inline-flex items-center gap-2 bg-gold text-cream px-8 py-4 font-medium tracking-wide hover:bg-teal-900 transition duration-300 shadow-lg"><i data-lucide="calendar-check" class="w-5 h-5"></i><span data-i18n="tp_book">Book this tour</span></button>' +
             '<div class="flex items-center gap-2 text-sm text-teal-900/70 mt-3"><i data-lucide="gift" class="w-4 h-4 text-gold"></i><span data-i18n="t_cashback"></span></div>' +
@@ -114,7 +118,8 @@
         const days = arr(r.days);
         if (days.length || arr(tour.route).length) {
             h += '<section class="py-20 px-6 max-w-3xl mx-auto">' +
-                '<h2 class="font-serif text-4xl md:text-5xl font-bold text-gold text-center mb-10" data-aos="fade-up" data-i18n="tp_itinerary">Itinerary</h2>' +
+                '<h2 class="font-serif text-4xl md:text-5xl font-bold text-gold text-center ' + (r.itinerary_hint ? "mb-3" : "mb-10") + '" data-aos="fade-up" ' + th("t_it_title", (l) => esc(val(l, (c) => c.itinerary_title) || ui(l, "tp_itinerary"))) + "></h2>" +
+                (r.itinerary_hint ? '<p class="text-teal-900/60 text-sm font-light text-center mb-10" ' + tx("t_it_hint", (c) => c.itinerary_hint) + "></p>" : "") +
                 (arr(tour.route).length ? '<div class="mb-10 rounded-2xl overflow-hidden border border-teal-900/15 shadow-lg relative z-0 h-[300px] md:h-[360px]"><div id="tourRouteMap" style="width:100%;height:100%;background:#f8f9fa;"></div></div>' : "") +
                 '<div class="space-y-0 border-t border-teal-900/10" id="itinerary-accordion">' +
                 days.map((_, i) =>
@@ -126,6 +131,22 @@
                     th("t_d" + i + "_b", (l) => arr(val(l, (c) => c.days[i].items)).map((it) => "<p>- " + esc(it) + "</p>").join("")) +
                     "></div></div></div>").join("") +
                 "</div></section>";
+        }
+
+        // ЧТО ВКЛЮЧЕНО / НЕ ВКЛЮЧЕНО
+        const inc = arr(r.included), exc = arr(r.excluded);
+        if (inc.length || exc.length) {
+            const box = (list, key, prefix, icon, color, border, aos) => list.length ?
+                '<div class="bg-cream p-8 rounded-xl border-t-4 ' + border + '" data-aos="' + aos + '">' +
+                '<h3 class="font-serif text-2xl font-bold text-teal-900 mb-5" data-i18n="' + key + '"></h3><ul class="space-y-3 text-sm text-teal-900/80">' +
+                list.map((_, i) => '<li class="flex items-start"><i data-lucide="' + icon + '" class="w-5 h-5 mr-3 ' + color + ' flex-shrink-0 mt-0.5"></i><span ' +
+                    tx(prefix + i, (c) => (prefix === "t_inc" ? c.included : c.excluded)[i]) + "></span></li>").join("") + "</ul></div>" : "";
+            h += '<section class="py-20 px-6 bg-white"><div class="max-w-5xl mx-auto">' +
+                '<h2 class="font-serif text-3xl md:text-4xl font-bold text-teal-900 text-center mb-12" data-aos="fade-up" data-i18n="tp_inc_title"></h2>' +
+                '<div class="grid grid-cols-1 ' + (inc.length && exc.length ? "md:grid-cols-2" : "") + ' gap-8">' +
+                box(inc, "tp_inc_yes", "t_inc", "check-circle", "text-emerald-600", "border-teal-900", "fade-right") +
+                box(exc, "tp_inc_no", "t_exc", "x-circle", "text-red-500", "border-gold", "fade-left") +
+                "</div></div></section>";
         }
 
         // ОПИСАНИЕ ГОРОДОВ + ФОТО

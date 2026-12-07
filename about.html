@@ -408,7 +408,7 @@
                     <div class="timeline-dot w-8 h-8 md:w-12 md:h-12 -translate-x-1/2 left-5 md:left-10">
                         <i data-lucide="flag" class="w-4 h-4 md:w-5 md:h-5 text-cream"></i>
                     </div>
-                    <div class="text-[10px] md:text-xs font-bold tracking-widest text-gold uppercase mb-1 md:mb-2 mt-1">2010</div>
+                    <div class="text-[10px] md:text-xs font-bold tracking-widest text-gold uppercase mb-1 md:mb-2 mt-1" data-i18n="tl1_k">2010</div>
                     <h3 class="font-serif text-lg md:text-xl font-bold text-teal-900 mb-2" data-i18n="tl1_t">Where It All Began</h3>
                     <p class="text-teal-900/70 font-light text-xs md:text-sm leading-relaxed max-w-lg" data-i18n="tl1_d">TGS Travel was founded by a small team of people passionate about tourism and lifetime adventures — with a simple goal: to share Central Asia with the world.</p>
                 </div>
@@ -451,6 +451,31 @@
             </div>
         </div>
     </section>
+
+    <!-- GALLERY: THROUGH THE YEARS -->
+    <!-- фото добавляются в админке → вкладка «Галерея» -->
+    <section id="gallery" class="hidden py-16 md:py-24 px-6 bg-cream">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-10 md:mb-12" data-aos="fade-up">
+                <div class="text-xs font-bold tracking-widest text-gold uppercase mb-2 md:mb-4" data-i18n="gal_badge">Moments We Treasure</div>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-teal-900 mb-4" data-i18n="gal_title">Through the Years</h2>
+                <p class="text-teal-900/70 font-light max-w-2xl mx-auto text-sm md:text-base" data-i18n="gal_desc">Excursions, exhibitions and unforgettable moments with our travelers — the story of TGS Travel in photographs.</p>
+            </div>
+            <div id="gallery-filters" class="flex flex-wrap justify-center gap-2 mb-10" data-aos="fade-up"></div>
+            <div id="gallery-grid" class="columns-2 md:columns-3 lg:columns-4 gap-3 md:gap-4"></div>
+        </div>
+    </section>
+
+    <!-- Просмотр фото -->
+    <div id="gallery-lightbox" class="hidden fixed inset-0 z-[120] bg-black/90 flex items-center justify-center p-4">
+        <button type="button" id="gl-close" class="absolute top-4 right-5 text-white/80 hover:text-gold text-4xl leading-none">×</button>
+        <button type="button" id="gl-prev" class="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 text-white/70 hover:text-gold p-3"><i data-lucide="chevron-left" class="w-9 h-9"></i></button>
+        <button type="button" id="gl-next" class="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 text-white/70 hover:text-gold p-3"><i data-lucide="chevron-right" class="w-9 h-9"></i></button>
+        <figure class="max-w-5xl w-full text-center">
+            <img id="gl-img" src="" alt="" class="max-h-[78vh] mx-auto object-contain shadow-2xl">
+            <figcaption class="mt-4 text-cream/90 text-sm"><span id="gl-year" class="text-gold font-bold tracking-widest mr-2"></span><span id="gl-cap"></span></figcaption>
+        </figure>
+    </div>
 
     <!-- PULL QUOTE -->
     <section class="bg-teal-900 text-cream py-16 md:py-20 text-center px-6 overflow-hidden">
@@ -534,6 +559,10 @@
         window.PAGE_TRANSLATIONS = {
             en: {
                 page_title: "About Us | TGS Travel",
+                tl1_k: "2010",
+                gal_badge: "Moments We Treasure", gal_title: "Through the Years",
+                gal_desc: "Excursions, exhibitions and unforgettable moments with our travelers — the story of TGS Travel in photographs.",
+                gal_all: "All years", gal_cat_excursion: "Excursions", gal_cat_exhibition: "Exhibitions", gal_cat_event: "Events", gal_cat_team: "Our team", gal_cat_other: "Other",
                 badge_since: "Since 2010",
                 badge_partner: "Trusted travel partner",
                 about_badge: "Uzbekistan and Central Asia Touroperator",
@@ -571,6 +600,10 @@
             },
             ru: {
                 page_title: "О компании | TGS Travel",
+                tl1_k: "2010",
+                gal_badge: "Моменты, которыми мы дорожим", gal_title: "Сквозь годы",
+                gal_desc: "Экскурсии, выставки и незабываемые моменты с нашими путешественниками — история TGS Travel в фотографиях.",
+                gal_all: "Все годы", gal_cat_excursion: "Экскурсии", gal_cat_exhibition: "Выставки", gal_cat_event: "События", gal_cat_team: "Наша команда", gal_cat_other: "Другое",
                 badge_since: "С 2010 года",
                 badge_partner: "Надёжный партнёр в путешествиях",
                 about_badge: "Туроператор по Узбекистану и Центральной Азии",
@@ -608,6 +641,10 @@
             },
             fr: {
                 page_title: "À propos de nous | TGS Travel",
+                tl1_k: "2010",
+                gal_badge: "Des moments précieux", gal_title: "Au fil des années",
+                gal_desc: "Excursions, salons et moments inoubliables avec nos voyageurs — l'histoire de TGS Travel en images.",
+                gal_all: "Toutes les années", gal_cat_excursion: "Excursions", gal_cat_exhibition: "Salons", gal_cat_event: "Événements", gal_cat_team: "Notre équipe", gal_cat_other: "Autres",
                 badge_since: "Depuis 2010",
                 badge_partner: "Partenaire de voyage de confiance",
                 about_badge: "Tour-opérateur en Ouzbékistan et Asie centrale",
@@ -645,6 +682,10 @@
             },
             de: {
                 page_title: "Über uns | TGS Travel",
+                tl1_k: "2010",
+                gal_badge: "Momente, die uns wichtig sind", gal_title: "Im Laufe der Jahre",
+                gal_desc: "Ausflüge, Messen und unvergessliche Momente mit unseren Reisenden — die Geschichte von TGS Travel in Bildern.",
+                gal_all: "Alle Jahre", gal_cat_excursion: "Ausflüge", gal_cat_exhibition: "Messen", gal_cat_event: "Events", gal_cat_team: "Unser Team", gal_cat_other: "Sonstiges",
                 badge_since: "Seit 2010",
                 badge_partner: "Verlässlicher Reisepartner",
                 about_badge: "Reiseveranstalter für Usbekistan und Zentralasien",
@@ -682,6 +723,10 @@
             },
             tr: {
                 page_title: "Hakkımızda | TGS Travel",
+                tl1_k: "2010",
+                gal_badge: "Değer Verdiğimiz Anlar", gal_title: "Yıllar Boyunca",
+                gal_desc: "Geziler, fuarlar ve gezginlerimizle unutulmaz anlar — fotoğraflarla TGS Travel'ın hikâyesi.",
+                gal_all: "Tüm yıllar", gal_cat_excursion: "Geziler", gal_cat_exhibition: "Fuarlar", gal_cat_event: "Etkinlikler", gal_cat_team: "Ekibimiz", gal_cat_other: "Diğer",
                 badge_since: "2010'dan Beri",
                 badge_partner: "Güvenilir seyahat ortağınız",
                 about_badge: "Özbekistan ve Orta Asya Tur Operatörü",
@@ -719,7 +764,8 @@
             }
         };
     </script>
-    <script src="lang.js"></script>
+    <script src="lang.js?v=3"></script>
+    <script src="js/gallery.js?v=1" defer></script>
 
     <!-- СКРИПТЫ -->
     <script>

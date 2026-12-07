@@ -71,7 +71,7 @@
     function openTab(name) {
         $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
         history.replaceState(null, "", "#" + name);
-        ({ tours: renderTours, bookings: renderBookings, clients: renderClients, settings: renderSettings }[name] || renderTours)();
+        ({ tours: renderTours, bookings: renderBookings, clients: renderClients, gallery: renderGallery, pages: renderPages, settings: renderSettings }[name] || renderTours)();
     }
 
     async function refreshNewCount() {
@@ -85,7 +85,7 @@
     async function renderTours() {
         root.innerHTML = '<div class="flex flex-wrap justify-between items-center gap-3 mb-6"><h1 class="font-serif text-3xl font-bold">Туры</h1>' +
             '<button id="new-tour" class="btn btn-gold"><i data-lucide="plus" class="w-4 h-4"></i>Новый тур</button></div><div id="tour-list" class="card overflow-x-auto">Загрузка…</div>' +
-            '<p class="hint mt-4">Старые туры (Orient Journey, Echoes of the Silk Road, 3Stan, Majestic Minarets) сделаны отдельными страницами и здесь не отображаются — они остаются на сайте как есть.</p>';
+            '<p class="hint mt-4">Цену и тексты меняйте на русском — при сохранении переводятся только изменённые тексты, остальные переводы остаются прежними.</p>';
         $("#new-tour").onclick = () => renderTourEditor(null);
         icons();
         const { data, error } = await db.from("tours").select("id,slug,status,price,category,show_on_home,cover_image,content,updated_at").order("sort_order").order("created_at", { ascending: false });
@@ -173,6 +173,8 @@
                 inp("slug", "Адрес страницы", t.slug, "заполнится автоматически", "Латиница, будет: tgstraveluz.com/tour.html?t=<b>адрес</b>") +
                 inp("route", "Города маршрута (по порядку, через запятую) *", routeNames, "Ташкент, Самарканд, Бухара", "По ним строится карта маршрута") +
                 inp("cities_line", "Подпись над названием", r.cities_line, "Ташкент, Самарканд, Бухара", "Если пусто — возьмём города маршрута") +
+                inp("page_heading", "Заголовок на странице тура", r.page_heading, "Если пусто — название тура", "Можно длиннее, чем в карточке") +
+                inp("subtitle", "Подзаголовок под заголовком", r.subtitle, "15 дней · 13 городов · Старт и финиш в Ташкенте") +
                 "</div>" +
                 area("short_desc", "Короткое описание для карточки *", r.short_desc, "Прогулка по векам истории легендарных городов Узбекистана.", "1 предложение", 2) +
                 '<div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4">' +
@@ -190,7 +192,8 @@
 
             sec("Фотографии",
                 '<div class="grid md:grid-cols-2 gap-6">' +
-                imageField("cover_image", "Обложка (карточка и фон шапки) *", t.cover_image) +
+                imageField("cover_image", "Обложка (карточка тура) *", t.cover_image) +
+                imageField("hero_image", "Фон шапки страницы", t.hero_image, "Если пусто — используется обложка") +
                 imageField("main_image", "Большое фото под шапкой", t.main_image, "Если пусто — используется обложка") +
                 imageField("gallery0", "Фото к описанию городов №1", g[0]) +
                 imageField("gallery1", "Фото к описанию городов №2", g[1]) +
@@ -211,12 +214,27 @@
                 inp("price_note", "Подпись под ценой", r.price_note, "Проживание, страховка, транспорт и экскурсии включены.") +
                 inp("group_note", "Подпись под группой", r.group_note, "Пусто — стандартный текст") +
                 inp("discount_note", "Подпись под скидкой", r.discount_note, "Забронируйте три тура и получите скидку -15%!") +
-                "</div>") +
+                "</div>" +
+                '<details class="border border-teal-900/10 p-3"><summary class="text-sm cursor-pointer text-teal-500">Свои заголовки карточек (необязательно)</summary><div class="grid md:grid-cols-3 gap-4 mt-4">' +
+                inp("duration_label", "Длительность — слово после дней", r.duration_label, "длительность") +
+                inp("price_label", "Цена — слово после цены", r.price_label, "за человека") +
+                inp("group_prefix", "Группа — слово перед числом", r.group_prefix, "До") +
+                inp("group_label", "Группа — слово после числа", r.group_label, "человек") +
+                inp("discount_value", "4-я карточка — выделенное слово", r.discount_value, "Бесплатная", "Вместо скидки, например «Бесплатная» + «отмена»") +
+                inp("discount_label", "4-я карточка — слово после", r.discount_label, "отмена") +
+                "</div></details>") +
 
             sec("Программа по дням",
+                '<div class="grid md:grid-cols-2 gap-4">' + inp("itinerary_title", "Заголовок программы", r.itinerary_title, "Если пусто — «Программа тура»") +
+                inp("itinerary_hint", "Подсказка под заголовком", r.itinerary_hint, "Нажимайте на день, чтобы увидеть его на карте") + "</div>" +
                 '<div id="days" class="space-y-3">' + (r.days && r.days.length ? r.days : [{}]).map(dayRow).join("") + "</div>" +
                 '<button type="button" id="add-day" class="btn btn-line"><i data-lucide="plus" class="w-4 h-4"></i>Добавить день</button>' +
                 '<div class="hint">Пишите название города в заголовке дня — тогда на карте будет подсвечиваться нужный город.</div>') +
+
+            sec("Что включено в стоимость",
+                '<div class="grid md:grid-cols-2 gap-4">' +
+                area("included", "Включено", (r.included || []).join("\n"), "Проживание в отелях 4*\nГиды\nТрансферы", "Каждый пункт с новой строки. Пусто — блок не показывается", 5) +
+                area("excluded", "Не включено", (r.excluded || []).join("\n"), "Авиабилеты\nСтраховка", "", 5) + "</div>") +
 
             sec("Описание городов и изюминки тура",
                 area("city_texts", "Описание городов", (r.city_texts || []).join("\n\n"), "Абзацы разделяйте пустой строкой", "Показывается рядом с двумя фото. Обычно 2–4 абзаца.", 6) +
@@ -227,7 +245,7 @@
                 '<button type="button" id="add-faq" class="btn btn-line"><i data-lucide="plus" class="w-4 h-4"></i>Добавить вопрос</button>') +
 
             '<div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-teal-900/10 z-50"><div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center gap-3 justify-end">' +
-            '<label class="flex items-center gap-2 text-sm mr-auto"><input type="checkbox" name="retranslate" checked class="w-4 h-4 accent-[#FFA62B]"> Перевести на EN / FR / DE / TR</label>' +
+            '<label class="flex items-center gap-2 text-sm mr-auto" title="Переводятся только изменённые тексты, остальные переводы остаются как были"><input type="checkbox" name="retranslate" checked class="w-4 h-4 accent-[#FFA62B]"> Перевести изменённые тексты на EN / FR / DE / TR</label>' +
             '<span id="save-status" class="text-sm text-teal-900/60"></span>' +
             (isNew ? "" : '<a class="btn btn-line" target="_blank" href="' + TGS.tourUrl(t.slug) + '">Посмотреть</a>') +
             '<button type="submit" class="btn btn-gold"><i data-lucide="save" class="w-4 h-4"></i>Сохранить</button></div></div>' +
@@ -285,6 +303,12 @@
                 join_badge: f.join_badge.value.trim(), join_title: f.join_title.value.trim(), join_p: f.join_p.value.trim(),
                 duration_note: f.duration_note.value.trim(), price_note: f.price_note.value.trim(),
                 group_note: f.group_note.value.trim(), discount_note: f.discount_note.value.trim(),
+                page_heading: f.page_heading.value.trim(), subtitle: f.subtitle.value.trim(),
+                duration_label: f.duration_label.value.trim(), price_label: f.price_label.value.trim(),
+                group_prefix: f.group_prefix.value.trim(), group_label: f.group_label.value.trim(),
+                discount_value: f.discount_value.value.trim(), discount_label: f.discount_label.value.trim(),
+                itinerary_title: f.itinerary_title.value.trim(), itinerary_hint: f.itinerary_hint.value.trim(),
+                included: lines(f.included.value), excluded: lines(f.excluded.value),
                 days: $$(".day-row").map((row) => ({ title: $(".day-title", row).value.trim(), items: lines($(".day-items", row).value) })).filter((d) => d.title || d.items.length),
                 city_texts: paras(f.city_texts.value),
                 highlights: paras(f.highlights.value),
@@ -311,7 +335,9 @@
                 let content = Object.assign({}, t.content || {}, { ru });
                 if (f.retranslate.checked || isNew) {
                     const names = { en: "английский", fr: "французский", de: "немецкий", tr: "турецкий" };
-                    const tr = await TGSTranslate.translateContent(ru, (l) => (st.textContent = "Перевожу на " + names[l] + "…"));
+                    // переводим только изменённые тексты, остальное берём из прежних переводов
+                    const tr = await TGSTranslate.translateContent(ru, (l) => (st.textContent = "Перевожу на " + names[l] + "…"), isNew ? null : t.content);
+                    delete tr._translated;
                     content = Object.assign({ ru }, tr);
                 }
 
@@ -322,7 +348,7 @@
                     sort_order: parseInt(f.sort_order.value, 10) || 100,
                     price: Number(f.price.value), duration_days: parseInt(f.duration_days.value, 10) || null,
                     group_size: f.group_size.value.trim() || null, discount: f.discount.value.trim() || null,
-                    cover_image: img("cover_image"), main_image: img("main_image") || null,
+                    cover_image: img("cover_image"), main_image: img("main_image") || null, hero_image: img("hero_image") || null,
                     gallery: [img("gallery0"), img("gallery1")].filter(Boolean),
                     route, content
                 };
@@ -423,6 +449,185 @@
         }
         draw();
         $("#csearch").oninput = (e) => draw(e.target.value);
+    }
+
+    // ═══════════════ ГАЛЕРЕЯ ═══════════════
+    const GCAT = { excursion: "Экскурсии", exhibition: "Выставки", event: "События", team: "Наша команда", other: "Другое" };
+    const catOptions = (sel) => Object.keys(GCAT).map((k) => '<option value="' + k + '"' + (k === sel ? " selected" : "") + ">" + GCAT[k] + "</option>").join("");
+
+    async function translateCaption(ru) {
+        const caption = { ru };
+        if (!ru) return {};
+        for (const l of TGSTranslate.TARGETS) {
+            try { caption[l] = (await TGSTranslate.translateList([ru], "ru", l))[0] || ru; } catch (e) { caption[l] = ru; }
+        }
+        return caption;
+    }
+
+    async function renderGallery() {
+        const yearNow = new Date().getFullYear();
+        root.innerHTML = '<div class="flex flex-wrap justify-between items-end gap-3 mb-6"><div><h1 class="font-serif text-3xl font-bold">Галерея «Сквозь годы»</h1>' +
+            '<p class="text-sm text-teal-900/60">Фото показываются на странице <a class="text-teal-500" target="_blank" href="about.html#gallery">About Us</a>, с фильтром по годам. Пока фото нет — раздел на сайте скрыт.</p></div></div>' +
+            '<form id="g-upload" class="card grid md:grid-cols-5 gap-4 items-end mb-8">' +
+            '<label class="block md:col-span-2"><span class="lbl">Фотографии (можно выбрать сразу несколько)</span><input type="file" name="files" accept="image/*" multiple required class="text-sm w-full"></label>' +
+            '<label class="block"><span class="lbl">Год</span><input name="year" type="number" min="2000" max="2100" value="' + yearNow + '" class="fld"></label>' +
+            '<label class="block"><span class="lbl">Категория</span><select name="category" class="fld">' + catOptions("excursion") + "</select></label>" +
+            '<label class="block md:col-span-4"><span class="lbl">Подпись (на русском, переведётся автоматически)</span><input name="caption" class="fld" placeholder="Например: Экскурсия в Хиву с группой из Франции"></label>' +
+            '<button class="btn btn-gold justify-center"><i data-lucide="upload" class="w-4 h-4"></i>Загрузить</button>' +
+            '<div id="g-status" class="md:col-span-5 text-sm text-teal-900/60"></div></form>' +
+            '<div id="g-list">Загрузка…</div>';
+        icons();
+        $("#g-upload").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const f = e.target, files = Array.from(f.files.files), st = $("#g-status"), btn = f.querySelector("button");
+            if (!files.length) return;
+            btn.disabled = true;
+            try {
+                st.textContent = "Перевожу подпись…";
+                const caption = await translateCaption(f.caption.value.trim());
+                const rows = [];
+                for (let i = 0; i < files.length; i++) {
+                    st.textContent = "Загружаю фото " + (i + 1) + " из " + files.length + "…";
+                    rows.push({ image_url: await uploadImage(files[i], "gallery"), year: parseInt(f.year.value, 10) || null, category: f.category.value, caption });
+                }
+                const { error } = await db.from("gallery").insert(rows);
+                if (error) throw error;
+                toast("Добавлено фото: " + rows.length);
+                renderGallery();
+            } catch (err) { toast("Ошибка: " + (err.message || err), false); btn.disabled = false; st.textContent = ""; }
+        });
+
+        const { data, error } = await db.from("gallery").select("*").order("year", { ascending: false, nullsFirst: false }).order("sort_order").order("created_at", { ascending: false });
+        if (error) return ($("#g-list").textContent = "Ошибка: " + error.message);
+        if (!data.length) return ($("#g-list").innerHTML = '<p class="card text-sm text-teal-900/60 text-center">Фото пока нет.</p>');
+        const byYear = {};
+        data.forEach((p) => (byYear[p.year || "Без года"] = byYear[p.year || "Без года"] || []).push(p));
+        $("#g-list").innerHTML = Object.keys(byYear).sort((a, b) => (parseInt(b, 10) || 0) - (parseInt(a, 10) || 0)).map((y) =>
+            '<h2 class="font-serif text-2xl font-bold mt-6 mb-3">' + esc(y) + ' <span class="text-sm font-sans font-normal text-teal-900/50">' + byYear[y].length + " фото</span></h2>" +
+            '<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">' + byYear[y].map((p) =>
+                '<div class="card !p-3 space-y-2" data-gid="' + p.id + '"><img src="' + esc(p.image_url) + '" class="w-full h-40 object-cover rounded" loading="lazy">' +
+                '<div class="grid grid-cols-2 gap-2"><input type="number" class="fld g-year" value="' + esc(p.year || "") + '" placeholder="Год"><select class="fld g-cat">' + catOptions(p.category) + "</select></div>" +
+                '<input class="fld g-cap" value="' + esc((p.caption && p.caption.ru) || "") + '" placeholder="Подпись">' +
+                '<div class="flex gap-2"><button class="btn btn-line flex-1 justify-center g-save">Сохранить</button><button class="btn btn-red !px-2 g-del" title="Удалить"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>'
+            ).join("") + "</div>").join("");
+        $$("[data-gid]").forEach((card) => {
+            const id = card.dataset.gid, p = data.find((x) => x.id === id);
+            $(".g-save", card).onclick = async () => {
+                const ru = $(".g-cap", card).value.trim();
+                const caption = ru === ((p.caption && p.caption.ru) || "") ? p.caption : await translateCaption(ru);
+                const { error } = await db.from("gallery").update({ year: parseInt($(".g-year", card).value, 10) || null, category: $(".g-cat", card).value, caption }).eq("id", id);
+                if (error) return toast("Ошибка: " + error.message, false);
+                toast("Сохранено"); renderGallery();
+            };
+            $(".g-del", card).onclick = async () => {
+                if (!confirm("Удалить это фото из галереи?")) return;
+                const { error } = await db.from("gallery").delete().eq("id", id);
+                if (error) return toast("Ошибка: " + error.message, false);
+                toast("Удалено"); card.remove();
+            };
+        });
+        icons();
+    }
+
+    // ═══════════════ ТЕКСТЫ СТРАНИЦ ═══════════════
+    const PAGES = { "about.html": "About Us (О компании)", "uzbekistan.html": "About Uzbekistan (Об Узбекистане)", "index.html": "Главная" };
+    const LANG_NAMES = { ru: "Русский — с автопереводом на остальные", en: "English — только английский", fr: "Français — только французский", de: "Deutsch — только немецкий", tr: "Türkçe — только турецкий" };
+
+    // Исходные тексты страницы (из её кода) + порядок и разделы
+    async function readPageSource(page) {
+        const html = await (await fetch(page + "?_=" + Date.now())).text();
+        const m = html.match(/window\.PAGE_TRANSLATIONS\s*=\s*(\{[\s\S]*?\n\s*\});/);
+        const pt = m ? Function('"use strict";return (' + m[1] + ")")() : {};
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const groups = [], seen = new Set();
+        let current = null;
+        const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_COMMENT);
+        let node;
+        while ((node = walker.nextNode())) {
+            if (node.nodeType === 8) {
+                const t = node.textContent.trim();
+                if (t && t === t.toUpperCase() && t.length < 60) { current = { title: t, keys: [] }; groups.push(current); }
+                continue;
+            }
+            for (const attr of ["data-i18n", "data-i18n-html"]) {
+                const k = node.getAttribute(attr);
+                if (k && !seen.has(k) && pt.en && pt.en[k] !== undefined) {
+                    seen.add(k);
+                    if (!current) { current = { title: "", keys: [] }; groups.push(current); }
+                    current.keys.push({ key: k, html: attr === "data-i18n-html" });
+                }
+            }
+        }
+        return { pt, groups: groups.filter((g) => g.keys.length) };
+    }
+
+    async function renderPages(page, lang) {
+        page = page || "about.html"; lang = lang || "ru";
+        root.innerHTML = '<div class="flex flex-wrap justify-between items-end gap-3 mb-6"><div><h1 class="font-serif text-3xl font-bold">Тексты страниц</h1>' +
+            '<p class="text-sm text-teal-900/60 max-w-2xl">Измените текст и нажмите «Сохранить». Правки появятся на сайте сразу. Кнопка ↺ возвращает исходный текст.</p></div>' +
+            '<div class="flex flex-wrap gap-2"><select id="p-page" class="fld !w-auto">' + Object.keys(PAGES).map((p) => '<option value="' + p + '"' + (p === page ? " selected" : "") + ">" + PAGES[p] + "</option>").join("") + "</select>" +
+            '<select id="p-lang" class="fld !w-auto">' + Object.keys(LANG_NAMES).map((l) => '<option value="' + l + '"' + (l === lang ? " selected" : "") + ">" + LANG_NAMES[l] + "</option>").join("") + "</select></div></div>" +
+            '<div id="p-body" class="space-y-6 pb-24">Загрузка…</div>' +
+            '<div class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-teal-900/10 z-50"><div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-3 justify-end">' +
+            '<span id="p-status" class="text-sm text-teal-900/60 mr-auto"></span><a class="btn btn-line" target="_blank" href="' + page + "?lang=" + lang + '">Открыть страницу</a>' +
+            '<button id="p-save" class="btn btn-gold"><i data-lucide="save" class="w-4 h-4"></i>Сохранить</button></div></div>';
+        $("#p-page").onchange = () => renderPages($("#p-page").value, $("#p-lang").value);
+        $("#p-lang").onchange = () => renderPages($("#p-page").value, $("#p-lang").value);
+        icons();
+
+        const [{ pt, groups }, { data: overrides }] = await Promise.all([
+            readPageSource(page),
+            db.from("page_texts").select("key,lang,value").eq("page", page)
+        ]);
+        const ov = {};
+        (overrides || []).forEach((o) => ((ov[o.key] = ov[o.key] || {})[o.lang] = o.value));
+        const orig = (k, l) => (pt[l] && pt[l][k] !== undefined ? pt[l][k] : (pt.en || {})[k]) || "";
+        const cur = (k, l) => (ov[k] && ov[k][l] !== undefined ? ov[k][l] : orig(k, l));
+
+        $("#p-body").innerHTML = groups.map((g) =>
+            '<section class="card space-y-4"><h2 class="font-serif text-lg font-bold border-b border-teal-900/10 pb-2">' + esc(g.title || "Раздел") + "</h2>" +
+            g.keys.map(({ key, html }) => {
+                const v = cur(key, lang), long = v.length > 70;
+                return '<div class="flex gap-2 items-start" data-pkey="' + key + '" data-html="' + (html ? 1 : 0) + '">' +
+                    '<div class="flex-1"><div class="text-[11px] text-teal-900/40 mb-1">' + esc(key) + (ov[key] ? ' · <span class="text-gold">изменено</span>' : "") + (html ? " · с оформлением (теги &lt;br&gt;, &lt;span&gt; не удаляйте)" : "") + "</div>" +
+                    (long || html ? '<textarea rows="' + Math.min(6, Math.ceil(v.length / 90) + 1) + '" class="fld p-val' + (html ? " font-mono text-xs" : "") + '">' + esc(v) + "</textarea>"
+                        : '<input class="fld p-val" value="' + esc(v) + '">') +
+                    "</div>" + (ov[key] ? '<button type="button" class="btn btn-line !px-2 mt-5 p-reset" title="Вернуть исходный текст">↺</button>' : "") + "</div>";
+            }).join("") + "</section>").join("") || '<p class="card">На этой странице нет редактируемых текстов.</p>';
+
+        $$(".p-reset").forEach((b) => b.onclick = async () => {
+            const key = b.closest("[data-pkey]").dataset.pkey;
+            if (!confirm("Вернуть исходный текст для «" + key + "» на всех языках?")) return;
+            const { error } = await db.from("page_texts").delete().eq("page", page).eq("key", key);
+            if (error) return toast("Ошибка: " + error.message, false);
+            toast("Исходный текст возвращён"); renderPages(page, lang);
+        });
+
+        $("#p-save").onclick = async () => {
+            const st = $("#p-status"), btn = $("#p-save");
+            const changed = $$("[data-pkey]").filter((row) => $(".p-val", row).value !== cur(row.dataset.pkey, lang));
+            if (!changed.length) return toast("Нет изменений");
+            btn.disabled = true;
+            try {
+                const rows = [];
+                const items = changed.map((row) => ({ key: row.dataset.pkey, html: row.dataset.html === "1", value: $(".p-val", row).value }));
+                items.forEach((it) => rows.push({ page, key: it.key, lang, value: it.value }));
+                if (lang === "ru") {
+                    const plain = items.filter((it) => !it.html);
+                    for (const l of TGSTranslate.TARGETS) {
+                        if (!plain.length) break;
+                        st.textContent = "Перевожу (" + l.toUpperCase() + ")…";
+                        const tr = await TGSTranslate.translateList(plain.map((it) => it.value), "ru", l);
+                        plain.forEach((it, i) => rows.push({ page, key: it.key, lang: l, value: tr[i] || it.value }));
+                    }
+                }
+                st.textContent = "Сохраняю…";
+                const { error } = await db.from("page_texts").upsert(rows.map((r) => Object.assign(r, { updated_at: new Date().toISOString() })));
+                if (error) throw error;
+                toast("Сохранено: " + changed.length + (lang === "ru" ? " (с переводом)" : ""));
+                renderPages(page, lang);
+            } catch (err) { toast("Ошибка: " + (err.message || err), false); btn.disabled = false; st.textContent = ""; }
+        };
     }
 
     // ═══════════════ TELEGRAM ═══════════════

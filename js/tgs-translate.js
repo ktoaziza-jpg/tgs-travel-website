@@ -59,17 +59,37 @@
         o[path[path.length - 1]] = value;
     }
 
-    // ru-контент → { en, fr, de, tr }
-    async function translateContent(ru, onProgress) {
+    function getPath(obj, path) {
+        let o = obj;
+        for (const k of path) { if (o == null) return undefined; o = o[k]; }
+        return o;
+    }
+
+    // ru-контент → { en, fr, de, tr }.
+    // prev — прежний контент тура: тексты, которые не менялись в русской версии,
+    // берутся из прежних переводов (ручные правки переводов не теряются).
+    async function translateContent(ru, onProgress, prev) {
         const { paths, values } = flatten(ru);
         const result = {};
+        let translated = 0;
         for (const lang of TARGETS) {
-            if (onProgress) onProgress(lang);
             const copy = JSON.parse(JSON.stringify(ru));
-            const tr = await translateList(values, "ru", lang);
-            paths.forEach((p, i) => setPath(copy, p, tr[i] || values[i]));
+            const need = [], needIdx = [];
+            paths.forEach((p, i) => {
+                const same = prev && prev.ru && getPath(prev.ru, p) === values[i];
+                const old = prev && prev[lang] ? getPath(prev[lang], p) : undefined;
+                if (same && typeof old === "string" && old.trim()) setPath(copy, p, old);
+                else { need.push(values[i]); needIdx.push(i); }
+            });
+            if (need.length) {
+                if (onProgress) onProgress(lang);
+                const tr = await translateList(need, "ru", lang);
+                needIdx.forEach((i, k) => setPath(copy, paths[i], tr[k] || values[i]));
+                translated += need.length;
+            }
             result[lang] = copy;
         }
+        result._translated = translated;
         return result;
     }
 
