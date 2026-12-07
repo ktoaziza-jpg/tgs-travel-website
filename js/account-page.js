@@ -39,6 +39,7 @@
                 '<label class="block">' + label("acc_telegram") + '<input type="text" name="telegram" placeholder="@username" class="' + field + '"></label>' +
                 '<label class="block">' + label("acc_email") + '<input type="email" name="email" required autocomplete="email" class="' + field + '"></label>' +
                 '<label class="block">' + label("acc_password") + '<input type="password" name="password" required minlength="6" autocomplete="new-password" class="' + field + '"></label>' +
+                '<label class="flex items-start gap-3 text-sm text-teal-900/80 cursor-pointer"><input type="checkbox" name="consent" required class="mt-1 accent-[#FFA62B] flex-shrink-0"><span data-i18n-html="pp_consent_reg"></span></label>' +
                 '<button type="submit" class="' + btnMain + '" data-i18n="acc_register_btn"></button>' +
                 '<div id="auth-status"></div></form>';
         }
@@ -69,7 +70,7 @@
                     password: f.password.value,
                     options: {
                         emailRedirectTo: location.origin + location.pathname,
-                        data: { full_name: f.full_name.value.trim(), phone: f.phone.value.trim(), telegram: f.telegram.value.trim() }
+                        data: { full_name: f.full_name.value.trim(), phone: f.phone.value.trim(), telegram: f.telegram.value.trim(), lang: window.tgsLang || "en", privacy_consent_at: new Date().toISOString() }
                     }
                 });
                 btn.disabled = false;
@@ -115,10 +116,20 @@
         try { return new Date(d).toLocaleDateString(window.tgsLang || "en", { year: "numeric", month: "short", day: "numeric" }); } catch (e) { return d; }
     }
 
+    // Язык клиента сохраняем в аккаунте — на нём приходят письма (сброс пароля и т.п.)
+    function syncLang(user) {
+        const l = window.tgsLang || "en";
+        if (user && (user.user_metadata || {}).lang !== l) db.auth.updateUser({ data: { lang: l } }).then((r) => { if (r.data && r.data.user) user.user_metadata = r.data.user.user_metadata; });
+    }
+    window.addEventListener("languageChanged", async () => {
+        if (!db) return;
+        const { data } = await db.auth.getSession();
+        if (data && data.session) syncLang(data.session.user);
+    });
     async function renderCabinet() {
         const { data: s } = await db.auth.getSession();
         if (!s || !s.session) return renderAuth("login");
-        const uid = s.session.user.id;
+        const uid = s.session.user.id;        syncLang(s.session.user);
         const [{ data: p }, { data: bookings }, { data: tx }] = await Promise.all([
             db.from("profiles").select("*").eq("id", uid).maybeSingle(),
             db.from("bookings").select("*").eq("user_id", uid).order("created_at", { ascending: false }),

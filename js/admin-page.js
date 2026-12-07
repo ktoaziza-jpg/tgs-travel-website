@@ -679,7 +679,7 @@
     }
 
     // ═══════════════ ТЕКСТЫ СТРАНИЦ ═══════════════
-    const PAGES = { "about.html": "About Us (О компании)", "uzbekistan.html": "About Uzbekistan (Об Узбекистане)", "index.html": "Главная" };
+    const PAGES = { "about.html": "About Us (О компании)", "uzbekistan.html": "About Uzbekistan (Об Узбекистане)", "index.html": "Главная", "privacy.html": "Политика конфиденциальности" };
     const LANG_NAMES = { ru: "Русский — с автопереводом на остальные", en: "English — только английский", fr: "Français — только французский", de: "Deutsch — только немецкий", tr: "Türkçe — только турецкий" };
 
     // Исходные тексты страницы (из её кода) + порядок и разделы

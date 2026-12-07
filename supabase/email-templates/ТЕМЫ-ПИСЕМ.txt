@@ -1,0 +1,11 @@
+Темы писем (поле Subject). Вставьте строку целиком:
+
+Confirm signup:
+{{ $l := printf "%v" .Data.lang }}{{ if eq $l "ru" }}Подтвердите регистрацию в TGS Travel{{ else if eq $l "fr" }}Confirmez votre inscription — TGS Travel{{ else if eq $l "de" }}Bestätigen Sie Ihre Registrierung — TGS Travel{{ else if eq $l "tr" }}TGS Travel kaydınızı onaylayın{{ else }}Confirm your TGS Travel account{{ end }}
+
+Reset password:
+{{ $l := printf "%v" .Data.lang }}{{ if eq $l "ru" }}Сброс пароля — TGS Travel{{ else if eq $l "fr" }}Réinitialisation du mot de passe — TGS Travel{{ else if eq $l "de" }}Passwort zurücksetzen — TGS Travel{{ else if eq $l "tr" }}Şifre sıfırlama — TGS Travel{{ else }}Reset your password — TGS Travel{{ end }}
+
+Если Supabase не примет такую тему — используйте простую:
+TGS Travel — подтверждение / confirmation
+TGS Travel — сброс пароля / password reset

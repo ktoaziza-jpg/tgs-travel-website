@@ -9,6 +9,7 @@
     // ── Тексты интерфейса для новых функций (5 языков) ──
     const UI = {
         en: {
+            nav_privacy: "Privacy Policy", pp_consent_reg: "I agree to the processing of my personal data in accordance with the <a href=\"privacy.html\" target=\"_blank\" class=\"underline text-teal-500 hover:text-gold\">Privacy Policy</a>", pp_form_note: "By sending this form, you agree to the processing of your personal data under our <a href=\"privacy.html\" target=\"_blank\" class=\"underline hover:text-gold\">Privacy Policy</a>.",
             q_wa: "Message us on WhatsApp", q_tg: "Message us on Telegram", tp_ask_wa: "Ask on WhatsApp", tp_ask_tg: "Ask on Telegram", tp_wa_text: "Hello! I'm interested in the tour",
             nav_account: "My Account", nav_login: "Sign in",
             tp_where: "Where?", tp_who: "Who?", tp_why: "Why?",
@@ -29,6 +30,7 @@
             bk_cancel: "Cancel", bk_max_bonus: "up to {p}% of the price can be paid with bonuses"
         },
         ru: {
+            nav_privacy: "Политика конфиденциальности", pp_consent_reg: "Я соглашаюсь на обработку моих персональных данных в соответствии с <a href=\"privacy.html\" target=\"_blank\" class=\"underline text-teal-500 hover:text-gold\">Политикой конфиденциальности</a>", pp_form_note: "Отправляя форму, вы соглашаетесь на обработку персональных данных согласно <a href=\"privacy.html\" target=\"_blank\" class=\"underline hover:text-gold\">Политике конфиденциальности</a>.",
             q_wa: "Написать в WhatsApp", q_tg: "Написать в Telegram", tp_ask_wa: "Спросить в WhatsApp", tp_ask_tg: "Спросить в Telegram", tp_wa_text: "Здравствуйте! Меня интересует тур",
             nav_account: "Кабинет", nav_login: "Войти",
             tp_where: "Куда?", tp_who: "Для кого?", tp_why: "Почему?",
@@ -49,6 +51,7 @@
             bk_cancel: "Отмена", bk_max_bonus: "бонусами можно оплатить до {p}% стоимости"
         },
         fr: {
+            nav_privacy: "Politique de confidentialité", pp_consent_reg: "J'accepte le traitement de mes données personnelles conformément à la <a href=\"privacy.html\" target=\"_blank\" class=\"underline text-teal-500 hover:text-gold\">Politique de confidentialité</a>", pp_form_note: "En envoyant ce formulaire, vous acceptez le traitement de vos données selon notre <a href=\"privacy.html\" target=\"_blank\" class=\"underline hover:text-gold\">Politique de confidentialité</a>.",
             q_wa: "Écrivez-nous sur WhatsApp", q_tg: "Écrivez-nous sur Telegram", tp_ask_wa: "Question sur WhatsApp", tp_ask_tg: "Question sur Telegram", tp_wa_text: "Bonjour ! Je suis intéressé(e) par le circuit",
             nav_account: "Mon compte", nav_login: "Connexion",
             tp_where: "Où ?", tp_who: "Pour qui ?", tp_why: "Pourquoi ?",
@@ -69,6 +72,7 @@
             bk_cancel: "Annuler", bk_max_bonus: "jusqu'à {p}% du prix payable en bonus"
         },
         de: {
+            nav_privacy: "Datenschutz", pp_consent_reg: "Ich stimme der Verarbeitung meiner personenbezogenen Daten gemäß der <a href=\"privacy.html\" target=\"_blank\" class=\"underline text-teal-500 hover:text-gold\">Datenschutzerklärung</a> zu", pp_form_note: "Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Daten gemäß unserer <a href=\"privacy.html\" target=\"_blank\" class=\"underline hover:text-gold\">Datenschutzerklärung</a> zu.",
             q_wa: "Schreiben Sie uns auf WhatsApp", q_tg: "Schreiben Sie uns auf Telegram", tp_ask_wa: "Frage per WhatsApp", tp_ask_tg: "Frage per Telegram", tp_wa_text: "Hallo! Ich interessiere mich für die Tour",
             nav_account: "Mein Konto", nav_login: "Anmelden",
             tp_where: "Wohin?", tp_who: "Für wen?", tp_why: "Warum?",
@@ -89,6 +93,7 @@
             bk_cancel: "Abbrechen", bk_max_bonus: "bis zu {p}% des Preises mit Bonus bezahlbar"
         },
         tr: {
+            nav_privacy: "Gizlilik Politikası", pp_consent_reg: "Kişisel verilerimin <a href=\"privacy.html\" target=\"_blank\" class=\"underline text-teal-500 hover:text-gold\">Gizlilik Politikası</a> uyarınca işlenmesini kabul ediyorum", pp_form_note: "Bu formu göndererek kişisel verilerinizin <a href=\"privacy.html\" target=\"_blank\" class=\"underline hover:text-gold\">Gizlilik Politikamız</a> uyarınca işlenmesini kabul edersiniz.",
             q_wa: "WhatsApp'tan yazın", q_tg: "Telegram'dan yazın", tp_ask_wa: "WhatsApp'tan sor", tp_ask_tg: "Telegram'dan sor", tp_wa_text: "Merhaba! Şu tur ile ilgileniyorum:",
             nav_account: "Hesabım", nav_login: "Giriş",
             tp_where: "Nereye?", tp_who: "Kimler için?", tp_why: "Neden?",
@@ -233,6 +238,28 @@
             span.className = "inline-flex";
             span.innerHTML = TGS.icon(el.getAttribute("data-lucide"), el.getAttribute("class") || "w-5 h-5");
             el.replaceWith(span);
+        });
+    }
+
+    // ── Политика конфиденциальности: ссылка в подвале и пометка под формами ──
+    function mountPrivacy() {
+        document.querySelectorAll('[data-i18n="footer_rights"]').forEach((el) => {
+            if (el.parentNode.querySelector(".tgs-privacy-link")) return;
+            const a = document.createElement("a");
+            a.href = "privacy.html";
+            a.className = "tgs-privacy-link block text-center text-cream/40 hover:text-gold text-xs mt-2 transition";
+            a.setAttribute("data-i18n", "nav_privacy");
+            a.textContent = TGS.t("nav_privacy") || "Privacy Policy";
+            el.parentNode.insertBefore(a, el.nextSibling);
+        });
+        document.querySelectorAll("form[data-tgs-form]").forEach((f) => {
+            if (f.querySelector(".tgs-pp-note")) return;
+            const n = document.createElement("p");
+            n.className = "tgs-pp-note text-[11px] leading-snug opacity-60 mt-2";
+            n.setAttribute("data-i18n-html", "pp_form_note");
+            n.innerHTML = TGS.t("pp_form_note");
+            const btn = f.querySelector('button[type="submit"]');
+            if (btn && btn.parentNode === f) btn.insertAdjacentElement("afterend", n); else f.appendChild(n);
         });
     }
 
@@ -401,6 +428,7 @@
         mountCurrencySelect();
         mountQuickContacts();
         fixSocialIcons();
+        mountPrivacy();
         mountAccountButton();
         loadRates();
         renderTourGrids();

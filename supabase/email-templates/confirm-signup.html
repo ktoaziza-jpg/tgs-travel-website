@@ -1,0 +1,51 @@
+{{ $l := printf "%v" .Data.lang }}<!DOCTYPE html>
+<html>
+<body style="margin:0;padding:0;background:#EDE7E3;font-family:Arial,Helvetica,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EDE7E3;padding:32px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;">
+        <tr><td style="background:#ffffff;padding:24px 36px;border-bottom:3px solid #FFA62B;">
+          <img src="https://tgstraveluz.com/tgslogo.png" alt="TGS Travel" height="48" style="display:block;height:48px;">
+        </td></tr>
+        <tr><td style="padding:40px 36px 36px;">
+{{ if eq $l "ru" }}
+          <h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.3;color:#16697A;">Добро пожаловать в TGS Travel!</h1>
+          <p style="margin:0 0 28px;font-size:15px;line-height:1.7;color:#3d5f66;">Спасибо за регистрацию. Подтвердите адрес почты, чтобы активировать аккаунт. После каждой поездки на ваш счёт TGS будет начисляться кэшбэк 5%.</p>
+          <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#FFA62B;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:14px 32px;border-radius:4px;">Подтвердить почту</a>
+          <p style="margin:28px 0 0;font-size:13px;line-height:1.6;color:#7a9499;">Если вы не регистрировались на нашем сайте, просто проигнорируйте это письмо.</p>
+          <p style="margin:24px 0 0;font-size:12px;color:#9bb0b4;">Ссылка действует 24 часа.</p>
+{{ else if eq $l "fr" }}
+          <h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.3;color:#16697A;">Bienvenue chez TGS Travel !</h1>
+          <p style="margin:0 0 28px;font-size:15px;line-height:1.7;color:#3d5f66;">Merci pour votre inscription. Veuillez confirmer votre adresse e-mail pour activer votre compte. Après chaque voyage, vous recevrez 5 % de cashback sur votre compte TGS.</p>
+          <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#FFA62B;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:14px 32px;border-radius:4px;">Confirmer mon e-mail</a>
+          <p style="margin:28px 0 0;font-size:13px;line-height:1.6;color:#7a9499;">Si vous n'avez pas créé de compte, ignorez simplement cet e-mail.</p>
+          <p style="margin:24px 0 0;font-size:12px;color:#9bb0b4;">Le lien est valable 24 heures.</p>
+{{ else if eq $l "de" }}
+          <h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.3;color:#16697A;">Willkommen bei TGS Travel!</h1>
+          <p style="margin:0 0 28px;font-size:15px;line-height:1.7;color:#3d5f66;">Vielen Dank für Ihre Registrierung. Bitte bestätigen Sie Ihre E-Mail-Adresse, um Ihr Konto zu aktivieren. Nach jeder Reise erhalten Sie 5 % Cashback auf Ihr TGS-Konto.</p>
+          <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#FFA62B;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:14px 32px;border-radius:4px;">E-Mail bestätigen</a>
+          <p style="margin:28px 0 0;font-size:13px;line-height:1.6;color:#7a9499;">Wenn Sie kein Konto erstellt haben, ignorieren Sie diese E-Mail einfach.</p>
+          <p style="margin:24px 0 0;font-size:12px;color:#9bb0b4;">Der Link ist 24 Stunden gültig.</p>
+{{ else if eq $l "tr" }}
+          <h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.3;color:#16697A;">TGS Travel'a hoş geldiniz!</h1>
+          <p style="margin:0 0 28px;font-size:15px;line-height:1.7;color:#3d5f66;">Kaydınız için teşekkür ederiz. Hesabınızı etkinleştirmek için lütfen e-posta adresinizi onaylayın. Her seyahatten sonra TGS hesabınıza %5 nakit iade yüklenecek.</p>
+          <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#FFA62B;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:14px 32px;border-radius:4px;">E-postamı onayla</a>
+          <p style="margin:28px 0 0;font-size:13px;line-height:1.6;color:#7a9499;">Hesap oluşturmadıysanız bu e-postayı dikkate almayın.</p>
+          <p style="margin:24px 0 0;font-size:12px;color:#9bb0b4;">Bağlantı 24 saat geçerlidir.</p>
+{{ else }}
+          <h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.3;color:#16697A;">Welcome to TGS Travel!</h1>
+          <p style="margin:0 0 28px;font-size:15px;line-height:1.7;color:#3d5f66;">Thank you for signing up. Please confirm your email address to activate your account. After every trip you will receive 5% cashback to your TGS account.</p>
+          <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#FFA62B;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:14px 32px;border-radius:4px;">Confirm email</a>
+          <p style="margin:28px 0 0;font-size:13px;line-height:1.6;color:#7a9499;">If you didn't create an account, just ignore this email.</p>
+          <p style="margin:24px 0 0;font-size:12px;color:#9bb0b4;">The link is valid for 24 hours.</p>
+{{ end }}
+        </td></tr>
+        <tr><td style="background:#16697A;padding:20px 36px;font-size:12px;line-height:1.6;color:#cfe3e6;">
+          TGS Travel &middot; Tashkent, Uzbekistan<br>
+          <a href="https://tgstraveluz.com" style="color:#FFA62B;text-decoration:none;">tgstraveluz.com</a> &middot; +998 93 184 91 44 &middot; info@tgstraveluz.com
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>

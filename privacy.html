@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | TGS Travel</title>
+    <meta name="description" content="Privacy Policy of TGS Travel: what personal data we collect on tgstraveluz.com, why, who we share it with and your rights.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TGS Travel">
+    <meta property="og:title" content="Privacy Policy | TGS Travel">
+    <link rel="canonical" href="https://tgstraveluz.com/privacy.html">
+    <meta property="og:url" content="https://tgstraveluz.com/privacy.html">
+    <meta property="og:description" content="Privacy Policy of TGS Travel: what personal data we collect on tgstraveluz.com, why, who we share it with and your rights.">
+    <meta property="og:image" content="https://tgstraveluz.com/tgslogo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#EDE7E3',
+                        teal: {
+                            900: '#16697A',
+                            500: '#489FB5',
+                            300: '#82C0CC',
+                        },
+                        gold: '#FFA62B',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .image-zoom:hover img { transform: scale(1.05); transition: transform 0.7s ease; }
+        input, textarea { outline: none; }
+
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        .group:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Мобильное меню */
+        #mobile-menu { transition: transform 0.4s ease-in-out; }
+        .mobile-menu-open { transform: translateX(0) !important; }
+
+        /* Политика */
+        .pp-sec h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: #16697A; margin-bottom: .9rem; }
+        .pp-sec p, .pp-sec div { line-height: 1.8; }
+        .pp-sec ul { margin: .3rem 0 1rem; }
+        .pp-sec li { position: relative; padding-left: 1.5rem; margin-bottom: .5rem; line-height: 1.7; }
+        .pp-sec li::before { content: ""; position: absolute; left: .2rem; top: .65rem; width: .45rem; height: .45rem; background: #FFA62B; border-radius: 50%; }
+        .pp-sec b { font-weight: 600; color: #16697A; }
+    </style>
+</head>
+<body class="bg-cream text-teal-900 font-sans antialiased selection:bg-gold selection:text-white">
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="fixed w-full z-50 bg-cream/95 backdrop-blur-md border-b border-teal-900/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex-shrink-0 flex items-center">
+                <a href="index.html">
+                    <img src="tgslogo.png" alt="TGS Logo" class="h-12 md:h-20 w-auto object-contain">
+                </a>
+            </div>
+
+            <div class="hidden lg:flex items-center space-x-10 text-sm font-medium tracking-wide">
+                <a href="index.html" class="hover:text-gold transition" data-i18n="nav_home">Home</a>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_destinations">Destinations</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-52 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="uzbekistan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_uzbekistan">Uzbekistan</a>
+                        <a href="kazakhstan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_kazakhstan">Kazakhstan</a>
+                        <a href="kyrgyzstan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_kyrgyzstan">Kyrgyzstan</a>
+                        <a href="tajikistan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_tajikistan">Tajikistan</a>
+                        <a href="turkmenistan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_turkmenistan">Turkmenistan</a>
+                        <a href="turkey.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_turkey">Turkey</a>
+                        <a href="azerbaijan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_azerbaijan">Azerbaijan</a>
+                        <a href="georgia.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_georgia">Georgia</a>
+                        <a href="armenia.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_armenia">Armenia</a>
+                    </div>
+                </div>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_tours">Tours</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-56 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="uzbekistan-tours.html" class="block px-4 py-2 text-sm text-gold font-bold hover:bg-cream transition" data-i18n="tours_uzbekistan">Uzbekistan tours</a>
+                        <a href="tours.html?c=central-asia" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="tours_central_asia">Central Asia tours</a>
+                        <a href="tours.html?c=worldwide" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="tours_worldwide">Worldwide tours</a>
+                    </div>
+                </div>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_about">About</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-52 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="about.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="about_us">About Us</a>
+                        <a href="uzbekistan.html" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="about_uzbekistan">About Uzbekistan</a>
+                    </div>
+                </div>
+
+                <a href="blog.html" class="hover:text-gold transition" data-i18n="nav_blog">Blog</a>
+
+                <a href="index.html#contact" class="hover:text-gold transition" data-i18n="nav_contacts">Contacts</a>
+            </div>
+
+            <!-- Правый блок (ПК) -->
+            <div class="hidden lg:flex items-center space-x-5">
+                <div class="relative lang-switcher">
+                    <button type="button" class="lang-toggle-btn flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-teal-900 hover:text-gold border border-teal-900/20 rounded transition">
+                        <i data-lucide="globe" class="w-4 h-4 text-gold"></i>
+                        <span class="current-lang-label">EN</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <div class="lang-dropdown-list hidden absolute right-0 mt-2 w-40 bg-white shadow-xl border-t-2 border-gold py-1.5 z-50">
+                        <button type="button" data-lang-option="en" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>English</span><span class="text-xs opacity-60">EN</span></button>
+                        <button type="button" data-lang-option="ru" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Русский</span><span class="text-xs opacity-60">RU</span></button>
+                        <button type="button" data-lang-option="fr" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Français</span><span class="text-xs opacity-60">FR</span></button>
+                        <button type="button" data-lang-option="de" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Deutsch</span><span class="text-xs opacity-60">DE</span></button>
+                        <button type="button" data-lang-option="tr" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Türkçe</span><span class="text-xs opacity-60">TR</span></button>
+                    </div>
+                </div>
+                <a href="index.html#contact" class="px-6 py-3 border border-teal-900 text-teal-900 hover:bg-teal-900 hover:text-cream transition duration-300 text-sm font-medium whitespace-nowrap" data-i18n="nav_quote">Get a Quote</a>
+            </div>
+
+            <!-- Язык + Бургер-меню (Мобилки) -->
+            <div class="lg:hidden flex items-center gap-3">
+                <div class="relative lang-switcher">
+                    <button type="button" class="lang-toggle-btn flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-teal-900 border border-teal-900/20 rounded">
+                        <i data-lucide="globe" class="w-3.5 h-3.5 text-gold"></i>
+                        <span class="current-lang-label">EN</span>
+                        <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                    </button>
+                    <div class="lang-dropdown-list hidden absolute right-0 mt-2 w-36 bg-white shadow-xl border-t-2 border-gold py-1.5 z-50">
+                        <button type="button" data-lang-option="en" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">English</button>
+                        <button type="button" data-lang-option="ru" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Русский</button>
+                        <button type="button" data-lang-option="fr" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Français</button>
+                        <button type="button" data-lang-option="de" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Deutsch</button>
+                        <button type="button" data-lang-option="tr" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Türkçe</button>
+                    </div>
+                </div>
+                <button id="mobile-menu-btn" class="text-teal-900 focus:outline-none">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ВЫЕЗЖАЮЩЕЕ МОБИЛЬНОЕ МЕНЮ -->
+    <div id="mobile-menu" class="fixed inset-0 bg-cream z-[60] transform translate-x-full flex flex-col pt-20 px-6 pb-6 overflow-y-auto">
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-teal-900 focus:outline-none">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+
+        <a href="index.html" class="font-serif text-3xl font-bold text-teal-900 mb-6 border-b border-teal-900/10 pb-4" data-i18n="nav_home">Home</a>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_destinations">Destinations</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="uzbekistan.html" class="text-teal-900 text-lg" data-i18n="country_uzbekistan">Uzbekistan</a>
+                <a href="kazakhstan.html" class="text-teal-900 text-lg" data-i18n="country_kazakhstan">Kazakhstan</a>
+                <a href="kyrgyzstan.html" class="text-teal-900 text-lg" data-i18n="country_kyrgyzstan">Kyrgyzstan</a>
+                <a href="tajikistan.html" class="text-teal-900 text-lg" data-i18n="country_tajikistan">Tajikistan</a>
+                <a href="turkmenistan.html" class="text-teal-900 text-lg" data-i18n="country_turkmenistan">Turkmenistan</a>
+                <a href="turkey.html" class="text-teal-900 text-lg" data-i18n="country_turkey">Turkey</a>
+                <a href="azerbaijan.html" class="text-teal-900 text-lg" data-i18n="country_azerbaijan">Azerbaijan</a>
+                <a href="georgia.html" class="text-teal-900 text-lg" data-i18n="country_georgia">Georgia</a>
+                <a href="armenia.html" class="text-teal-900 text-lg" data-i18n="country_armenia">Armenia</a>
+            </div>
+        </div>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_tours">Tours</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="uzbekistan-tours.html" class="text-gold font-bold text-lg" data-i18n="tours_uzbekistan">Uzbekistan tours</a>
+                <a href="tours.html?c=central-asia" class="text-teal-900 text-lg" data-i18n="tours_central_asia">Central Asia tours</a>
+                <a href="tours.html?c=worldwide" class="text-teal-900 text-lg" data-i18n="tours_worldwide">Worldwide tours</a>
+            </div>
+        </div>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_about">About</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="about.html" class="text-teal-900 text-lg" data-i18n="about_us">About Us</a>
+                <a href="uzbekistan.html" class="text-teal-900 text-lg" data-i18n="about_uzbekistan">About Uzbekistan</a>
+            </div>
+        </div>
+
+        <a href="blog.html" class="font-serif text-2xl font-bold text-teal-900 mb-6 border-b border-teal-900/10 pb-4" data-i18n="nav_blog">Blog</a>
+
+        <a href="index.html#contact" class="font-serif text-2xl font-bold text-teal-900 mb-8" id="mobile-contact-link" data-i18n="nav_contacts">Contacts</a>
+        <a href="index.html#contact" class="bg-teal-900 text-cream text-center py-4 rounded font-medium text-lg shadow-lg" data-i18n="nav_quote">Get a Quote</a>
+    </div>
+
+
+    <!-- ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ (тексты можно менять в админке → «Тексты страниц») -->
+    <main>
+        <section class="relative pt-44 pb-24 px-6 bg-teal-900 text-cream overflow-hidden">
+            <div class="absolute -top-40 -right-40 w-[30rem] h-[30rem] rounded-full bg-teal-500/20 blur-3xl"></div>
+            <div class="relative max-w-3xl mx-auto text-center">
+                <div class="text-xs font-bold tracking-widest text-gold uppercase mb-4" data-i18n="pp_badge">Legal information</div>
+                <h1 class="font-serif text-3xl sm:text-4xl md:text-6xl font-bold mb-5 break-words" style="hyphens:auto" data-i18n="pp_title">Privacy Policy</h1>
+                <div class="text-sm text-cream/60" data-i18n="pp_updated"></div>
+            </div>
+        </section>
+        <article class="max-w-3xl mx-auto px-6 -mt-12 relative z-10 pb-20">
+            <div class="bg-white shadow-xl px-6 py-8 md:px-14 md:py-12">
+                <p class="font-serif text-lg md:text-xl text-teal-900/80 italic leading-relaxed pb-6 border-b border-teal-900/10" data-i18n="pp_intro"></p>
+                <section class="pp-sec py-8 border-b border-teal-900/10 last:border-0" id="s1"><h2 data-i18n="s1_t"></h2><p class="text-teal-900/80 font-light" data-i18n="s1_p"></p></section>
+                <section class="pp-sec py-8 border-b border-teal-900/10 last:border-0" id="s2"><h2 data-i18n="s2_t"></h2><div class="text-teal-900/80 font-light" data-i18n-html="s2_l"></div></section>
+                <section class="pp-sec py-8 border-b border-teal-900/10 last:border-0" id="s3"><h2 data-i18n="s3_t"></h2><div class="text-teal-900/80 font-light" data-i18n-html="s3_l"></div></section>
+                <section class="pp-sec py-8 border-b border-teal-900/10 last:border-0" id="s4"><h2 data-i18n="s4_t"></h2><p class="text-teal-900/80 font-light" data-i18n="s4_p"></p></section>
+                <section class="pp-sec py-8 border-b border-teal-900/10 last:border-0" id="s5"><h2 data-i18n="s5_t"></h2><div class="text-teal-900/80 font-light" data-i18n-html="s5_l"></div></section>
+                <section class="pp-sec py-8 border-b border-teal-900/10 last:border-0" id="s6"><h2 data-i18n="s6_t"></h2><p class="text-teal-900/80 font-light" data-i18n="s6_p"></p></section>
+                <section class="pp-sec py-8 border-b border-teal-900/10 last:border-0" id="s7"><h2 data-i18n="s7_t"></h2><div class="text-teal-900/80 font-light" data-i18n-html="s7_l"></div></section>
+                <section class="pp-sec py-8 border-b border-teal-900/10 last:border-0" id="s8"><h2 data-i18n="s8_t"></h2><p class="text-teal-900/80 font-light" data-i18n="s8_p"></p></section>
+                <section class="pp-sec py-8 border-b border-teal-900/10 last:border-0" id="s9"><h2 data-i18n="s9_t"></h2><p class="text-teal-900/80 font-light" data-i18n="s9_p"></p></section>
+                <section class="pp-sec py-8 border-b border-teal-900/10 last:border-0" id="s10"><h2 data-i18n="s10_t"></h2><p class="text-teal-900/80 font-light" data-i18n="s10_p"></p></section>
+                <section class="pp-sec py-8 border-b border-teal-900/10 last:border-0" id="s11"><h2 data-i18n="s11_t"></h2><p class="text-teal-900/80 font-light" data-i18n="s11_p"></p></section>
+            </div>
+        </article>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-teal-900 text-cream pt-20 pb-10 px-6 border-t border-cream/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-cream/10 pb-12">
+            <div class="md:col-span-1">
+                <div class="font-serif text-3xl font-bold tracking-tight mb-6 text-gold">TGS</div>
+                <p class="text-cream/60 font-light text-sm mb-6" data-i18n="footer_desc">TGS Travel is a travel expert providing 5-star group & private tours in Europe and Asia. We sell not tours but emotions.</p>
+                <div class="flex items-center space-x-4 text-cream/60">
+                    <a href="https://instagram.com/tgs.travel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="https://t.me/tgs_travel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="send" class="w-5 h-5"></i></a>
+                    <a href="https://facebook.com/tgstravel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_nav">Navigation</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light">
+                    <li><a href="index.html" class="hover:text-gold transition" data-i18n="nav_home">Home</a></li>
+                    <li><a href="uzbekistan-tours.html" class="hover:text-gold transition" data-i18n="footer_uzbekistan_tours">Uzbekistan Tours</a></li>
+                    <li><a href="about.html" class="hover:text-gold transition" data-i18n="about_us">About Us</a></li>
+                    <li><a href="blog.html" class="hover:text-gold transition" data-i18n="nav_blog">Blog</a></li>
+                    <li><a href="index.html#contact" class="hover:text-gold transition" data-i18n="nav_contacts">Contacts</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_popular">Popular Tours</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light">
+                    <li><a href="tour-orient-journey.html" class="hover:text-gold transition" data-i18n="footer_tour_orient">Orient Journey</a></li>
+                    <li><a href="tour-echoes-silk-road.html" class="hover:text-gold transition" data-i18n="footer_tour_silk">Echoes of the Silk Road</a></li>
+                    <li><a href="tour-3stan.html" class="hover:text-gold transition" data-i18n="footer_tour_3stan">3Stan Tour</a></li>
+                    <li><a href="tour-majestic-minarets.html" class="hover:text-gold transition" data-i18n="footer_tour_minarets">Majestic Minarets Tour</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_hours">Working Hours</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light mb-6">
+                    <li data-i18n="footer_mon_fri">Monday - Friday: 10 AM - 6 PM</li>
+                    <li data-i18n="footer_sat">Saturday: 10 AM - 3 PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto text-center text-cream/40 text-xs mt-8" data-i18n="footer_rights">
+            © 2026 TGS Travel. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ОБЩИЕ ТЕКСТЫ СТРАНИЦЫ ТУРА (тексты самого тура приходят из базы) -->
+    <script>
+        window.PAGE_TRANSLATIONS = {
+            en: {
+                page_title: "Privacy Policy | TGS Travel",
+                pp_badge: "Legal information", pp_title: "Privacy Policy", pp_updated: "Last updated: 7 December 2026",
+                pp_intro: "This policy explains what personal data TGS Travel collects when you use tgstraveluz.com, why we need it, who we share it with and what rights you have. By using the site, registering an account or sending us a request, you agree to this policy.",
+                s1_t: "1. Who we are",
+                s1_p: "The operator of your personal data is TGS Travel, a tour operator based in Tashkent, Uzbekistan. Contact us about anything related to your data: info@tgstraveluz.com, +998 93 184 91 44.",
+                s2_t: "2. What data we collect",
+                s2_l: "<ul><li><b>Account data:</b> name, email, phone number, Telegram username and password (stored only in encrypted form).</li><li><b>Booking data:</b> the selected tour, number of travelers, preferred dates, your comments, bonus and cashback history.</li><li><b>Messages:</b> what you send us through the forms on the site (name, contact details, text of your request).</li><li><b>Technical data:</b> the language and currency you selected and the login session, saved in your browser.</li></ul>",
+                s3_t: "3. Why we use it",
+                s3_l: "<ul><li>to process your bookings and organize your trip;</li><li>to answer your questions and stay in touch with you;</li><li>to run your personal account and accrue cashback;</li><li>to send service emails (account confirmation, password reset);</li><li>to comply with the law and protect our legal rights.</li></ul>We do not sell your data and do not send advertising mailings without your separate consent.",
+                s4_t: "4. Legal basis",
+                s4_p: "We process your data on the basis of your consent, which you give when you register or send a request, and because it is necessary to provide the services you ordered. You can withdraw your consent at any time by writing to info@tgstraveluz.com.",
+                s5_t: "5. Who we share data with",
+                s5_l: "<ul><li><b>Travel partners</b> — hotels, guides, transport and ticket providers, and only the data needed for your trip.</li><li><b>Technical services</b> that help the site work: Supabase (database and accounts), FormSubmit (delivery of form messages to our email), Lark (our email), Telegram (notifications to our managers).</li><li><b>Government authorities</b> — only when required by law.</li></ul>Some of these services store data on servers outside Uzbekistan.",
+                s6_t: "6. How long we keep data",
+                s6_p: "We keep account data while your account exists, and booking data for as long as needed to provide the services and as required by law. After that the data is deleted or anonymized.",
+                s7_t: "7. Your rights",
+                s7_l: "<ul><li>find out what data we hold about you and get a copy;</li><li>correct inaccurate data (you can also do this yourself in your account);</li><li>ask us to delete your data and your account;</li><li>withdraw your consent to data processing.</li></ul>To exercise your rights, write to info@tgstraveluz.com — we will reply within 30 days.",
+                s8_t: "8. Cookies and browser storage",
+                s8_p: "The site saves your chosen language, currency and login session in your browser so that you don't have to choose them again. We do not use advertising cookies. External services that the site loads (fonts, maps, icons) may receive your IP address as part of the normal operation of the internet.",
+                s9_t: "9. Security",
+                s9_p: "Data is transmitted over an encrypted HTTPS connection, passwords are stored only in encrypted form, and access to client data is available only to authorized TGS Travel staff.",
+                s10_t: "10. Children",
+                s10_p: "Accounts are intended for adults. Data about children traveling with you is provided by their parents or legal guardians.",
+                s11_t: "11. Changes to this policy",
+                s11_p: "We may update this policy. The current version is always available on this page, and the date of the last update is shown at the top."
+            },
+            ru: {
+                page_title: "Политика конфиденциальности | TGS Travel",
+                pp_badge: "Правовая информация", pp_title: "Политика конфиденциальности", pp_updated: "Последнее обновление: 7 декабря 2026",
+                pp_intro: "Эта политика объясняет, какие персональные данные TGS Travel собирает при использовании сайта tgstraveluz.com, зачем они нужны, кому мы их передаём и какие у вас есть права. Пользуясь сайтом, регистрируясь или отправляя нам заявку, вы соглашаетесь с этой политикой.",
+                s1_t: "1. Кто мы",
+                s1_p: "Оператор ваших персональных данных — TGS Travel, туроператор из Ташкента, Узбекистан. По любым вопросам о ваших данных пишите нам: info@tgstraveluz.com, +998 93 184 91 44.",
+                s2_t: "2. Какие данные мы собираем",
+                s2_l: "<ul><li><b>Данные аккаунта:</b> имя, email, номер телефона, имя в Telegram и пароль (хранится только в зашифрованном виде).</li><li><b>Данные бронирований:</b> выбранный тур, количество путешественников, желаемые даты, ваши комментарии, история бонусов и кэшбэка.</li><li><b>Сообщения:</b> то, что вы отправляете нам через формы на сайте (имя, контакты, текст заявки).</li><li><b>Технические данные:</b> выбранные язык и валюта, а также сеанс входа — они сохраняются в вашем браузере.</li></ul>",
+                s3_t: "3. Зачем мы их используем",
+                s3_l: "<ul><li>чтобы оформить бронирование и организовать вашу поездку;</li><li>чтобы отвечать на ваши вопросы и оставаться на связи;</li><li>чтобы вести ваш личный кабинет и начислять кэшбэк;</li><li>чтобы отправлять служебные письма (подтверждение регистрации, сброс пароля);</li><li>чтобы соблюдать требования закона и защищать наши права.</li></ul>Мы не продаём ваши данные и не присылаем рекламные рассылки без вашего отдельного согласия.",
+                s4_t: "4. Основания обработки",
+                s4_p: "Мы обрабатываем данные на основании вашего согласия, которое вы даёте при регистрации или отправке заявки, а также потому, что это необходимо для оказания заказанных вами услуг. Вы можете отозвать согласие в любой момент, написав на info@tgstraveluz.com.",
+                s5_t: "5. Кому мы передаём данные",
+                s5_l: "<ul><li><b>Партнёрам по поездке</b> — гостиницам, гидам, перевозчикам и билетным кассам, и только те данные, которые нужны для вашей поездки.</li><li><b>Техническим сервисам</b>, которые обеспечивают работу сайта: Supabase (база данных и аккаунты), FormSubmit (доставка сообщений с форм на нашу почту), Lark (наша почта), Telegram (уведомления нашим менеджерам).</li><li><b>Государственным органам</b> — только когда этого требует закон.</li></ul>Часть этих сервисов хранит данные на серверах за пределами Узбекистана.",
+                s6_t: "6. Сколько мы храним данные",
+                s6_p: "Данные аккаунта хранятся, пока существует ваш аккаунт, данные бронирований — столько, сколько нужно для оказания услуг и сколько требует закон. После этого данные удаляются или обезличиваются.",
+                s7_t: "7. Ваши права",
+                s7_l: "<ul><li>узнать, какие данные о вас у нас есть, и получить их копию;</li><li>исправить неточные данные (это можно сделать и самостоятельно в личном кабинете);</li><li>потребовать удалить ваши данные и аккаунт;</li><li>отозвать согласие на обработку данных.</li></ul>Чтобы воспользоваться своими правами, напишите на info@tgstraveluz.com — мы ответим в течение 30 дней.",
+                s8_t: "8. Cookies и хранилище браузера",
+                s8_p: "Сайт сохраняет в вашем браузере выбранные язык и валюту, а также сеанс входа, чтобы не спрашивать их заново. Рекламные cookies мы не используем. Внешние сервисы, которые загружает сайт (шрифты, карты, иконки), могут получать ваш IP-адрес — это обычная работа интернета.",
+                s9_t: "9. Безопасность",
+                s9_p: "Данные передаются по зашифрованному соединению HTTPS, пароли хранятся только в зашифрованном виде, а доступ к данным клиентов есть только у уполномоченных сотрудников TGS Travel.",
+                s10_t: "10. Дети",
+                s10_p: "Аккаунты предназначены для взрослых. Данные детей, которые путешествуют с вами, предоставляют их родители или законные представители.",
+                s11_t: "11. Изменения политики",
+                s11_p: "Мы можем обновлять эту политику. Актуальная версия всегда доступна на этой странице, дата последнего обновления указана вверху."
+            },
+            fr: {
+                page_title: "Politique de confidentialité | TGS Travel",
+                pp_badge: "Informations légales", pp_title: "Politique de confidentialité", pp_updated: "Dernière mise à jour : 7 décembre 2026",
+                pp_intro: "Cette politique explique quelles données personnelles TGS Travel collecte lorsque vous utilisez tgstraveluz.com, pourquoi nous en avons besoin, avec qui nous les partageons et quels sont vos droits. En utilisant le site, en créant un compte ou en nous envoyant une demande, vous acceptez cette politique.",
+                s1_t: "1. Qui sommes-nous",
+                s1_p: "Le responsable du traitement de vos données personnelles est TGS Travel, tour-opérateur basé à Tachkent, en Ouzbékistan. Pour toute question concernant vos données : info@tgstraveluz.com, +998 93 184 91 44.",
+                s2_t: "2. Quelles données nous collectons",
+                s2_l: "<ul><li><b>Données du compte :</b> nom, e-mail, numéro de téléphone, identifiant Telegram et mot de passe (stocké uniquement sous forme chiffrée).</li><li><b>Données de réservation :</b> le circuit choisi, le nombre de voyageurs, les dates souhaitées, vos commentaires, l'historique des bonus et du cashback.</li><li><b>Messages :</b> ce que vous nous envoyez via les formulaires du site (nom, coordonnées, texte de la demande).</li><li><b>Données techniques :</b> la langue et la devise choisies ainsi que la session de connexion, enregistrées dans votre navigateur.</li></ul>",
+                s3_t: "3. Pourquoi nous les utilisons",
+                s3_l: "<ul><li>traiter vos réservations et organiser votre voyage ;</li><li>répondre à vos questions et rester en contact ;</li><li>gérer votre espace personnel et créditer le cashback ;</li><li>envoyer des e-mails de service (confirmation du compte, réinitialisation du mot de passe) ;</li><li>respecter la loi et protéger nos droits.</li></ul>Nous ne vendons pas vos données et n'envoyons pas de publicité sans votre consentement distinct.",
+                s4_t: "4. Base juridique",
+                s4_p: "Nous traitons vos données sur la base de votre consentement, donné lors de l'inscription ou de l'envoi d'une demande, et parce que cela est nécessaire pour fournir les services commandés. Vous pouvez retirer votre consentement à tout moment en écrivant à info@tgstraveluz.com.",
+                s5_t: "5. Avec qui nous partageons les données",
+                s5_l: "<ul><li><b>Partenaires de voyage</b> — hôtels, guides, transporteurs et billetteries, uniquement pour les données nécessaires à votre voyage.</li><li><b>Services techniques</b> assurant le fonctionnement du site : Supabase (base de données et comptes), FormSubmit (envoi des messages des formulaires vers notre e-mail), Lark (notre messagerie), Telegram (notifications à nos conseillers).</li><li><b>Autorités publiques</b> — uniquement lorsque la loi l'exige.</li></ul>Certains de ces services stockent des données sur des serveurs situés hors d'Ouzbékistan.",
+                s6_t: "6. Durée de conservation",
+                s6_p: "Les données du compte sont conservées tant que votre compte existe, les données de réservation aussi longtemps que nécessaire pour fournir les services et selon les exigences légales. Elles sont ensuite supprimées ou anonymisées.",
+                s7_t: "7. Vos droits",
+                s7_l: "<ul><li>savoir quelles données nous détenons sur vous et en obtenir une copie ;</li><li>corriger des données inexactes (également possible dans votre espace personnel) ;</li><li>demander la suppression de vos données et de votre compte ;</li><li>retirer votre consentement au traitement.</li></ul>Pour exercer vos droits, écrivez à info@tgstraveluz.com — nous répondrons sous 30 jours.",
+                s8_t: "8. Cookies et stockage du navigateur",
+                s8_p: "Le site enregistre dans votre navigateur la langue, la devise choisies et la session de connexion afin de ne pas vous les redemander. Nous n'utilisons pas de cookies publicitaires. Les services externes chargés par le site (polices, cartes, icônes) peuvent recevoir votre adresse IP dans le cadre du fonctionnement normal d'Internet.",
+                s9_t: "9. Sécurité",
+                s9_p: "Les données sont transmises via une connexion HTTPS chiffrée, les mots de passe sont stockés uniquement sous forme chiffrée et seuls les employés autorisés de TGS Travel ont accès aux données clients.",
+                s10_t: "10. Enfants",
+                s10_p: "Les comptes sont destinés aux adultes. Les données des enfants voyageant avec vous sont fournies par leurs parents ou représentants légaux.",
+                s11_t: "11. Modifications",
+                s11_p: "Nous pouvons mettre à jour cette politique. La version en vigueur est toujours disponible sur cette page, avec la date de la dernière mise à jour en haut."
+            },
+            de: {
+                page_title: "Datenschutzerklärung | TGS Travel",
+                pp_badge: "Rechtliche Hinweise", pp_title: "Datenschutzerklärung", pp_updated: "Zuletzt aktualisiert: 7. Dezember 2026",
+                pp_intro: "Diese Erklärung beschreibt, welche personenbezogenen Daten TGS Travel bei der Nutzung von tgstraveluz.com erhebt, wofür wir sie benötigen, an wen wir sie weitergeben und welche Rechte Sie haben. Mit der Nutzung der Website, der Registrierung oder dem Senden einer Anfrage stimmen Sie dieser Erklärung zu.",
+                s1_t: "1. Wer wir sind",
+                s1_p: "Verantwortlich für Ihre personenbezogenen Daten ist TGS Travel, ein Reiseveranstalter mit Sitz in Taschkent, Usbekistan. Bei Fragen zu Ihren Daten: info@tgstraveluz.com, +998 93 184 91 44.",
+                s2_t: "2. Welche Daten wir erheben",
+                s2_l: "<ul><li><b>Kontodaten:</b> Name, E-Mail, Telefonnummer, Telegram-Name und Passwort (nur verschlüsselt gespeichert).</li><li><b>Buchungsdaten:</b> gewählte Tour, Anzahl der Reisenden, Wunschtermine, Ihre Kommentare, Bonus- und Cashback-Verlauf.</li><li><b>Nachrichten:</b> was Sie uns über die Formulare der Website senden (Name, Kontaktdaten, Text der Anfrage).</li><li><b>Technische Daten:</b> gewählte Sprache und Währung sowie die Anmeldesitzung, gespeichert in Ihrem Browser.</li></ul>",
+                s3_t: "3. Wofür wir sie verwenden",
+                s3_l: "<ul><li>um Ihre Buchungen zu bearbeiten und Ihre Reise zu organisieren;</li><li>um Ihre Fragen zu beantworten und mit Ihnen in Kontakt zu bleiben;</li><li>um Ihr Kundenkonto zu führen und Cashback gutzuschreiben;</li><li>um Service-E-Mails zu senden (Kontobestätigung, Passwort zurücksetzen);</li><li>um gesetzliche Pflichten zu erfüllen und unsere Rechte zu schützen.</li></ul>Wir verkaufen Ihre Daten nicht und senden keine Werbung ohne Ihre gesonderte Einwilligung.",
+                s4_t: "4. Rechtsgrundlage",
+                s4_p: "Wir verarbeiten Ihre Daten auf Grundlage Ihrer Einwilligung, die Sie bei der Registrierung oder beim Senden einer Anfrage erteilen, sowie weil dies zur Erbringung der von Ihnen bestellten Leistungen erforderlich ist. Sie können Ihre Einwilligung jederzeit per E-Mail an info@tgstraveluz.com widerrufen.",
+                s5_t: "5. An wen wir Daten weitergeben",
+                s5_l: "<ul><li><b>Reisepartner</b> — Hotels, Reiseleiter, Transport- und Ticketanbieter, und nur die für Ihre Reise nötigen Daten.</li><li><b>Technische Dienste</b>, die den Betrieb der Website ermöglichen: Supabase (Datenbank und Konten), FormSubmit (Zustellung von Formularnachrichten an unsere E-Mail), Lark (unser E-Mail-Dienst), Telegram (Benachrichtigungen an unsere Mitarbeiter).</li><li><b>Behörden</b> — nur wenn das Gesetz es verlangt.</li></ul>Einige dieser Dienste speichern Daten auf Servern außerhalb Usbekistans.",
+                s6_t: "6. Speicherdauer",
+                s6_p: "Kontodaten speichern wir, solange Ihr Konto besteht, Buchungsdaten so lange, wie es für die Leistungserbringung erforderlich und gesetzlich vorgeschrieben ist. Danach werden die Daten gelöscht oder anonymisiert.",
+                s7_t: "7. Ihre Rechte",
+                s7_l: "<ul><li>Auskunft darüber, welche Daten wir über Sie speichern, und eine Kopie erhalten;</li><li>unrichtige Daten berichtigen (auch selbst im Kundenkonto möglich);</li><li>die Löschung Ihrer Daten und Ihres Kontos verlangen;</li><li>Ihre Einwilligung zur Verarbeitung widerrufen.</li></ul>Schreiben Sie dazu an info@tgstraveluz.com — wir antworten innerhalb von 30 Tagen.",
+                s8_t: "8. Cookies und Browserspeicher",
+                s8_p: "Die Website speichert die gewählte Sprache, Währung und Anmeldesitzung in Ihrem Browser, damit Sie diese nicht erneut auswählen müssen. Werbe-Cookies verwenden wir nicht. Externe Dienste, die die Website lädt (Schriften, Karten, Icons), können im normalen Internetbetrieb Ihre IP-Adresse erhalten.",
+                s9_t: "9. Sicherheit",
+                s9_p: "Daten werden über eine verschlüsselte HTTPS-Verbindung übertragen, Passwörter nur verschlüsselt gespeichert, und Zugriff auf Kundendaten haben nur befugte Mitarbeiter von TGS Travel.",
+                s10_t: "10. Kinder",
+                s10_p: "Konten sind für Erwachsene bestimmt. Daten von Kindern, die mit Ihnen reisen, werden von ihren Eltern oder gesetzlichen Vertretern angegeben.",
+                s11_t: "11. Änderungen",
+                s11_p: "Wir können diese Erklärung aktualisieren. Die aktuelle Fassung finden Sie immer auf dieser Seite, das Datum der letzten Aktualisierung steht oben."
+            },
+            tr: {
+                page_title: "Gizlilik Politikası | TGS Travel",
+                pp_badge: "Yasal bilgiler", pp_title: "Gizlilik Politikası", pp_updated: "Son güncelleme: 7 Aralık 2026",
+                pp_intro: "Bu politika, tgstraveluz.com sitesini kullandığınızda TGS Travel'ın hangi kişisel verileri topladığını, bunlara neden ihtiyaç duyduğunu, kimlerle paylaştığını ve haklarınızı açıklar. Siteyi kullanarak, hesap oluşturarak veya bize talep göndererek bu politikayı kabul etmiş olursunuz.",
+                s1_t: "1. Biz kimiz",
+                s1_p: "Kişisel verilerinizin sorumlusu, Taşkent, Özbekistan merkezli tur operatörü TGS Travel'dır. Verilerinizle ilgili her konuda: info@tgstraveluz.com, +998 93 184 91 44.",
+                s2_t: "2. Hangi verileri topluyoruz",
+                s2_l: "<ul><li><b>Hesap verileri:</b> ad, e-posta, telefon numarası, Telegram kullanıcı adı ve şifre (yalnızca şifrelenmiş olarak saklanır).</li><li><b>Rezervasyon verileri:</b> seçilen tur, yolcu sayısı, tercih edilen tarihler, yorumlarınız, bonus ve nakit iade geçmişi.</li><li><b>Mesajlar:</b> sitedeki formlar aracılığıyla bize gönderdikleriniz (ad, iletişim bilgileri, talep metni).</li><li><b>Teknik veriler:</b> seçtiğiniz dil ve para birimi ile oturum bilgisi; tarayıcınızda saklanır.</li></ul>",
+                s3_t: "3. Verileri neden kullanıyoruz",
+                s3_l: "<ul><li>rezervasyonlarınızı işlemek ve seyahatinizi düzenlemek için;</li><li>sorularınızı yanıtlamak ve sizinle iletişimde kalmak için;</li><li>kişisel hesabınızı yönetmek ve nakit iade yüklemek için;</li><li>hizmet e-postaları göndermek için (hesap onayı, şifre sıfırlama);</li><li>yasal yükümlülükleri yerine getirmek ve haklarımızı korumak için.</li></ul>Verilerinizi satmıyoruz ve ayrı onayınız olmadan reklam e-postası göndermiyoruz.",
+                s4_t: "4. Hukuki dayanak",
+                s4_p: "Verilerinizi, kayıt olurken veya talep gönderirken verdiğiniz onaya dayanarak ve sipariş ettiğiniz hizmetleri sunmak için gerekli olduğu için işliyoruz. Onayınızı istediğiniz zaman info@tgstraveluz.com adresine yazarak geri alabilirsiniz.",
+                s5_t: "5. Verileri kimlerle paylaşıyoruz",
+                s5_l: "<ul><li><b>Seyahat ortakları</b> — oteller, rehberler, ulaşım ve bilet sağlayıcıları; yalnızca seyahatiniz için gereken veriler.</li><li><b>Sitenin çalışmasını sağlayan teknik hizmetler:</b> Supabase (veritabanı ve hesaplar), FormSubmit (form mesajlarının e-postamıza iletilmesi), Lark (e-posta hizmetimiz), Telegram (yöneticilerimize bildirimler).</li><li><b>Resmî makamlar</b> — yalnızca yasanın gerektirdiği durumlarda.</li></ul>Bu hizmetlerin bazıları verileri Özbekistan dışındaki sunucularda saklar.",
+                s6_t: "6. Verileri ne kadar saklıyoruz",
+                s6_p: "Hesap verileri hesabınız var olduğu sürece, rezervasyon verileri ise hizmet sunumu için gerektiği ve yasanın öngördüğü süre boyunca saklanır. Ardından veriler silinir veya anonim hâle getirilir.",
+                s7_t: "7. Haklarınız",
+                s7_l: "<ul><li>hakkınızda hangi verileri tuttuğumuzu öğrenmek ve bir kopyasını almak;</li><li>yanlış verileri düzeltmek (bunu hesabınızdan kendiniz de yapabilirsiniz);</li><li>verilerinizin ve hesabınızın silinmesini istemek;</li><li>veri işleme onayınızı geri almak.</li></ul>Haklarınızı kullanmak için info@tgstraveluz.com adresine yazın; 30 gün içinde yanıt veririz.",
+                s8_t: "8. Çerezler ve tarayıcı depolaması",
+                s8_p: "Site, seçtiğiniz dili, para birimini ve oturumunuzu tekrar sormamak için tarayıcınızda saklar. Reklam çerezleri kullanmıyoruz. Sitenin yüklediği harici hizmetler (yazı tipleri, haritalar, simgeler), internetin olağan işleyişi gereği IP adresinizi alabilir.",
+                s9_t: "9. Güvenlik",
+                s9_p: "Veriler şifreli HTTPS bağlantısıyla iletilir, şifreler yalnızca şifrelenmiş olarak saklanır ve müşteri verilerine yalnızca yetkili TGS Travel çalışanları erişebilir.",
+                s10_t: "10. Çocuklar",
+                s10_p: "Hesaplar yetişkinler içindir. Sizinle seyahat eden çocukların verileri ebeveynleri veya yasal temsilcileri tarafından sağlanır.",
+                s11_t: "11. Politikadaki değişiklikler",
+                s11_p: "Bu politikayı güncelleyebiliriz. Güncel sürüm her zaman bu sayfada yer alır; son güncelleme tarihi en üstte belirtilir."
+            }
+        };
+    </script>
+    <script src="lang.js?v=3"></script>
+    <script src="js/tgs-config.js?v=1"></script>
+    <script src="js/tgs-core.js?v=4"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, easing: 'ease-in-out-quad', once: true });
+
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileContactLink = document.getElementById('mobile-contact-link');
+        function toggleMobileMenu() {
+            if (mobileMenu) {
+                mobileMenu.classList.toggle('mobile-menu-open');
+                document.body.classList.toggle('overflow-hidden');
+            }
+        }
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', toggleMobileMenu);
+        if (mobileContactLink) mobileContactLink.addEventListener('click', toggleMobileMenu);
+    </script>
+    
+</body>
+</html>
