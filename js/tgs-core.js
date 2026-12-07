@@ -215,6 +215,7 @@
             const already = grid.querySelectorAll("a").length;
             grid.insertAdjacentHTML("beforeend",
                 (data || []).map((t, i) => TGS.cardHtml(t, kind === "home" ? "home" : "list", ((already + i) % 4 + 1) * 100)).join(""));
+            window.dispatchEvent(new CustomEvent("tgsToursRendered", { detail: { kind, grid, tours: data || [] } }));
         }
         TGS.applyLang();
         TGS.refreshUi();
