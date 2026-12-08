@@ -7,7 +7,7 @@
     // ── Кнопки связи ──
     function ctas() {
         document.querySelectorAll("a[data-wa]").forEach((a) => {
-            a.href = window.TGS && TGS.whatsappUrl ? TGS.whatsappUrl(T("cta_wa_text")) : "https://wa.me/998931849144";
+            a.href = window.TGS && TGS.whatsappUrl ? TGS.whatsappUrl(T("cta_wa_text")) : "https://wa.me/998931815191";
             a.target = "_blank"; a.rel = "noopener";
         });
         document.querySelectorAll("a[data-tg]").forEach((a) => {

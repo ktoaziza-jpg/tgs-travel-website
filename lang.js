@@ -503,7 +503,7 @@ window.TGS_COMMON_TRANSLATIONS = {
                                 <a href="https://t.me/tgs_travel" target="_blank" class="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-white border border-teal-900/10 text-teal-900 hover:border-gold hover:text-gold transition">
                                     <span>Telegram</span>
                                 </a>
-                                <a href="https://wa.me/998931849144" target="_blank" class="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-white border border-teal-900/10 text-teal-900 hover:border-gold hover:text-gold transition">
+                                <a href="https://wa.me/998931815191" target="_blank" class="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-white border border-teal-900/10 text-teal-900 hover:border-gold hover:text-gold transition">
                                     <span>WhatsApp</span>
                                 </a>
                                 <a href="tel:+998931849144" class="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-white border border-teal-900/10 text-teal-900 hover:border-gold hover:text-gold transition">
@@ -580,7 +580,7 @@ window.TGS_COMMON_TRANSLATIONS = {
     // ── База данных: кабинет клиента и туры из админки (js/tgs-core.js) ──
     if (!window.TGS && !document.querySelector('script[src^="js/tgs-core.js"]')) {
         const core = document.createElement("script");
-        core.src = "js/tgs-core.js?v=5";
+        core.src = "js/tgs-core.js?v=6";
         document.head.appendChild(core);
     }
 })();

@@ -218,8 +218,9 @@
     window.addEventListener("languageChanged", () => setTimeout(refreshPrices, 0));
 
     // ── WhatsApp / Telegram ──
-    const PHONE = "998931849144";
-    TGS.whatsappUrl = function (text) { return "https://wa.me/" + PHONE + (text ? "?text=" + encodeURIComponent(text) : ""); };
+    const PHONE = "998931849144";      // телефон и Telegram
+    const WHATSAPP = "998931815191";   // WhatsApp
+    TGS.whatsappUrl = function (text) { return "https://wa.me/" + WHATSAPP + (text ? "?text=" + encodeURIComponent(text) : ""); };
     TGS.telegramUrl = function () { return "https://t.me/+" + PHONE; };
     const SVG = {
         whatsapp: '<path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>' +
