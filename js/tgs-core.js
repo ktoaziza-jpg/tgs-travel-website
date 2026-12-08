@@ -430,7 +430,16 @@
         TGS.applyLang();
     }
 
+    // Специальные возможности (версия для слабовидящих) — js/a11y.js, на всех страницах кроме админки
+    function mountA11y() {
+        if (window.__tgsA11y || /\/admin(\.html)?$/.test(location.pathname)) return;
+        const s = document.createElement("script");
+        s.src = "js/a11y.js?v=1";
+        document.head.appendChild(s);
+    }
+
     function init() {
+        mountA11y();
         mountCurrencySelect();
         mountQuickContacts();
         fixSocialIcons();
