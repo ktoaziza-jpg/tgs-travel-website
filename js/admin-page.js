@@ -430,12 +430,12 @@
                 '<table class="w-full text-sm"><thead class="text-xs uppercase text-teal-900/50"><tr><th>Клиент</th><th>Контакты</th><th>Регистрация</th><th>Заявок / оплачено</th><th>Потратил</th><th>Бонусы</th><th></th></tr></thead><tbody>' +
                 list.map((p) => {
                     const s = stats[p.id] || { n: 0, paid: 0, sum: 0 };
-                    return '<tr><td class="font-medium">' + esc(p.full_name || "—") + (p.is_admin ? ' <span class="text-xs text-gold">админ</span>' : "") + "</td>" +
+                    return '<tr><td class="font-medium">' + esc(p.full_name || "—") + (p.is_super_admin ? ' <span class="text-xs text-gold font-bold" title="Доступ нельзя снять из админки">★ супер-админ</span>' : p.is_admin ? ' <span class="text-xs text-gold">админ</span>' : "") + "</td>" +
                         '<td class="text-xs">' + [esc(p.phone || ""), p.telegram ? '<a class="text-teal-500" target="_blank" href="https://t.me/' + esc(p.telegram.replace(/^@/, "")) + '">' + esc(p.telegram) + "</a>" : "", esc(p.email || "")].filter(Boolean).join("<br>") + "</td>" +
                         '<td class="text-xs">' + fmtDate(p.created_at) + "</td><td>" + s.n + " / " + s.paid + "</td><td>" + TGS.money(s.sum) + "</td>" +
                         '<td class="font-bold text-gold">' + TGS.money(p.bonus_balance) + "</td>" +
                         '<td class="whitespace-nowrap"><button class="btn btn-line !py-1 text-xs" data-bonus="' + p.id + '" data-name="' + esc(p.full_name || p.email) + '">± бонусы</button> ' +
-                        (p.id === me.id ? "" : '<button class="btn btn-line !py-1 text-xs' + (p.is_admin ? " !text-red-700 !border-red-200" : "") + '" data-admin="' + p.id + '" data-on="' + (p.is_admin ? "0" : "1") + '" data-name="' + esc(p.full_name || p.email) + '">' + (p.is_admin ? "Снять админа" : "Сделать админом") + "</button>") +
+                        (p.id === me.id || p.is_super_admin ? "" : '<button class="btn btn-line !py-1 text-xs' + (p.is_admin ? " !text-red-700 !border-red-200" : "") + '" data-admin="' + p.id + '" data-on="' + (p.is_admin ? "0" : "1") + '" data-name="' + esc(p.full_name || p.email) + '">' + (p.is_admin ? "Снять админа" : "Сделать админом") + "</button>") +
                         "</td></tr>";
                 }).join("") + "</tbody></table>";
             $$("[data-bonus]").forEach((b) => b.onclick = async () => {
@@ -457,7 +457,8 @@
                 const { error } = await db.rpc("admin_set_admin", { p_user: b.dataset.admin, p_value: on });
                 if (error) {
                     const m = /admin_set_admin/.test(error.message) || error.code === "PGRST202"
-                        ? "Сначала выполните в Supabase файл supabase/08_admin_roles.sql" : error.message;
+                        ? "Сначала выполните в Supabase файл supabase/08_admin_roles.sql"
+                        : /protected_super_admin/.test(error.message) ? "У супер-админа нельзя забрать доступ" : error.message;
                     return toast("Ошибка: " + m, false);
                 }
                 toast(on ? "Теперь это администратор" : "Права администратора сняты"); renderClients();
