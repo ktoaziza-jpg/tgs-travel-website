@@ -70,7 +70,7 @@
         h += '<section class="relative pt-40 pb-24 flex items-center justify-center overflow-hidden bg-teal-900">' +
             '<div class="absolute inset-0 z-0"><img src="' + esc(cover) + '" alt="" class="w-full h-full object-cover opacity-30"><div class="absolute inset-0 bg-teal-900/60"></div></div>' +
             '<div class="relative z-10 text-center px-6 max-w-3xl">' +
-            '<div class="text-xs font-bold tracking-widest text-gold uppercase mb-4" data-aos="fade-up"><a href="index.html" class="hover:text-cream transition" data-i18n="nav_home">Home</a> > <span data-i18n="t_title"></span></div>' +
+            '<div class="text-xs font-bold tracking-widest text-gold uppercase mb-4" data-aos="fade-up"><a href="/" class="hover:text-cream transition" data-i18n="nav_home">Home</a> > <span data-i18n="t_title"></span></div>' +
             '<h1 class="font-serif text-4xl md:text-6xl text-cream font-bold leading-tight' + (r.subtitle ? " mb-4" : "") + '" data-aos="fade-up" data-aos-delay="100" ' + tx("t_heading", (c) => c.page_heading || c.title) + "></h1>" +
             (r.subtitle ? '<p class="text-cream/85 text-sm md:text-lg font-light" data-aos="fade-up" data-aos-delay="200" ' + tx("t_subtitle", (c) => c.subtitle) + "></p>" : "") +
             "</div></section>";
@@ -189,7 +189,7 @@
         initRouteMap();
         document.getElementById("book-btn").addEventListener("click", openBooking);
         const wa = document.getElementById("ask-wa");
-        const waText = () => (TGS.t("tp_wa_text") || "Hello! I'm interested in the tour") + " \"" + val(window.tgsLang || "en", (c) => c.title) + "\" — " + location.href;
+        const waText = () => (TGS.t("tp_wa_text") || "Hello! I'm interested in the tour") + " \"" + val(window.tgsLang || "en", (c) => c.title) + "\" — " + TGS.shareUrl(tour.slug);
         wa.href = TGS.whatsappUrl(waText());
         window.addEventListener("languageChanged", () => { wa.href = TGS.whatsappUrl(waText()); });
         addSeo();
@@ -234,7 +234,7 @@
     function renderNotFound() {
         root.innerHTML = '<section class="pt-48 pb-32 px-6 text-center">' +
             '<h1 class="font-serif text-4xl md:text-5xl font-bold text-teal-900 mb-6" data-i18n="tp_not_found">Tour not found</h1>' +
-            '<a href="uzbekistan-tours.html" class="inline-block bg-teal-900 text-cream px-8 py-4 font-medium hover:bg-gold transition" data-i18n="tp_back">Back to tours</a></section>';
+            '<a href="uzbekistan-tours" class="inline-block bg-teal-900 text-cream px-8 py-4 font-medium hover:bg-gold transition" data-i18n="tp_back">Back to tours</a></section>';
         TGS.applyLang();
     }
 
@@ -250,25 +250,46 @@
     }
 
     // ── Карта маршрута (как на остальных турах) ──
+    // Путь строится по программе дней: «Бухара – Ташкент» = переезд Бухара → Ташкент,
+    // поэтому на карте виден и обратный путь. Клик по дню показывает город или участок переезда.
     function initRouteMap() {
         const stops = arr(tour.route).filter((s) => isFinite(s.lat) && isFinite(s.lng));
         const el = document.getElementById("tourRouteMap");
         if (!el || !stops.length || typeof L === "undefined") return;
 
-        // День → город: ищем название города в заголовке дня, иначе берём предыдущий
-        const allNames = (s) => [s.name].concat(Object.values(s.names || {})).filter(Boolean).map((n) => String(n).toLowerCase());
+        const namesOf = (s) => [s.name].concat(Object.values(s.names || {}))
+            .filter(Boolean).flatMap((n) => String(n).split("/")).map((n) => n.trim().toLowerCase()).filter((n) => n.length > 2);
+        // Города, упомянутые в заголовке дня, в порядке упоминания
+        function stopsInTitle(i) {
+            for (const l of ["en", "ru"].concat(TGS.LANGS)) {
+                let t = "";
+                try { t = String(tour.content[l].days[i].title || "").toLowerCase(); } catch (e) { continue; }
+                if (!t) continue;
+                const found = [];
+                stops.forEach((s, idx) => {
+                    let pos = -1;
+                    namesOf(s).forEach((n) => { const p = t.indexOf(n); if (p !== -1 && (pos === -1 || p < pos)) pos = p; });
+                    if (pos !== -1) found.push({ idx, pos });
+                });
+                if (found.length) return found.sort((a, b) => a.pos - b.pos).map((f) => f.idx);
+            }
+            return [];
+        }
         const days = arr(ru().days);
-        let last = 0;
-        const dayToStop = days.map((d, i) => {
-            const title = [d.title].concat(TGS.LANGS.map((l) => { try { return tour.content[l].days[i].title; } catch (e) { return ""; } }))
-                .join(" ").toLowerCase();
-            let found = -1;
-            stops.forEach((s, idx) => { if (allNames(s).some((n) => n && title.indexOf(n) !== -1)) found = idx; });
-            if (found >= 0) last = found;
-            return last;
+        let last = null;
+        const dayStops = days.map((d, i) => {
+            const f = stopsInTitle(i);
+            if (!f.length) return [last === null ? 0 : last];
+            // город не тот, где закончился прошлый день = переезд из прошлого города
+            const seq = last === null || f[0] === last ? f : [last].concat(f);
+            last = seq[seq.length - 1];
+            return seq.filter((x, k) => k === 0 || x !== seq[k - 1]);
         });
+        // Общий путь по дням (без повторов подряд); если дни не подошли — порядок городов
+        let path = [];
+        dayStops.forEach((ds) => ds.forEach((x) => { if (path[path.length - 1] !== x) path.push(x); }));
+        if (new Set(path).size < 2) path = stops.map((_, i) => i);
 
-        let markers = [];
         const nameOf = (s, l) => (s.names && (s.names[l] || s.names.en)) || s.name;
         function makeIcon(active) {
             const size = active ? 22 : 14;
@@ -282,33 +303,52 @@
         }
         const map = L.map("tourRouteMap", { scrollWheelZoom: false });
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap", subdomains: ["a", "b", "c"] }).addTo(map);
-        const coords = stops.map((s) => [s.lat, s.lng]);
-        if (coords.length > 1) L.polyline(coords, { color: "#FFA62B", weight: 3, dashArray: "8, 8", opacity: 0.9 }).addTo(map);
-        if (coords.length > 1) map.fitBounds(coords, { padding: [40, 40] }); else map.setView(coords[0], 7);
+        const ll = (i) => [stops[i].lat, stops[i].lng];
+        const all = stops.map((_, i) => ll(i));
+        const fitAll = (animate) => { if (all.length > 1) map.fitBounds(all, { padding: [40, 40], maxZoom: 8, animate: !!animate }); else map.setView(all[0], 7); };
+        fitAll(false);
+        if (path.length > 1) L.polyline(path.map(ll), { color: "#FFA62B", weight: 3, dashArray: "8, 8", opacity: 0.9 }).addTo(map);
+        let seg = null;
 
-        stops.forEach((s, idx) => {
-            const m = L.marker([s.lat, s.lng], { icon: makeIcon(idx === 0) }).addTo(map);
+        const markers = stops.map((s) => {
+            const m = L.marker([s.lat, s.lng], { icon: makeIcon(false) }).addTo(map);
             m.bindTooltip(nameOf(s, window.tgsLang || "en"), { className: "route-tooltip", direction: "top", offset: [0, -10] });
-            markers.push(m);
+            return m;
         });
-        function highlight(i, fly) {
+        let current = 0;
+        function highlight(dayIdx, fly) {
+            current = dayIdx;
             const l = window.tgsLang || "en";
+            const ds = dayStops[dayIdx] || [0];
+            const active = ds[ds.length - 1];
             markers.forEach((m, k) => {
-                m.setIcon(makeIcon(k === i));
+                m.setIcon(makeIcon(k === active));
                 m.setTooltipContent(nameOf(stops[k], l));
-                if (k === i) m.openTooltip(); else m.closeTooltip();
+                if (ds.indexOf(k) !== -1) m.openTooltip(); else m.closeTooltip();
             });
-            if (fly) map.flyTo([stops[i].lat, stops[i].lng], 7, { duration: 1.2 });
+            if (seg) { map.removeLayer(seg); seg = null; }
+            if (ds.length > 1) seg = L.polyline(ds.map(ll), { color: "#16697A", weight: 4, opacity: 0.9 }).addTo(map);
+            if (!fly) return;
+            if (ds.length > 1) map.flyToBounds(ds.map(ll), { padding: [60, 60], maxZoom: 8, duration: 1.2 });
+            else map.flyTo(ll(active), 8, { duration: 1.2 });
+        }
+        // Карта получает размер не сразу (анимация появления) — подгоняем масштаб, когда она видна
+        const refit = () => { map.invalidateSize(); fitAll(false); highlight(current, false); };
+        setTimeout(refit, 400);
+        setTimeout(refit, 1500);
+        if (window.ResizeObserver) {
+            let w = el.clientWidth;
+            new ResizeObserver(() => { if (el.clientWidth && el.clientWidth !== w) { w = el.clientWidth; map.invalidateSize(); } }).observe(el);
         }
         highlight(0, false);
-        setTimeout(() => map.invalidateSize(), 400);
         document.querySelectorAll("#itinerary-accordion .accordion-trigger").forEach((btn, idx) => {
-            btn.addEventListener("click", () => highlight(dayToStop[idx] || 0, true));
+            btn.addEventListener("click", () => {
+                const open = btn.closest(".accordion-item").classList.contains("active");
+                if (open) highlight(idx, true);
+                else { highlight(idx, false); map.flyToBounds(all, { padding: [40, 40], maxZoom: 8, duration: 1 }); }
+            });
         });
-        window.addEventListener("languageChanged", () => {
-            const active = Array.from(document.querySelectorAll("#itinerary-accordion .accordion-item")).findIndex((i) => i.classList.contains("active"));
-            highlight(dayToStop[active >= 0 ? active : 0] || 0, false);
-        });
+        window.addEventListener("languageChanged", () => highlight(current, false));
     }
 
     // ── Бронирование ──
@@ -326,7 +366,7 @@
         const next = encodeURIComponent(location.pathname.split("/").pop() + location.search);
         if (!s || !s.session) {
             body.innerHTML = '<p class="text-teal-900/80 mb-6" data-i18n="bk_login_needed"></p>' +
-                '<div class="flex gap-3"><a href="account.html?next=' + next + '" class="flex-1 text-center bg-teal-900 text-cream py-3 font-medium hover:bg-gold transition" data-i18n="nav_login">Sign in</a></div>';
+                '<div class="flex gap-3"><a href="account?next=' + next + '" class="flex-1 text-center bg-teal-900 text-cream py-3 font-medium hover:bg-gold transition" data-i18n="nav_login">Sign in</a></div>';
             TGS.applyLang();
             return;
         }
@@ -382,7 +422,7 @@
                 return;
             }
             body.innerHTML = '<div class="text-emerald-800 bg-emerald-50 border border-emerald-200 px-4 py-4 mb-4" data-i18n="bk_success"></div>' +
-                '<a href="account.html" class="block text-center bg-teal-900 text-cream py-3 font-medium hover:bg-gold transition" data-i18n="nav_account"></a>';
+                '<a href="account" class="block text-center bg-teal-900 text-cream py-3 font-medium hover:bg-gold transition" data-i18n="nav_account"></a>';
             TGS.applyLang();
         });
     }

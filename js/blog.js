@@ -47,7 +47,7 @@
 
     function card(p, i) {
         const c = pick(p);
-        return '<a href="blog.html?p=' + encodeURIComponent(p.slug) + '" class="group block bg-white shadow-sm hover:shadow-xl transition duration-500 overflow-hidden" data-aos="fade-up" data-aos-delay="' + ((i % 3) + 1) * 100 + '">' +
+        return '<a href="blog?p=' + encodeURIComponent(p.slug) + '" class="group block bg-white shadow-sm hover:shadow-xl transition duration-500 overflow-hidden" data-aos="fade-up" data-aos-delay="' + ((i % 3) + 1) * 100 + '">' +
             '<div class="h-56 overflow-hidden image-zoom"><img src="' + esc(p.cover_image || "tgslogo.png") + '" alt="' + esc(c.title) + '" class="w-full h-full object-cover" loading="lazy"></div>' +
             '<div class="p-7"><div class="text-xs font-bold tracking-widest text-gold uppercase mb-3">' + esc(fmtDate(p.published_at)) + " · " + minutes(c.body) + " " + esc(T("blog_min")) + "</div>" +
             '<h3 class="font-serif text-2xl font-bold text-teal-900 mb-3 leading-snug group-hover:text-gold transition">' + esc(c.title) + "</h3>" +
@@ -68,7 +68,7 @@
         } else {
             const c = pick(first);
             h += '<section class="max-w-7xl mx-auto px-6 -mt-10 relative z-10">' +
-                '<a href="blog.html?p=' + encodeURIComponent(first.slug) + '" class="group grid lg:grid-cols-2 bg-white shadow-2xl overflow-hidden" data-aos="fade-up">' +
+                '<a href="blog?p=' + encodeURIComponent(first.slug) + '" class="group grid lg:grid-cols-2 bg-white shadow-2xl overflow-hidden" data-aos="fade-up">' +
                 '<div class="h-72 lg:h-[26rem] overflow-hidden image-zoom"><img src="' + esc(first.cover_image || "tgslogo.png") + '" alt="' + esc(c.title) + '" class="w-full h-full object-cover"></div>' +
                 '<div class="p-8 md:p-12 flex flex-col justify-center"><div class="text-xs font-bold tracking-widest text-gold uppercase mb-4">' + esc(fmtDate(first.published_at)) + " · " + minutes(c.body) + " " + esc(T("blog_min")) + "</div>" +
                 '<h2 class="font-serif text-3xl md:text-4xl font-bold text-teal-900 mb-5 leading-tight group-hover:text-gold transition">' + esc(c.title) + "</h2>" +
@@ -91,7 +91,7 @@
             (post.cover_image ? '<img src="' + esc(post.cover_image) + '" alt="" class="absolute inset-0 w-full h-full object-cover opacity-30">' : "") +
             '<div class="absolute inset-0 bg-gradient-to-b from-teal-900/70 to-teal-900/90"></div>' +
             '<div class="relative max-w-3xl mx-auto text-center text-cream">' +
-            '<a href="blog.html" class="inline-flex items-center gap-1 text-xs font-bold tracking-widest text-gold uppercase mb-6 hover:text-cream transition"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span data-i18n="blog_back"></span></a>' +
+            '<a href="blog" class="inline-flex items-center gap-1 text-xs font-bold tracking-widest text-gold uppercase mb-6 hover:text-cream transition"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span data-i18n="blog_back"></span></a>' +
             '<h1 class="font-serif text-4xl md:text-6xl font-bold leading-tight mb-6">' + esc(c.title) + "</h1>" +
             '<div class="text-sm text-cream/70">' + esc(fmtDate(post.published_at)) + " · " + minutes(c.body) + " " + esc(T("blog_min")) + "</div></div></section>" +
             '<article class="max-w-3xl mx-auto px-6 -mt-14 relative z-10"><div class="bg-white shadow-xl px-6 py-10 md:px-14 md:py-14">' +
@@ -104,7 +104,7 @@
             "</div></div></article>" +
             '<section class="max-w-3xl mx-auto px-6 py-16"><div class="bg-gold text-white p-8 md:p-10 flex flex-col md:flex-row items-center gap-6 justify-between">' +
             '<div><div class="font-serif text-2xl font-bold mb-1" data-i18n="blog_cta_t"></div><p class="text-white/90 text-sm" data-i18n="blog_cta_d"></p></div>' +
-            '<a href="uzbekistan-tours.html" class="bg-teal-900 text-cream px-7 py-3.5 font-medium whitespace-nowrap hover:bg-white hover:text-teal-900 transition" data-i18n="blog_cta_btn"></a></div></section>' +
+            '<a href="uzbekistan-tours" class="bg-teal-900 text-cream px-7 py-3.5 font-medium whitespace-nowrap hover:bg-white hover:text-teal-900 transition" data-i18n="blog_cta_btn"></a></div></section>' +
             (others.length ? '<section class="max-w-7xl mx-auto px-6 pb-24"><h2 class="font-serif text-3xl font-bold text-teal-900 mb-10 text-center" data-i18n="blog_more"></h2>' +
                 '<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">' + others.map(card).join("") + "</div></section>" : "");
         root.innerHTML = h;
@@ -143,7 +143,7 @@
 
     function renderNotFound() {
         root.innerHTML = '<section class="pt-48 pb-32 px-6 text-center"><h1 class="font-serif text-4xl font-bold text-teal-900 mb-6" data-i18n="blog_nf"></h1>' +
-            '<a href="blog.html" class="inline-block bg-teal-900 text-cream px-8 py-4 font-medium hover:bg-gold transition" data-i18n="blog_back"></a></section>';
+            '<a href="blog" class="inline-block bg-teal-900 text-cream px-8 py-4 font-medium hover:bg-gold transition" data-i18n="blog_back"></a></section>';
         done();
     }
 

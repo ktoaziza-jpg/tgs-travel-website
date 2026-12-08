@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visa Support — e-visas, invitations &amp; visas worldwide | TGS Travel</title>
+    <meta name="description" content="We arrange e-visas and official invitations for guests coming to Uzbekistan, and help citizens of Uzbekistan get visas to any country in the world.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TGS Travel">
+    <meta property="og:title" content="Visa Support — e-visas, invitations &amp; visas worldwide | TGS Travel">
+    <link rel="canonical" href="https://tgstraveluz.com/visa-support">
+    <meta property="og:url" content="https://tgstraveluz.com/visa-support">
+    <meta property="og:description" content="We arrange e-visas and official invitations for guests coming to Uzbekistan, and help citizens of Uzbekistan get visas to any country in the world.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1581553673739-c4906b5d0de8?auto=format&fit=crop&w=1200&h=630&q=80">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="css/services.css?v=2" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#EDE7E3',
+                        teal: {
+                            900: '#16697A',
+                            500: '#489FB5',
+                            300: '#82C0CC',
+                        },
+                        gold: '#FFA62B',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .image-zoom:hover img { transform: scale(1.05); transition: transform 0.7s ease; }
+        input, textarea { outline: none; }
+
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        .group:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Мобильное меню */
+        #mobile-menu { transition: transform 0.4s ease-in-out; }
+        .mobile-menu-open { transform: translateX(0) !important; }
+
+    </style>
+</head>
+<body class="bg-cream text-teal-900 font-sans antialiased selection:bg-gold selection:text-white">
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="fixed w-full z-50 bg-cream/95 backdrop-blur-md border-b border-teal-900/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex-shrink-0 flex items-center">
+                <a href="/">
+                    <img src="tgslogo.png" alt="TGS Logo" class="h-12 md:h-20 w-auto object-contain">
+                </a>
+            </div>
+
+            <div class="hidden lg:flex items-center space-x-10 text-sm font-medium tracking-wide">
+                <a href="/" class="hover:text-gold transition" data-i18n="nav_home">Home</a>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_destinations">Destinations</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-52 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="uzbekistan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_uzbekistan">Uzbekistan</a>
+                        <a href="kazakhstan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_kazakhstan">Kazakhstan</a>
+                        <a href="kyrgyzstan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_kyrgyzstan">Kyrgyzstan</a>
+                        <a href="tajikistan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_tajikistan">Tajikistan</a>
+                        <a href="turkmenistan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_turkmenistan">Turkmenistan</a>
+                        <a href="turkey" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_turkey">Turkey</a>
+                        <a href="azerbaijan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_azerbaijan">Azerbaijan</a>
+                        <a href="georgia" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_georgia">Georgia</a>
+                        <a href="armenia" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_armenia">Armenia</a>
+                    </div>
+                </div>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_tours">Tours</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-56 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="uzbekistan-tours" class="block px-4 py-2 text-sm text-gold font-bold hover:bg-cream transition" data-i18n="tours_uzbekistan">Uzbekistan tours</a>
+                        <a href="tours?c=central-asia" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="tours_central_asia">Central Asia tours</a>
+                        <a href="tours?c=worldwide" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="tours_worldwide">Worldwide tours</a>
+                    </div>
+                </div>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_about">About</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-52 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="about" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="about_us">About Us</a>
+                        <a href="uzbekistan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="about_uzbekistan">About Uzbekistan</a>
+                    </div>
+                </div>
+
+                <a href="blog" class="hover:text-gold transition" data-i18n="nav_blog">Blog</a>
+
+                <a href="/#contact" class="hover:text-gold transition" data-i18n="nav_contacts">Contacts</a>
+            </div>
+
+            <!-- Правый блок (ПК) -->
+            <div class="hidden lg:flex items-center space-x-5">
+                <div class="relative lang-switcher">
+                    <button type="button" class="lang-toggle-btn flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-teal-900 hover:text-gold border border-teal-900/20 rounded transition">
+                        <i data-lucide="globe" class="w-4 h-4 text-gold"></i>
+                        <span class="current-lang-label">EN</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <div class="lang-dropdown-list hidden absolute right-0 mt-2 w-40 bg-white shadow-xl border-t-2 border-gold py-1.5 z-50">
+                        <button type="button" data-lang-option="en" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>English</span><span class="text-xs opacity-60">EN</span></button>
+                        <button type="button" data-lang-option="ru" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Русский</span><span class="text-xs opacity-60">RU</span></button>
+                        <button type="button" data-lang-option="fr" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Français</span><span class="text-xs opacity-60">FR</span></button>
+                        <button type="button" data-lang-option="de" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Deutsch</span><span class="text-xs opacity-60">DE</span></button>
+                        <button type="button" data-lang-option="tr" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Türkçe</span><span class="text-xs opacity-60">TR</span></button>
+                    </div>
+                </div>
+                <a href="/#contact" class="px-6 py-3 border border-teal-900 text-teal-900 hover:bg-teal-900 hover:text-cream transition duration-300 text-sm font-medium whitespace-nowrap" data-i18n="nav_quote">Get a Quote</a>
+            </div>
+
+            <!-- Язык + Бургер-меню (Мобилки) -->
+            <div class="lg:hidden flex items-center gap-3">
+                <div class="relative lang-switcher">
+                    <button type="button" class="lang-toggle-btn flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-teal-900 border border-teal-900/20 rounded">
+                        <i data-lucide="globe" class="w-3.5 h-3.5 text-gold"></i>
+                        <span class="current-lang-label">EN</span>
+                        <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                    </button>
+                    <div class="lang-dropdown-list hidden absolute right-0 mt-2 w-36 bg-white shadow-xl border-t-2 border-gold py-1.5 z-50">
+                        <button type="button" data-lang-option="en" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">English</button>
+                        <button type="button" data-lang-option="ru" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Русский</button>
+                        <button type="button" data-lang-option="fr" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Français</button>
+                        <button type="button" data-lang-option="de" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Deutsch</button>
+                        <button type="button" data-lang-option="tr" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Türkçe</button>
+                    </div>
+                </div>
+                <button id="mobile-menu-btn" class="text-teal-900 focus:outline-none">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ВЫЕЗЖАЮЩЕЕ МОБИЛЬНОЕ МЕНЮ -->
+    <div id="mobile-menu" class="fixed inset-0 bg-cream z-[60] transform translate-x-full flex flex-col pt-20 px-6 pb-6 overflow-y-auto">
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-teal-900 focus:outline-none">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+
+        <a href="/" class="font-serif text-3xl font-bold text-teal-900 mb-6 border-b border-teal-900/10 pb-4" data-i18n="nav_home">Home</a>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_destinations">Destinations</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="uzbekistan" class="text-teal-900 text-lg" data-i18n="country_uzbekistan">Uzbekistan</a>
+                <a href="kazakhstan" class="text-teal-900 text-lg" data-i18n="country_kazakhstan">Kazakhstan</a>
+                <a href="kyrgyzstan" class="text-teal-900 text-lg" data-i18n="country_kyrgyzstan">Kyrgyzstan</a>
+                <a href="tajikistan" class="text-teal-900 text-lg" data-i18n="country_tajikistan">Tajikistan</a>
+                <a href="turkmenistan" class="text-teal-900 text-lg" data-i18n="country_turkmenistan">Turkmenistan</a>
+                <a href="turkey" class="text-teal-900 text-lg" data-i18n="country_turkey">Turkey</a>
+                <a href="azerbaijan" class="text-teal-900 text-lg" data-i18n="country_azerbaijan">Azerbaijan</a>
+                <a href="georgia" class="text-teal-900 text-lg" data-i18n="country_georgia">Georgia</a>
+                <a href="armenia" class="text-teal-900 text-lg" data-i18n="country_armenia">Armenia</a>
+            </div>
+        </div>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_tours">Tours</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="uzbekistan-tours" class="text-gold font-bold text-lg" data-i18n="tours_uzbekistan">Uzbekistan tours</a>
+                <a href="tours?c=central-asia" class="text-teal-900 text-lg" data-i18n="tours_central_asia">Central Asia tours</a>
+                <a href="tours?c=worldwide" class="text-teal-900 text-lg" data-i18n="tours_worldwide">Worldwide tours</a>
+            </div>
+        </div>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_about">About</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="about" class="text-teal-900 text-lg" data-i18n="about_us">About Us</a>
+                <a href="uzbekistan" class="text-teal-900 text-lg" data-i18n="about_uzbekistan">About Uzbekistan</a>
+            </div>
+        </div>
+
+        <a href="blog" class="font-serif text-2xl font-bold text-teal-900 mb-6 border-b border-teal-900/10 pb-4" data-i18n="nav_blog">Blog</a>
+
+        <a href="/#contact" class="font-serif text-2xl font-bold text-teal-900 mb-8" id="mobile-contact-link" data-i18n="nav_contacts">Contacts</a>
+        <a href="/#contact" class="bg-teal-900 text-cream text-center py-4 rounded font-medium text-lg shadow-lg" data-i18n="nav_quote">Get a Quote</a>
+    </div>
+
+
+    <!-- ВИЗОВАЯ ПОДДЕРЖКА (тексты можно менять в админке → «Тексты страниц») -->
+    <main>
+        <!-- HERO -->
+        <section class="svc-hero" style="background-image:url('https://images.unsplash.com/photo-1581553673739-c4906b5d0de8?auto=format&fit=crop&w=1800&q=75')">
+            <div class="svc-hero-in" data-aos="fade-up">
+                <div class="svc-badge" data-i18n="hero_badge">Visa Support</div>
+                <h1 data-i18n="hero_title">Visas without the stress</h1>
+                <p data-i18n="hero_sub">We arrange e-visas and official invitations for guests coming to Uzbekistan, and help citizens of Uzbekistan get visas to any country in the world.</p>
+                <div class="svc-hero-btns">
+                    <a href="#to-uz" class="svc-btn svc-btn-gold" data-i18n="hero_btn">Visa to Uzbekistan</a>
+                    <a href="#from-uz" class="svc-btn svc-btn-ghost" data-i18n="hero_btn2">For Uzbek citizens</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ДВА НАПРАВЛЕНИЯ -->
+        <section class="max-w-6xl mx-auto px-6 -mt-16 relative z-10">
+            <div class="grid md:grid-cols-2 gap-5">
+                <a href="#to-uz" class="svc-pillar svc-pillar-link" data-aos="fade-up"><i data-lucide="plane-landing" class="w-8 h-8 text-gold"></i><h3 data-i18n="dir1_t">Coming to Uzbekistan</h3><p data-i18n="dir1_p">E-visas, invitations through the embassy and permits for the whole Central Asia route.</p></a>
+                <a href="#from-uz" class="svc-pillar svc-pillar-link" data-aos="fade-up" data-aos-delay="100"><i data-lucide="globe-2" class="w-8 h-8 text-gold"></i><h3 data-i18n="dir2_t">For citizens of Uzbekistan</h3><p data-i18n="dir2_p">Visas to Europe, the UK, the USA, Asia and any other country — with full support from start to finish.</p></a>
+            </div>
+        </section>
+
+        <!-- ВИЗА В УЗБЕКИСТАН -->
+        <section id="to-uz" class="max-w-6xl mx-auto px-6 py-20 md:py-28 scroll-mt-24">
+            <div class="svc-head" data-aos="fade-up">
+                <div class="svc-kicker" data-i18n="in_kicker">Visa to Uzbekistan</div>
+                <h2 data-i18n="in_t">Your entry to Uzbekistan, sorted</h2>
+                <p data-i18n="in_p">Send us your nationality and travel dates — we will tell you exactly what you need and take care of all the paperwork.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-5">
+                <div class="svc-visa" data-aos="fade-up"><div class="svc-visa-ic"><i data-lucide="check-circle-2" class="w-6 h-6"></i></div><h3 data-i18n="vf_t">Visa-free entry</h3><p data-i18n="vf_p">Citizens of many countries — including the EU, the UK, Turkey, Japan and South Korea — can visit Uzbekistan without a visa for a limited stay, usually 30 days. We will check the rules for your passport.</p></div>
+                <div class="svc-visa svc-visa-main" data-aos="fade-up" data-aos-delay="100"><div class="svc-visa-ic"><i data-lucide="monitor-check" class="w-6 h-6"></i></div><h3 data-i18n="ev_t">Electronic visa</h3><p data-i18n="ev_p">If you need a visa, in most cases an e-visa is enough. We fill out and submit the application for you; it is usually issued within about 3 working days and sent to you by email.</p></div>
+                <div class="svc-visa" data-aos="fade-up" data-aos-delay="200"><div class="svc-visa-ic"><i data-lucide="mail-check" class="w-6 h-6"></i></div><h3 data-i18n="inv_t">Invitation via the embassy</h3><p data-i18n="inv_p">For nationalities that must apply at an embassy, we issue an official invitation (visa support) and send it to you — then you simply receive your visa at the Uzbek embassy or consulate.</p></div>
+            </div>
+            <div class="svc-band mt-6" data-aos="fade-up">
+                <div class="svc-band-icon"><i data-lucide="map" class="w-8 h-8"></i></div>
+                <div><h3 class="font-serif text-xl md:text-2xl font-bold mb-2" data-i18n="ca_t">The whole Central Asia route</h3><p class="text-teal-900/75 font-light leading-relaxed" data-i18n="ca_p">Traveling to several countries? We also arrange the letter of invitation for Turkmenistan, the e-visa for Tajikistan and check entry rules for Kazakhstan and Kyrgyzstan — everything for your 3Stan journey in one place.</p></div>
+            </div>
+            <div class="svc-steps-row" data-aos="fade-up">
+                <div><span>1</span><p data-i18n="vs_1">Send us a copy of your passport and travel dates</p></div>
+                <div><span>2</span><p data-i18n="vs_2">We check the requirements for your nationality</p></div>
+                <div><span>3</span><p data-i18n="vs_3">We prepare and submit all documents</p></div>
+                <div><span>4</span><p data-i18n="vs_4">You receive your e-visa or invitation</p></div>
+            </div>
+        </section>
+
+        <!-- ВИЗЫ ДЛЯ ГРАЖДАН УЗБЕКИСТАНА -->
+        <section id="from-uz" class="bg-teal-900 text-cream py-20 md:py-28 px-6 scroll-mt-24">
+            <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-start">
+                <div data-aos="fade-right">
+                    <div class="svc-kicker" data-i18n="out_kicker">For citizens of Uzbekistan</div>
+                    <h2 class="svc-h2 !text-cream" data-i18n="out_t">A visa to any country — with a high success rate</h2>
+                    <p class="text-cream/80 font-light leading-relaxed mb-6" data-i18n="out_p">Planning a trip abroad? We help you obtain a visa to any country: we prepare the documents perfectly and stay with you at every step, from the first consultation until your passport with the visa is in your hands.</p>
+                    <div class="svc-chips svc-chips-dark mb-8"><span data-i18n="oc_1">Schengen</span><span data-i18n="oc_2">United Kingdom</span><span data-i18n="oc_3">USA</span><span data-i18n="oc_4">Canada</span><span data-i18n="oc_5">Japan &amp; Korea</span><span data-i18n="oc_6">China &amp; UAE</span><span data-i18n="oc_7">and any other</span></div>
+                    <div class="svc-photo"><img src="https://images.unsplash.com/photo-1764625239088-50a840a1353b?auto=format&fit=crop&w=1000&q=75" alt="" loading="lazy"></div>
+                </div>
+                <div data-aos="fade-left">
+                    <h3 class="font-serif text-2xl font-bold mb-6 text-gold" data-i18n="out_what">What we do for you</h3>
+                    <div class="svc-tl">
+                        <div><b data-i18n="o1_t">Consultation &amp; assessment</b><p data-i18n="o1_p">We study your situation and choose the right visa type and the best strategy for approval.</p></div>
+                        <div><b data-i18n="o2_t">Perfect document preparation</b><p data-i18n="o2_p">A personal checklist, help with certificates and bank statements, translations — every document checked carefully.</p></div>
+                        <div><b data-i18n="o3_t">Application forms</b><p data-i18n="o3_p">We fill out all forms accurately and consistently, without the mistakes that lead to refusals.</p></div>
+                        <div><b data-i18n="o4_t">Appointment booking</b><p data-i18n="o4_p">We book your appointment at the visa center or embassy and prepare hotel and flight reservations and travel insurance.</p></div>
+                        <div><b data-i18n="o5_t">Interview preparation</b><p data-i18n="o5_p">We explain what to expect and rehearse the questions, so you feel confident.</p></div>
+                        <div><b data-i18n="o6_t">Full support until the result</b><p data-i18n="o6_p">We track your application and stay in touch until you receive your passport.</p></div>
+                    </div>
+                    <div class="svc-promise"><i data-lucide="award" class="w-7 h-7 text-gold shrink-0"></i><p data-i18n="out_promise">Thanks to meticulous preparation, our clients&#39; applications have a high approval rate. The final decision is always made by the consulate, but we do everything to make your application as strong as possible.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ВОПРОСЫ И ОТВЕТЫ -->
+        <section class="max-w-3xl mx-auto px-6 py-20 md:py-28">
+            <div class="svc-head" data-aos="fade-up">
+                <div class="svc-kicker" data-i18n="faq_kicker">FAQ</div>
+                <h2 data-i18n="faq_t">Frequently asked questions</h2>
+            </div>
+            <div class="svc-faq" data-aos="fade-up">
+                <div class="svc-faq-item"><button type="button" class="svc-faq-q"><span data-i18n="q1">Do I need a visa to visit Uzbekistan?</span><i data-lucide="plus" class="w-5 h-5"></i></button><div class="svc-faq-a" data-i18n="a1">It depends on your citizenship. Many countries have visa-free entry, others need an e-visa, and some an invitation and a visa from the embassy. Send us your nationality — we will answer within a few hours.</div></div>
+                <div class="svc-faq-item"><button type="button" class="svc-faq-q"><span data-i18n="q2">How long does it take to get an Uzbek e-visa?</span><i data-lucide="plus" class="w-5 h-5"></i></button><div class="svc-faq-a" data-i18n="a2">Usually about 3 working days. We recommend applying at least 2 weeks before your trip to be on the safe side.</div></div>
+                <div class="svc-faq-item"><button type="button" class="svc-faq-q"><span data-i18n="q3">What documents are needed?</span><i data-lucide="plus" class="w-5 h-5"></i></button><div class="svc-faq-a" data-i18n="a3">As a rule: a passport valid for at least 3 months after your trip, a photo, your travel dates and itinerary. For an invitation we will tell you exactly what else is needed.</div></div>
+                <div class="svc-faq-item"><button type="button" class="svc-faq-q"><span data-i18n="q4">Can you guarantee a visa for citizens of Uzbekistan?</span><i data-lucide="plus" class="w-5 h-5"></i></button><div class="svc-faq-a" data-i18n="a4">Nobody can honestly guarantee a visa — the decision is made by the consulate. But careful preparation greatly increases the chances, which is why our clients&#39; approval rate is high.</div></div>
+                <div class="svc-faq-item"><button type="button" class="svc-faq-q"><span data-i18n="q5">How early should I apply for a Schengen visa?</span><i data-lucide="plus" class="w-5 h-5"></i></button><div class="svc-faq-a" data-i18n="a5">Ideally 2–3 months before the trip. Processing usually takes 2–4 weeks including the wait for an appointment, and longer in high season.</div></div>
+            </div>
+        </section>
+
+        <!-- ЗАЯВКА -->
+        <section class="svc-cta">
+            <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+                <h2 data-i18n="cta_t">Let&#39;s sort out your visa</h2>
+                <p data-i18n="cta_p">Write to us with your citizenship, destination and dates — we will tell you what is needed and how long it takes.</p>
+                <div class="svc-hero-btns justify-center">
+                    <a data-wa class="svc-btn svc-btn-gold"><span data-i18n="cta_wa">Write on WhatsApp</span></a>
+                    <a data-tg class="svc-btn svc-btn-ghost"><span data-i18n="cta_tg">Telegram</span></a>
+                    <a href="/#contact" class="svc-btn svc-btn-ghost" data-i18n="cta_form">Send a request</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-teal-900 text-cream pt-20 pb-10 px-6 border-t border-cream/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-cream/10 pb-12">
+            <div class="md:col-span-1">
+                <div class="font-serif text-3xl font-bold tracking-tight mb-6 text-gold">TGS</div>
+                <p class="text-cream/60 font-light text-sm mb-6" data-i18n="footer_desc">TGS Travel is a travel expert providing 5-star group & private tours in Europe and Asia. We sell not tours but emotions.</p>
+                <div class="flex items-center space-x-4 text-cream/60">
+                    <a href="https://instagram.com/tgs.travel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="https://t.me/tgs_travel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="send" class="w-5 h-5"></i></a>
+                    <a href="https://facebook.com/tgstravel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_nav">Navigation</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light">
+                    <li><a href="/" class="hover:text-gold transition" data-i18n="nav_home">Home</a></li>
+                    <li><a href="uzbekistan-tours" class="hover:text-gold transition" data-i18n="footer_uzbekistan_tours">Uzbekistan Tours</a></li>
+                    <li><a href="about" class="hover:text-gold transition" data-i18n="about_us">About Us</a></li>
+                    <li><a href="blog" class="hover:text-gold transition" data-i18n="nav_blog">Blog</a></li>
+                    <li><a href="/#contact" class="hover:text-gold transition" data-i18n="nav_contacts">Contacts</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_popular">Popular Tours</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light">
+                    <li><a href="tour?t=orient-journey" class="hover:text-gold transition" data-i18n="footer_tour_orient">Orient Journey</a></li>
+                    <li><a href="tour?t=echoes-silk-road" class="hover:text-gold transition" data-i18n="footer_tour_silk">Echoes of the Silk Road</a></li>
+                    <li><a href="tour?t=3stan" class="hover:text-gold transition" data-i18n="footer_tour_3stan">3Stan Tour</a></li>
+                    <li><a href="tour?t=majestic-minarets" class="hover:text-gold transition" data-i18n="footer_tour_minarets">Majestic Minarets Tour</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_hours">Working Hours</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light mb-6">
+                    <li data-i18n="footer_mon_fri">Monday - Friday: 10 AM - 6 PM</li>
+                    <li data-i18n="footer_sat">Saturday: 10 AM - 3 PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto text-center text-cream/40 text-xs mt-8" data-i18n="footer_rights">
+            © 2026 TGS Travel. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ТЕКСТЫ СТРАНИЦЫ (меняются в админке → «Тексты страниц») -->
+    <script>
+        window.PAGE_TRANSLATIONS = {
+            en: {
+                page_title: "Visa Support — e-visas, invitations & visas worldwide | TGS Travel",
+                hero_badge: "Visa Support",
+                hero_title: "Visas without the stress",
+                hero_sub: "We arrange e-visas and official invitations for guests coming to Uzbekistan, and help citizens of Uzbekistan get visas to any country in the world.",
+                hero_btn: "Visa to Uzbekistan",
+                hero_btn2: "For Uzbek citizens",
+                dir1_t: "Coming to Uzbekistan",
+                dir1_p: "E-visas, invitations through the embassy and permits for the whole Central Asia route.",
+                dir2_t: "For citizens of Uzbekistan",
+                dir2_p: "Visas to Europe, the UK, the USA, Asia and any other country — with full support from start to finish.",
+                in_kicker: "Visa to Uzbekistan",
+                in_t: "Your entry to Uzbekistan, sorted",
+                in_p: "Send us your nationality and travel dates — we will tell you exactly what you need and take care of all the paperwork.",
+                vf_t: "Visa-free entry",
+                vf_p: "Citizens of many countries — including the EU, the UK, Turkey, Japan and South Korea — can visit Uzbekistan without a visa for a limited stay, usually 30 days. We will check the rules for your passport.",
+                ev_t: "Electronic visa",
+                ev_p: "If you need a visa, in most cases an e-visa is enough. We fill out and submit the application for you; it is usually issued within about 3 working days and sent to you by email.",
+                inv_t: "Invitation via the embassy",
+                inv_p: "For nationalities that must apply at an embassy, we issue an official invitation (visa support) and send it to you — then you simply receive your visa at the Uzbek embassy or consulate.",
+                ca_t: "The whole Central Asia route",
+                ca_p: "Traveling to several countries? We also arrange the letter of invitation for Turkmenistan, the e-visa for Tajikistan and check entry rules for Kazakhstan and Kyrgyzstan — everything for your 3Stan journey in one place.",
+                vs_1: "Send us a copy of your passport and travel dates",
+                vs_2: "We check the requirements for your nationality",
+                vs_3: "We prepare and submit all documents",
+                vs_4: "You receive your e-visa or invitation",
+                out_kicker: "For citizens of Uzbekistan",
+                out_t: "A visa to any country — with a high success rate",
+                out_p: "Planning a trip abroad? We help you obtain a visa to any country: we prepare the documents perfectly and stay with you at every step, from the first consultation until your passport with the visa is in your hands.",
+                oc_1: "Schengen",
+                oc_2: "United Kingdom",
+                oc_3: "USA",
+                oc_4: "Canada",
+                oc_5: "Japan & Korea",
+                oc_6: "China & UAE",
+                oc_7: "and any other",
+                out_what: "What we do for you",
+                o1_t: "Consultation & assessment",
+                o1_p: "We study your situation and choose the right visa type and the best strategy for approval.",
+                o2_t: "Perfect document preparation",
+                o2_p: "A personal checklist, help with certificates and bank statements, translations — every document checked carefully.",
+                o3_t: "Application forms",
+                o3_p: "We fill out all forms accurately and consistently, without the mistakes that lead to refusals.",
+                o4_t: "Appointment booking",
+                o4_p: "We book your appointment at the visa center or embassy and prepare hotel and flight reservations and travel insurance.",
+                o5_t: "Interview preparation",
+                o5_p: "We explain what to expect and rehearse the questions, so you feel confident.",
+                o6_t: "Full support until the result",
+                o6_p: "We track your application and stay in touch until you receive your passport.",
+                out_promise: "Thanks to meticulous preparation, our clients' applications have a high approval rate. The final decision is always made by the consulate, but we do everything to make your application as strong as possible.",
+                faq_kicker: "FAQ",
+                faq_t: "Frequently asked questions",
+                q1: "Do I need a visa to visit Uzbekistan?",
+                a1: "It depends on your citizenship. Many countries have visa-free entry, others need an e-visa, and some an invitation and a visa from the embassy. Send us your nationality — we will answer within a few hours.",
+                q2: "How long does it take to get an Uzbek e-visa?",
+                a2: "Usually about 3 working days. We recommend applying at least 2 weeks before your trip to be on the safe side.",
+                q3: "What documents are needed?",
+                a3: "As a rule: a passport valid for at least 3 months after your trip, a photo, your travel dates and itinerary. For an invitation we will tell you exactly what else is needed.",
+                q4: "Can you guarantee a visa for citizens of Uzbekistan?",
+                a4: "Nobody can honestly guarantee a visa — the decision is made by the consulate. But careful preparation greatly increases the chances, which is why our clients' approval rate is high.",
+                q5: "How early should I apply for a Schengen visa?",
+                a5: "Ideally 2–3 months before the trip. Processing usually takes 2–4 weeks including the wait for an appointment, and longer in high season.",
+                cta_t: "Let's sort out your visa",
+                cta_p: "Write to us with your citizenship, destination and dates — we will tell you what is needed and how long it takes.",
+                cta_wa: "Write on WhatsApp",
+                cta_tg: "Telegram",
+                cta_form: "Send a request",
+                cta_wa_text: "Hello! I need visa support."
+            },
+            ru: {
+                page_title: "Визовая поддержка — электронные визы, приглашения и визы в любую страну | TGS Travel",
+                hero_badge: "Визовая поддержка",
+                hero_title: "Визы без стресса",
+                hero_sub: "Оформляем электронные визы и официальные приглашения для гостей Узбекистана, а гражданам Узбекистана помогаем получить визу в любую страну мира.",
+                hero_btn: "Виза в Узбекистан",
+                hero_btn2: "Гражданам Узбекистана",
+                dir1_t: "Поездка в Узбекистан",
+                dir1_p: "Электронные визы, приглашения через посольство и разрешения для всего маршрута по Центральной Азии.",
+                dir2_t: "Гражданам Узбекистана",
+                dir2_p: "Визы в Европу, Великобританию, США, Азию и любую другую страну — с полным сопровождением от начала до конца.",
+                in_kicker: "Виза в Узбекистан",
+                in_t: "Въезд в Узбекистан — без забот",
+                in_p: "Сообщите нам гражданство и даты поездки — мы точно скажем, что нужно, и возьмём на себя все документы.",
+                vf_t: "Безвизовый въезд",
+                vf_p: "Граждане многих стран — в том числе ЕС, Великобритании, Турции, Японии и Южной Кореи — могут посетить Узбекистан без визы на ограниченный срок, обычно 30 дней. Проверим правила для вашего паспорта.",
+                ev_t: "Электронная виза",
+                ev_p: "Если виза нужна, в большинстве случаев достаточно электронной. Мы заполняем и подаём заявку за вас; обычно она выдаётся примерно за 3 рабочих дня и приходит на почту.",
+                inv_t: "Приглашение через посольство",
+                inv_p: "Для граждан стран, которым нужно обращаться в посольство, мы оформляем официальное приглашение (визовую поддержку) и присылаем его вам — останется только получить визу в посольстве или консульстве Узбекистана.",
+                ca_t: "Весь маршрут по Центральной Азии",
+                ca_p: "Путешествуете по нескольким странам? Оформим и приглашение (LOI) в Туркменистан, и электронную визу в Таджикистан, проверим правила въезда в Казахстан и Кыргызстан — всё для вашего тура 3Stan в одном месте.",
+                vs_1: "Пришлите копию паспорта и даты поездки",
+                vs_2: "Проверяем требования для вашего гражданства",
+                vs_3: "Готовим и подаём все документы",
+                vs_4: "Вы получаете электронную визу или приглашение",
+                out_kicker: "Гражданам Узбекистана",
+                out_t: "Виза в любую страну — с высоким процентом успеха",
+                out_p: "Планируете поездку за границу? Поможем получить визу в любую страну: идеально подготовим документы и будем рядом на каждом шаге — от первой консультации до момента, когда паспорт с визой окажется у вас в руках.",
+                oc_1: "Шенген",
+                oc_2: "Великобритания",
+                oc_3: "США",
+                oc_4: "Канада",
+                oc_5: "Япония и Корея",
+                oc_6: "Китай и ОАЭ",
+                oc_7: "и любые другие",
+                out_what: "Что мы делаем для вас",
+                o1_t: "Консультация и оценка",
+                o1_p: "Изучаем вашу ситуацию и выбираем подходящий тип визы и лучшую стратегию для одобрения.",
+                o2_t: "Идеальная подготовка документов",
+                o2_p: "Персональный список, помощь со справками и выписками, переводы — каждый документ тщательно проверен.",
+                o3_t: "Заполнение анкет",
+                o3_p: "Заполняем все анкеты точно и последовательно, без ошибок, из-за которых бывают отказы.",
+                o4_t: "Запись на подачу",
+                o4_p: "Записываем вас в визовый центр или посольство, готовим брони отелей и билетов и страховку.",
+                o5_t: "Подготовка к собеседованию",
+                o5_p: "Рассказываем, чего ожидать, и репетируем вопросы, чтобы вы чувствовали себя уверенно.",
+                o6_t: "Полное сопровождение до результата",
+                o6_p: "Отслеживаем заявление и остаёмся на связи, пока вы не получите паспорт.",
+                out_promise: "Благодаря тщательной подготовке заявления наших клиентов одобряют с высоким процентом успеха. Окончательное решение всегда принимает консульство, но мы делаем всё, чтобы ваше заявление было максимально сильным.",
+                faq_kicker: "Вопросы и ответы",
+                faq_t: "Частые вопросы",
+                q1: "Нужна ли виза для поездки в Узбекистан?",
+                a1: "Зависит от гражданства. Для многих стран действует безвизовый въезд, другим нужна электронная виза, а некоторым — приглашение и виза в посольстве. Напишите нам гражданство — ответим в течение нескольких часов.",
+                q2: "Сколько оформляется электронная виза в Узбекистан?",
+                a2: "Обычно около 3 рабочих дней. Рекомендуем подавать минимум за 2 недели до поездки, чтобы был запас.",
+                q3: "Какие нужны документы?",
+                a3: "Как правило: паспорт, действительный минимум 3 месяца после поездки, фото, даты и маршрут путешествия. Для приглашения точно скажем, что ещё потребуется.",
+                q4: "Можете ли вы гарантировать визу гражданам Узбекистана?",
+                a4: "Честно гарантировать визу не может никто — решение принимает консульство. Но тщательная подготовка сильно повышает шансы, поэтому процент одобрения у наших клиентов высокий.",
+                q5: "Когда подавать на шенгенскую визу?",
+                a5: "Лучше всего за 2–3 месяца до поездки. Рассмотрение обычно занимает 2–4 недели с учётом ожидания записи, а в высокий сезон — дольше.",
+                cta_t: "Давайте решим вопрос с визой",
+                cta_p: "Напишите гражданство, страну назначения и даты — расскажем, что нужно и сколько это займёт.",
+                cta_wa: "Написать в WhatsApp",
+                cta_tg: "Telegram",
+                cta_form: "Оставить заявку",
+                cta_wa_text: "Здравствуйте! Нужна визовая поддержка."
+            },
+            fr: {
+                page_title: "Assistance Visa — visas électroniques, invitations et visas dans le monde entier | TGS Travel",
+                hero_badge: "Aide aux visas",
+                hero_title: "Des visas sans stress",
+                hero_sub: "Nous organisons des visas électroniques et des invitations officielles pour les invités venant en Ouzbékistan et aidons les citoyens ouzbeks à obtenir des visas pour n'importe quel pays du monde.",
+                hero_btn: "Visa pour l'Ouzbékistan",
+                hero_btn2: "Pour les citoyens ouzbeks",
+                dir1_t: "Venir en Ouzbékistan",
+                dir1_p: "Visas électroniques, invitations via l'ambassade et permis pour toute la route de l'Asie centrale.",
+                dir2_t: "Pour les citoyens de l'Ouzbékistan",
+                dir2_p: "Visas pour l’Europe, le Royaume-Uni, les États-Unis, l’Asie et tout autre pays – avec une assistance complète du début à la fin.",
+                in_kicker: "Visa pour l'Ouzbékistan",
+                in_t: "Votre entrée en Ouzbékistan, en toute simplicité",
+                in_p: "Envoyez-nous votre nationalité et vos dates de voyage – nous vous dirons exactement ce dont vous avez besoin et nous nous occuperons de tous les documents.",
+                vf_t: "Entrée sans visa",
+                vf_p: "Les citoyens de nombreux pays – dont l'UE, le Royaume-Uni, la Turquie, le Japon et la Corée du Sud – peuvent visiter l'Ouzbékistan sans visa pour un séjour limité, généralement de 30 jours. Nous vérifierons les règles de votre passeport.",
+                ev_t: "Visa électronique",
+                ev_p: "Si vous avez besoin d’un visa, dans la plupart des cas, un visa électronique suffit. Nous remplissons et soumettons la demande pour vous ; il est généralement émis dans un délai d'environ 3 jours ouvrables et vous est envoyé par e-mail.",
+                inv_t: "Invitation via l'ambassade",
+                inv_p: "Pour les nationalités qui doivent postuler auprès d'une ambassade, nous délivrons une invitation officielle (assistance visa) et vous l'envoyons. Vous recevez ensuite simplement votre visa à l'ambassade ou au consulat ouzbek.",
+                ca_t: "Toute la route de l’Asie centrale",
+                ca_p: "Vous voyagez dans plusieurs pays ? Nous organisons également la lettre d'invitation pour le Turkménistan, le visa électronique pour le Tadjikistan et vérifions les règles d'entrée pour le Kazakhstan et le Kirghizistan — tout pour votre voyage 3Stan en un seul endroit.",
+                vs_1: "Envoyez-nous une copie de votre passeport et de vos dates de voyage",
+                vs_2: "Nous vérifions les conditions requises pour votre nationalité",
+                vs_3: "Nous préparons et soumettons tous les documents",
+                vs_4: "Vous recevez votre e-visa ou invitation",
+                out_kicker: "Pour les citoyens de l'Ouzbékistan",
+                out_t: "Un visa pour n’importe quel pays – avec un taux de réussite élevé",
+                out_p: "Vous planifiez un voyage à l'étranger? Nous vous aidons à obtenir un visa pour n'importe quel pays : nous préparons parfaitement les documents et restons à vos côtés à chaque étape, depuis la première consultation jusqu'à ce que votre passeport avec visa soit entre vos mains.",
+                oc_1: "Schengen",
+                oc_2: "Royaume-Uni",
+                oc_3: "États-Unis",
+                oc_4: "Canada",
+                oc_5: "Japon et Corée",
+                oc_6: "Chine et Émirats arabes unis",
+                oc_7: "et tous les autres",
+                out_what: "Ce que nous faisons pour vous",
+                o1_t: "Consultation et évaluation",
+                o1_p: "Nous étudions votre situation et choisissons le bon type de visa et la meilleure stratégie d'approbation.",
+                o2_t: "Préparation parfaite des documents",
+                o2_p: "Une liste de contrôle personnelle, une aide pour les certificats et les relevés bancaires, des traductions — chaque document est soigneusement vérifié.",
+                o3_t: "Formulaires de candidature",
+                o3_p: "Nous remplissons tous les formulaires avec précision et cohérence, sans erreurs pouvant entraîner des refus.",
+                o4_t: "Prise de rendez-vous",
+                o4_p: "Nous prenons rendez-vous au centre des visas ou à l'ambassade et préparons les réservations d'hôtel et de vol ainsi que l'assurance voyage.",
+                o5_t: "Préparation à l'entretien",
+                o5_p: "Nous expliquons à quoi s'attendre et répétons les questions pour que vous vous sentiez en confiance.",
+                o6_t: "Accompagnement total jusqu'au résultat",
+                o6_p: "Nous suivons votre demande et restons en contact jusqu'à ce que vous receviez votre passeport.",
+                out_promise: "Grâce à une préparation minutieuse, les candidatures de nos clients bénéficient d'un taux d'approbation élevé. La décision finale est toujours prise par le consulat, mais nous faisons tout pour rendre votre candidature la plus solide possible.",
+                faq_kicker: "FAQ",
+                faq_t: "Questions fréquemment posées",
+                q1: "Ai-je besoin d’un visa pour visiter l’Ouzbékistan ?",
+                a1: "Cela dépend de votre citoyenneté. De nombreux pays ont une entrée sans visa, d'autres ont besoin d'un visa électronique, et certains ont besoin d'une invitation et d'un visa de l'ambassade. Envoyez-nous votre nationalité, nous vous répondrons dans quelques heures.",
+                q2: "Combien de temps faut-il pour obtenir un visa électronique ouzbek ?",
+                a2: "Habituellement environ 3 jours ouvrables. Nous vous recommandons de postuler au moins 2 semaines avant votre voyage par mesure de sécurité.",
+                q3: "Quels documents sont nécessaires ?",
+                a3: "En règle générale : un passeport valable au moins 3 mois après votre voyage, une photo, vos dates de voyage et votre itinéraire. Pour une invitation, nous vous dirons exactement ce qui est nécessaire.",
+                q4: "Pouvez-vous garantir un visa pour les citoyens ouzbeks ?",
+                a4: "Personne ne peut honnêtement garantir un visa – la décision est prise par le consulat. Mais une préparation minutieuse augmente considérablement les chances, c'est pourquoi le taux d'approbation de nos clients est élevé.",
+                q5: "Quand faut-il demander un visa Schengen ?",
+                a5: "Idéalement 2 à 3 mois avant le voyage. Le traitement prend généralement 2 à 4 semaines, attente comprise pour un rendez-vous, et plus longtemps en haute saison.",
+                cta_t: "Organisons votre visa",
+                cta_p: "Écrivez-nous avec votre citoyenneté, votre destination et vos dates – nous vous dirons ce qui est nécessaire et combien de temps cela prend.",
+                cta_wa: "Écrivez sur WhatsApp",
+                cta_tg: "Telegram",
+                cta_form: "Envoyer une demande",
+                cta_wa_text: "Bonjour! J'ai besoin d'une assistance pour l'obtention d'un visa."
+            },
+            de: {
+                page_title: "Visa-Unterstützung – E-Visa, Einladungen und Visa weltweit | TGS Travel",
+                hero_badge: "Visa-Unterstützung",
+                hero_title: "Visa ohne Stress",
+                hero_sub: "Wir arrangieren E-Visa und offizielle Einladungen für Gäste, die nach Usbekistan kommen, und helfen Bürgern Usbekistans, Visa für jedes Land der Welt zu erhalten.",
+                hero_btn: "Visum für Usbekistan",
+                hero_btn2: "Für usbekische Bürger",
+                dir1_t: "Reise nach Usbekistan",
+                dir1_p: "E-Visa, Einladungen über die Botschaft und Genehmigungen für die gesamte Zentralasienroute.",
+                dir2_t: "Für Bürger Usbekistans",
+                dir2_p: "Visa für Europa, Großbritannien, die USA, Asien und jedes andere Land – mit umfassender Unterstützung von Anfang bis Ende.",
+                in_kicker: "Visum für Usbekistan",
+                in_t: "Ihre Einreise nach Usbekistan – ganz einfach",
+                in_p: "Senden Sie uns Ihre Nationalität und Ihre Reisedaten – wir sagen Ihnen genau, was Sie brauchen und kümmern uns um den gesamten Papierkram.",
+                vf_t: "Visumfreie Einreise",
+                vf_p: "Bürger vieler Länder – darunter die EU, das Vereinigte Königreich, die Türkei, Japan und Südkorea – können Usbekistan für einen begrenzten Aufenthalt, normalerweise 30 Tage, ohne Visum besuchen. Wir prüfen die Regeln für Ihren Reisepass.",
+                ev_t: "Elektronisches Visum",
+                ev_p: "Wenn Sie ein Visum benötigen, reicht in den meisten Fällen ein E-Visum aus. Wir füllen den Antrag für Sie aus und reichen ihn ein; Es wird in der Regel innerhalb von ca. 3 Werktagen ausgestellt und Ihnen per E-Mail zugesandt.",
+                inv_t: "Einladung über die Botschaft",
+                inv_p: "Für Nationalitäten, die einen Antrag bei einer Botschaft stellen müssen, stellen wir eine offizielle Einladung aus (Visaunterstützung) und senden sie Ihnen zu – dann erhalten Sie Ihr Visum einfach bei der usbekischen Botschaft oder dem usbekischen Konsulat.",
+                ca_t: "Die gesamte Zentralasien-Route",
+                ca_p: "Reisen Sie in mehrere Länder? Außerdem organisieren wir das Einladungsschreiben für Turkmenistan, das E-Visum für Tadschikistan und prüfen die Einreisebestimmungen für Kasachstan und Kirgisistan – alles für Ihre 3Stan-Reise an einem Ort.",
+                vs_1: "Senden Sie uns eine Kopie Ihres Reisepasses und Ihrer Reisedaten",
+                vs_2: "Wir prüfen die Voraussetzungen für Ihre Nationalität",
+                vs_3: "Wir bereiten alle Unterlagen vor und reichen sie ein",
+                vs_4: "Sie erhalten Ihr E-Visum oder Ihre Einladung",
+                out_kicker: "Für Bürger Usbekistans",
+                out_t: "Ein Visum für jedes Land – mit hoher Erfolgsquote",
+                out_p: "Planen Sie eine Auslandsreise? Wir helfen Ihnen bei der Beantragung eines Visums für jedes Land: Wir bereiten die Dokumente perfekt vor und begleiten Sie bei jedem Schritt, von der ersten Beratung bis zum Erhalt Ihres Reisepasses mit dem Visum in Ihren Händen.",
+                oc_1: "Schengen",
+                oc_2: "Vereinigtes Königreich",
+                oc_3: "USA",
+                oc_4: "Kanada",
+                oc_5: "Japan und Korea",
+                oc_6: "China und Vereinigte Arabische Emirate",
+                oc_7: "und alle anderen",
+                out_what: "Was wir für Sie tun",
+                o1_t: "Beratung & Beurteilung",
+                o1_p: "Wir untersuchen Ihre Situation und wählen den richtigen Visumtyp und die beste Strategie für die Genehmigung aus.",
+                o2_t: "Perfekte Dokumentenvorbereitung",
+                o2_p: "Eine persönliche Checkliste, Hilfe bei Bescheinigungen und Kontoauszügen, Übersetzungen – jedes Dokument wird sorgfältig geprüft.",
+                o3_t: "Antragsformulare",
+                o3_p: "Wir füllen alle Formulare sorgfältig und konsequent aus, ohne Fehler, die zu Ablehnungen führen.",
+                o4_t: "Terminbuchung",
+                o4_p: "Wir vereinbaren Ihren Termin im Visazentrum oder in der Botschaft und bereiten Hotel- und Flugreservierungen sowie Reiseversicherungen vor.",
+                o5_t: "Vorbereitung auf das Interview",
+                o5_p: "Wir erklären, was Sie erwartet und üben die Fragen, damit Sie sich sicher fühlen.",
+                o6_t: "Volle Unterstützung bis zum Ergebnis",
+                o6_p: "Wir verfolgen Ihren Antrag und bleiben in Kontakt, bis Sie Ihren Reisepass erhalten.",
+                out_promise: "Dank sorgfältiger Vorbereitung haben die Anträge unserer Mandanten eine hohe Bewilligungsquote. Die endgültige Entscheidung trifft immer das Konsulat, wir tun jedoch alles, um Ihren Antrag so aussagekräftig wie möglich zu gestalten.",
+                faq_kicker: "FAQ",
+                faq_t: "Häufig gestellte Fragen",
+                q1: "Brauche ich ein Visum, um Usbekistan zu besuchen?",
+                a1: "Es hängt von Ihrer Staatsbürgerschaft ab. Viele Länder haben eine visumfreie Einreise, andere benötigen ein E-Visum und einige eine Einladung und ein Visum der Botschaft. Senden Sie uns Ihre Nationalität – wir werden innerhalb weniger Stunden antworten.",
+                q2: "Wie lange dauert es, ein usbekisches E-Visum zu erhalten?",
+                a2: "In der Regel ca. 3 Werktage. Wir empfehlen, den Antrag sicherheitshalber mindestens 2 Wochen vor Reiseantritt zu stellen.",
+                q3: "Welche Unterlagen werden benötigt?",
+                a3: "In der Regel: ein noch mindestens 3 Monate nach der Reise gültiger Reisepass, ein Foto, Ihre Reisedaten und Reiseroute. Für eine Einladung sagen wir Ihnen genau, was sonst noch benötigt wird.",
+                q4: "Können Sie ein Visum für Bürger Usbekistans garantieren?",
+                a4: "Niemand kann ehrlich ein Visum garantieren – die Entscheidung trifft das Konsulat. Doch eine sorgfältige Vorbereitung erhöht die Chancen enorm, weshalb die Zustimmungsrate unserer Kunden hoch ist.",
+                q5: "Wie früh sollte ich ein Schengen-Visum beantragen?",
+                a5: "Idealerweise 2–3 Monate vor der Reise. Die Bearbeitungszeit beträgt in der Regel 2–4 Wochen inklusive Wartezeit, in der Hochsaison auch länger.",
+                cta_t: "Lassen Sie uns Ihr Visum regeln",
+                cta_p: "Schreiben Sie uns Ihre Staatsbürgerschaft, Ihr Reiseziel und Ihre Daten – wir sagen Ihnen, was benötigt wird und wie lange es dauert.",
+                cta_wa: "Schreiben Sie auf WhatsApp",
+                cta_tg: "Telegram",
+                cta_form: "Anfrage senden",
+                cta_wa_text: "Hallo! Ich benötige Unterstützung bei der Visumserteilung."
+            },
+            tr: {
+                page_title: "Vize Desteği — dünya çapında e-vizeler, davetiyeler ve vizeler | TGS Travel",
+                hero_badge: "Vize Desteği",
+                hero_title: "Stres olmadan vize",
+                hero_sub: "Özbekistan'a gelen misafirlere e-vize ve resmi davetiye düzenliyor, Özbekistan vatandaşlarının dünyanın her ülkesine vize almasına yardımcı oluyoruz.",
+                hero_btn: "Özbekistan'a vize",
+                hero_btn2: "Özbek vatandaşları için",
+                dir1_t: "Özbekistan'a seyahat",
+                dir1_p: "Tüm Orta Asya rotası için e-vizeler, elçilik aracılığıyla davetiyeler ve izinler.",
+                dir2_t: "Özbekistan vatandaşları için",
+                dir2_p: "Baştan sona tam destekle Avrupa, Birleşik Krallık, ABD, Asya ve diğer ülkelere vizeler.",
+                in_kicker: "Özbekistan'a vize",
+                in_t: "Özbekistan'a girişiniz bizden",
+                in_p: "Bize uyruğunuzu ve seyahat tarihlerinizi gönderin; size tam olarak neye ihtiyacınız olduğunu söyleyelim ve tüm evrak işleriyle ilgilenelim.",
+                vf_t: "Vizesiz giriş",
+                vf_p: "AB, İngiltere, Türkiye, Japonya ve Güney Kore de dahil olmak üzere birçok ülkenin vatandaşları, genellikle 30 gün olmak üzere sınırlı bir süre için Özbekistan'ı vizesiz ziyaret edebilir. Pasaportunuzun kurallarını kontrol edeceğiz.",
+                ev_t: "Elektronik vize",
+                ev_p: "Vizeye ihtiyacınız varsa çoğu durumda e-vize yeterlidir. Başvuruyu sizin için doldurup gönderiyoruz; genellikle yaklaşık 3 iş günü içinde hazırlanır ve size e-postayla gönderilir.",
+                inv_t: "Büyükelçilik aracılığıyla davet",
+                inv_p: "Büyükelçiliğe başvurması gereken uyruklar için resmi bir davetiye (vize desteği) düzenleyip size gönderiyoruz; ardından vizenizi Özbek büyükelçiliği veya konsolosluğundan almanız yeterli.",
+                ca_t: "Tüm Orta Asya rotası",
+                ca_p: "Birkaç ülkeye mi seyahat ediyorsunuz? Ayrıca Türkmenistan için davet mektubunu, Tacikistan için e-vizeyi ve Kazakistan ve Kırgızistan için giriş kurallarını kontrol ediyoruz; 3Stan seyahatiniz için her şey tek bir yerde.",
+                vs_1: "Pasaportunuzun ve seyahat tarihlerinizin bir kopyasını bize gönderin",
+                vs_2: "Uyruğunuzun gerekliliklerini kontrol ediyoruz",
+                vs_3: "Tüm belgeleri hazırlayıp gönderiyoruz",
+                vs_4: "E-vizenizi veya davetiyenizi alırsınız",
+                out_kicker: "Özbekistan vatandaşları için",
+                out_t: "Yüksek başarı oranıyla her ülkeye vize",
+                out_p: "Yurtdışına bir gezi mi planlıyorsunuz? Herhangi bir ülkeye vize almanıza yardımcı oluyoruz: Belgelerinizi mükemmel bir şekilde hazırlıyoruz ve ilk danışmadan vizeli pasaportunuzun elinize geçmesine kadar her adımda yanınızda oluyoruz.",
+                oc_1: "Schengen",
+                oc_2: "Birleşik Krallık",
+                oc_3: "ABD",
+                oc_4: "Kanada",
+                oc_5: "Japonya ve Kore",
+                oc_6: "Çin ve BAE",
+                oc_7: "ve diğer tüm ülkeler",
+                out_what: "Sizin için neler yapıyoruz",
+                o1_t: "Danışma ve değerlendirme",
+                o1_p: "Durumunuzu inceliyoruz ve onay için doğru vize türünü ve en iyi stratejiyi seçiyoruz.",
+                o2_t: "Mükemmel belge hazırlama",
+                o2_p: "Kişisel bir kontrol listesi, sertifikalar ve banka ekstreleri konusunda yardım, çeviriler; her belge dikkatle kontrol edildi.",
+                o3_t: "Başvuru formları",
+                o3_p: "Tüm formları, redde yol açacak hatalar yapmadan, doğru ve tutarlı bir şekilde dolduruyoruz.",
+                o4_t: "Randevu rezervasyonu",
+                o4_p: "Randevunuzu vize merkezi veya elçilikten alıyor, otel ve uçak rezervasyonlarını ve seyahat sigortasını hazırlıyoruz.",
+                o5_t: "Mülakat hazırlığı",
+                o5_p: "Ne bekleyeceğinizi açıklıyoruz ve soruların provasını yapıyoruz, böylece kendinizi güvende hissedebilirsiniz.",
+                o6_t: "Sonuca kadar tam destek",
+                o6_p: "Başvurunuzu takip ediyoruz ve pasaportunuzu alana kadar iletişim halinde kalıyoruz.",
+                out_promise: "Titiz bir hazırlık sayesinde müşterilerimizin başvuruları yüksek onay oranına sahiptir. Nihai karar her zaman konsolosluk tarafından verilir, ancak başvurunuzun mümkün olduğunca güçlü olması için her şeyi yapıyoruz.",
+                faq_kicker: "SSS",
+                faq_t: "Sık sorulan sorular",
+                q1: "Özbekistan'ı ziyaret etmek için vizeye ihtiyacım var mı?",
+                a1: "Bu sizin vatandaşlığınıza bağlıdır. Pek çok ülkeye vizesiz giriş var, bazılarının e-vize alması gerekiyor, bazılarının ise büyükelçilikten davetiye ve vize alması gerekiyor. Bize uyruğunuzu gönderin; birkaç saat içinde cevap vereceğiz.",
+                q2: "Özbek e-vizesinin alınması ne kadar sürer?",
+                a2: "Genellikle yaklaşık 3 iş günü. Güvenli tarafta olmak için seyahatinizden en az 2 hafta önce başvurmanızı öneririz.",
+                q3: "Hangi belgelere ihtiyaç var?",
+                a3: "Kural olarak: seyahatinizden sonra en az 3 ay geçerli bir pasaport, bir fotoğraf, seyahat tarihleriniz ve seyahat planınız. Davetiye için size tam olarak başka neye ihtiyaç duyulduğunu anlatacağız.",
+                q4: "Özbekistan vatandaşlarına vize garantisi verebilir misiniz?",
+                a4: "Hiç kimse dürüstçe vizeyi garanti edemez; karar konsolosluk tarafından verilir. Ancak dikkatli hazırlık şansı büyük ölçüde artırır, bu nedenle müşterilerimizin onay oranı yüksektir.",
+                q5: "Schengen vizesine ne kadar erken başvurmalıyım?",
+                a5: "İdeal olarak yolculuktan 2-3 ay önce. İşleme genellikle randevu bekleme süresi de dahil olmak üzere 2-4 hafta sürer ve yüksek sezonda daha uzun sürer.",
+                cta_t: "Vizenizi birlikte halledelim",
+                cta_p: "Vatandaşlığınızı, varış noktanızı ve tarihlerinizi bize yazın; size neye ihtiyaç duyulduğunu ve ne kadar süreceğini söyleyelim.",
+                cta_wa: "WhatsApp'ta yaz",
+                cta_tg: "Telegram",
+                cta_form: "Talep gönder",
+                cta_wa_text: "Merhaba! Vize desteğine ihtiyacım var."
+            }
+        };
+    </script>
+    <script src="lang.js?v=5"></script>
+    <script src="js/tgs-config.js?v=1"></script>
+    <script src="js/tgs-core.js?v=5"></script>
+    <script src="js/services.js?v=2"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, easing: 'ease-in-out-quad', once: true });
+
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileContactLink = document.getElementById('mobile-contact-link');
+        function toggleMobileMenu() {
+            if (mobileMenu) {
+                mobileMenu.classList.toggle('mobile-menu-open');
+                document.body.classList.toggle('overflow-hidden');
+            }
+        }
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', toggleMobileMenu);
+        if (mobileContactLink) mobileContactLink.addEventListener('click', toggleMobileMenu);
+    </script>
+    
+</body>
+</html>

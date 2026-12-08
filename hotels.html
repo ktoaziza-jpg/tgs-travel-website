@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking in Uzbekistan — premium, mid-range &amp; boutique | TGS Travel</title>
+    <meta name="description" content="From five-star international brands to boutique hotels in centuries-old merchant houses — we know every address and book the room that suits you best.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TGS Travel">
+    <meta property="og:title" content="Hotel Booking in Uzbekistan — premium, mid-range &amp; boutique | TGS Travel">
+    <link rel="canonical" href="https://tgstraveluz.com/hotels">
+    <meta property="og:url" content="https://tgstraveluz.com/hotels">
+    <meta property="og:description" content="From five-star international brands to boutique hotels in centuries-old merchant houses — we know every address and book the room that suits you best.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1783504560129-7bfaf7df227d?auto=format&fit=crop&w=1200&h=630&q=80">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="css/services.css?v=2" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#EDE7E3',
+                        teal: {
+                            900: '#16697A',
+                            500: '#489FB5',
+                            300: '#82C0CC',
+                        },
+                        gold: '#FFA62B',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .image-zoom:hover img { transform: scale(1.05); transition: transform 0.7s ease; }
+        input, textarea { outline: none; }
+
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        .group:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Мобильное меню */
+        #mobile-menu { transition: transform 0.4s ease-in-out; }
+        .mobile-menu-open { transform: translateX(0) !important; }
+
+    </style>
+</head>
+<body class="bg-cream text-teal-900 font-sans antialiased selection:bg-gold selection:text-white">
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="fixed w-full z-50 bg-cream/95 backdrop-blur-md border-b border-teal-900/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex-shrink-0 flex items-center">
+                <a href="/">
+                    <img src="tgslogo.png" alt="TGS Logo" class="h-12 md:h-20 w-auto object-contain">
+                </a>
+            </div>
+
+            <div class="hidden lg:flex items-center space-x-10 text-sm font-medium tracking-wide">
+                <a href="/" class="hover:text-gold transition" data-i18n="nav_home">Home</a>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_destinations">Destinations</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-52 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="uzbekistan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_uzbekistan">Uzbekistan</a>
+                        <a href="kazakhstan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_kazakhstan">Kazakhstan</a>
+                        <a href="kyrgyzstan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_kyrgyzstan">Kyrgyzstan</a>
+                        <a href="tajikistan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_tajikistan">Tajikistan</a>
+                        <a href="turkmenistan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_turkmenistan">Turkmenistan</a>
+                        <a href="turkey" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_turkey">Turkey</a>
+                        <a href="azerbaijan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_azerbaijan">Azerbaijan</a>
+                        <a href="georgia" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_georgia">Georgia</a>
+                        <a href="armenia" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_armenia">Armenia</a>
+                    </div>
+                </div>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_tours">Tours</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-56 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="uzbekistan-tours" class="block px-4 py-2 text-sm text-gold font-bold hover:bg-cream transition" data-i18n="tours_uzbekistan">Uzbekistan tours</a>
+                        <a href="tours?c=central-asia" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="tours_central_asia">Central Asia tours</a>
+                        <a href="tours?c=worldwide" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="tours_worldwide">Worldwide tours</a>
+                    </div>
+                </div>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_about">About</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-52 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="about" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="about_us">About Us</a>
+                        <a href="uzbekistan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="about_uzbekistan">About Uzbekistan</a>
+                    </div>
+                </div>
+
+                <a href="blog" class="hover:text-gold transition" data-i18n="nav_blog">Blog</a>
+
+                <a href="/#contact" class="hover:text-gold transition" data-i18n="nav_contacts">Contacts</a>
+            </div>
+
+            <!-- Правый блок (ПК) -->
+            <div class="hidden lg:flex items-center space-x-5">
+                <div class="relative lang-switcher">
+                    <button type="button" class="lang-toggle-btn flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-teal-900 hover:text-gold border border-teal-900/20 rounded transition">
+                        <i data-lucide="globe" class="w-4 h-4 text-gold"></i>
+                        <span class="current-lang-label">EN</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <div class="lang-dropdown-list hidden absolute right-0 mt-2 w-40 bg-white shadow-xl border-t-2 border-gold py-1.5 z-50">
+                        <button type="button" data-lang-option="en" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>English</span><span class="text-xs opacity-60">EN</span></button>
+                        <button type="button" data-lang-option="ru" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Русский</span><span class="text-xs opacity-60">RU</span></button>
+                        <button type="button" data-lang-option="fr" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Français</span><span class="text-xs opacity-60">FR</span></button>
+                        <button type="button" data-lang-option="de" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Deutsch</span><span class="text-xs opacity-60">DE</span></button>
+                        <button type="button" data-lang-option="tr" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Türkçe</span><span class="text-xs opacity-60">TR</span></button>
+                    </div>
+                </div>
+                <a href="/#contact" class="px-6 py-3 border border-teal-900 text-teal-900 hover:bg-teal-900 hover:text-cream transition duration-300 text-sm font-medium whitespace-nowrap" data-i18n="nav_quote">Get a Quote</a>
+            </div>
+
+            <!-- Язык + Бургер-меню (Мобилки) -->
+            <div class="lg:hidden flex items-center gap-3">
+                <div class="relative lang-switcher">
+                    <button type="button" class="lang-toggle-btn flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-teal-900 border border-teal-900/20 rounded">
+                        <i data-lucide="globe" class="w-3.5 h-3.5 text-gold"></i>
+                        <span class="current-lang-label">EN</span>
+                        <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                    </button>
+                    <div class="lang-dropdown-list hidden absolute right-0 mt-2 w-36 bg-white shadow-xl border-t-2 border-gold py-1.5 z-50">
+                        <button type="button" data-lang-option="en" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">English</button>
+                        <button type="button" data-lang-option="ru" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Русский</button>
+                        <button type="button" data-lang-option="fr" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Français</button>
+                        <button type="button" data-lang-option="de" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Deutsch</button>
+                        <button type="button" data-lang-option="tr" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Türkçe</button>
+                    </div>
+                </div>
+                <button id="mobile-menu-btn" class="text-teal-900 focus:outline-none">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ВЫЕЗЖАЮЩЕЕ МОБИЛЬНОЕ МЕНЮ -->
+    <div id="mobile-menu" class="fixed inset-0 bg-cream z-[60] transform translate-x-full flex flex-col pt-20 px-6 pb-6 overflow-y-auto">
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-teal-900 focus:outline-none">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+
+        <a href="/" class="font-serif text-3xl font-bold text-teal-900 mb-6 border-b border-teal-900/10 pb-4" data-i18n="nav_home">Home</a>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_destinations">Destinations</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="uzbekistan" class="text-teal-900 text-lg" data-i18n="country_uzbekistan">Uzbekistan</a>
+                <a href="kazakhstan" class="text-teal-900 text-lg" data-i18n="country_kazakhstan">Kazakhstan</a>
+                <a href="kyrgyzstan" class="text-teal-900 text-lg" data-i18n="country_kyrgyzstan">Kyrgyzstan</a>
+                <a href="tajikistan" class="text-teal-900 text-lg" data-i18n="country_tajikistan">Tajikistan</a>
+                <a href="turkmenistan" class="text-teal-900 text-lg" data-i18n="country_turkmenistan">Turkmenistan</a>
+                <a href="turkey" class="text-teal-900 text-lg" data-i18n="country_turkey">Turkey</a>
+                <a href="azerbaijan" class="text-teal-900 text-lg" data-i18n="country_azerbaijan">Azerbaijan</a>
+                <a href="georgia" class="text-teal-900 text-lg" data-i18n="country_georgia">Georgia</a>
+                <a href="armenia" class="text-teal-900 text-lg" data-i18n="country_armenia">Armenia</a>
+            </div>
+        </div>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_tours">Tours</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="uzbekistan-tours" class="text-gold font-bold text-lg" data-i18n="tours_uzbekistan">Uzbekistan tours</a>
+                <a href="tours?c=central-asia" class="text-teal-900 text-lg" data-i18n="tours_central_asia">Central Asia tours</a>
+                <a href="tours?c=worldwide" class="text-teal-900 text-lg" data-i18n="tours_worldwide">Worldwide tours</a>
+            </div>
+        </div>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_about">About</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="about" class="text-teal-900 text-lg" data-i18n="about_us">About Us</a>
+                <a href="uzbekistan" class="text-teal-900 text-lg" data-i18n="about_uzbekistan">About Uzbekistan</a>
+            </div>
+        </div>
+
+        <a href="blog" class="font-serif text-2xl font-bold text-teal-900 mb-6 border-b border-teal-900/10 pb-4" data-i18n="nav_blog">Blog</a>
+
+        <a href="/#contact" class="font-serif text-2xl font-bold text-teal-900 mb-8" id="mobile-contact-link" data-i18n="nav_contacts">Contacts</a>
+        <a href="/#contact" class="bg-teal-900 text-cream text-center py-4 rounded font-medium text-lg shadow-lg" data-i18n="nav_quote">Get a Quote</a>
+    </div>
+
+
+    <!-- БРОНИРОВАНИЕ ОТЕЛЕЙ (тексты можно менять в админке → «Тексты страниц») -->
+    <main>
+        <!-- HERO -->
+        <section class="svc-hero" style="background-image:url('https://images.unsplash.com/photo-1783504560129-7bfaf7df227d?auto=format&fit=crop&w=1800&q=75')">
+            <div class="svc-hero-in" data-aos="fade-up">
+                <div class="svc-badge" data-i18n="hero_badge">Hotel Booking</div>
+                <h1 data-i18n="hero_title">Hotels in Uzbekistan, hand-picked for you</h1>
+                <p data-i18n="hero_sub">From five-star international brands to boutique hotels in centuries-old merchant houses — we know every address and book the room that suits you best.</p>
+                <div class="svc-hero-btns">
+                    <a href="#segments" class="svc-btn svc-btn-gold" data-i18n="hero_btn">Choose your style</a>
+                    <a data-wa class="svc-btn svc-btn-ghost"><span data-i18n="cta_wa">Write on WhatsApp</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ПОЧЕМУ С НАМИ -->
+        <section class="max-w-6xl mx-auto px-6 -mt-16 relative z-10">
+            <div class="grid md:grid-cols-4 gap-4">
+                <div class="svc-pillar" data-aos="fade-up"><i data-lucide="badge-percent" class="w-7 h-7 text-gold"></i><h3 data-i18n="w1_t">Partner rates</h3><p data-i18n="w1_p">We work directly with hotels and often get better prices than booking sites.</p></div>
+                <div class="svc-pillar" data-aos="fade-up" data-aos-delay="100"><i data-lucide="shield-check" class="w-7 h-7 text-gold"></i><h3 data-i18n="w2_t">Personally checked</h3><p data-i18n="w2_p">We recommend only hotels we have visited and trust ourselves.</p></div>
+                <div class="svc-pillar" data-aos="fade-up" data-aos-delay="200"><i data-lucide="clock" class="w-7 h-7 text-gold"></i><h3 data-i18n="w3_t">Little extras</h3><p data-i18n="w3_p">Early check-in, late check-out, a room with a view — we ask the hotel for you.</p></div>
+                <div class="svc-pillar" data-aos="fade-up" data-aos-delay="300"><i data-lucide="link" class="w-7 h-7 text-gold"></i><h3 data-i18n="w4_t">All in one</h3><p data-i18n="w4_p">Hotels, transfers and excursions in one itinerary and one invoice.</p></div>
+            </div>
+        </section>
+
+        <!-- СЕГМЕНТЫ ОТЕЛЕЙ -->
+        <section id="segments" class="max-w-7xl mx-auto px-6 py-20 md:py-28 scroll-mt-24">
+            <div class="svc-head" data-aos="fade-up">
+                <div class="svc-kicker" data-i18n="seg_kicker">Three styles of stay</div>
+                <h2 data-i18n="seg_t">Premium, mid-range or conceptual?</h2>
+                <p data-i18n="seg_p">Uzbekistan offers something for every taste. Choose a style — we will pick specific hotels for your dates and budget.</p>
+            </div>
+            <div data-tabs data-aos="fade-up">
+                <div class="svc-tabs">
+                    <button type="button" data-tab="premium"><i data-lucide="crown" class="w-4 h-4"></i><span data-i18n="tab_premium">Premium</span></button>
+                    <button type="button" data-tab="mid"><i data-lucide="star" class="w-4 h-4"></i><span data-i18n="tab_mid">Mid-range</span></button>
+                    <button type="button" data-tab="concept"><i data-lucide="gem" class="w-4 h-4"></i><span data-i18n="tab_concept">Concept &amp; boutique</span></button>
+                </div>
+
+                <div class="svc-seg" data-panel="premium">
+                    <div class="svc-seg-img"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1000&q=75" alt="" loading="lazy"></div>
+                    <div class="svc-seg-body">
+                        <div class="svc-stars">★★★★★</div>
+                        <h3 data-i18n="pr_t">Premium hotels</h3>
+                        <p data-i18n="pr_p">International five-star brands and modern resort complexes: spa and pools, fine dining, spacious rooms and impeccable service. The best choice in Tashkent and Samarkand.</p>
+                        <div class="svc-price"><span data-i18n="price_from">Price per night</span><b class="svc-range" data-min="150" data-max="400">$150 – $400</b><span data-i18n="price_night">double room</span></div>
+                        <div class="svc-hotels">
+                            <div><b data-i18n="c_tas">Tashkent</b><span data-i18n="pr_tas">Hyatt Regency Tashkent &#183; InterContinental Tashkent &#183; Hilton Tashkent City</span></div>
+                            <div><b data-i18n="c_skd">Samarkand</b><span data-i18n="pr_skd">Hotels of the Silk Road Samarkand resort complex &#183; M&#246;venpick Samarkand</span></div>
+                            <div><b data-i18n="c_bhk_khv">Bukhara &amp; Khiva</b><span data-i18n="pr_bhk">Here the most luxurious stays are the best boutique hotels in historic houses — see &#171;Concept &amp; boutique&#187;.</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="svc-seg" data-panel="mid" hidden>
+                    <div class="svc-seg-img"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=75" alt="" loading="lazy"></div>
+                    <div class="svc-seg-body">
+                        <div class="svc-stars">★★★★</div>
+                        <h3 data-i18n="md_t">Mid-range hotels</h3>
+                        <p data-i18n="md_p">Comfortable, reliable four-star and best three-star hotels in convenient locations — the optimal balance of price and quality for most tours.</p>
+                        <div class="svc-price"><span data-i18n="price_from">Price per night</span><b class="svc-range" data-min="60" data-max="150">$60 – $150</b><span data-i18n="price_night">double room</span></div>
+                        <div class="svc-hotels">
+                            <div><b data-i18n="c_tas">Tashkent</b><span data-i18n="md_tas">Lotte City Hotel Tashkent Palace &#183; Ramada by Wyndham Tashkent</span></div>
+                            <div><b data-i18n="c_skd">Samarkand</b><span data-i18n="md_skd">Registan Plaza &#183; Asia Samarkand</span></div>
+                            <div><b data-i18n="c_bhk">Bukhara</b><span data-i18n="md_bhk">Mercure Bukhara Old Town &#183; Asia Bukhara</span></div>
+                            <div><b data-i18n="c_khv">Khiva</b><span data-i18n="md_khv">Asia Khiva &#183; Malika Kheivak</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="svc-seg" data-panel="concept" hidden>
+                    <div class="svc-seg-img"><img src="https://images.unsplash.com/photo-1761828122922-5a839ada5b76?auto=format&fit=crop&w=1000&q=75" alt="" loading="lazy"></div>
+                    <div class="svc-seg-body">
+                        <div class="svc-stars">✦ ✦ ✦</div>
+                        <h3 data-i18n="cn_t">Concept &amp; boutique hotels</h3>
+                        <p data-i18n="cn_p">Stay inside history: restored merchant houses and a madrasa with carved wooden columns, family boutique hotels in the old towns and yurt camps in the desert. Unforgettable atmosphere.</p>
+                        <div class="svc-price"><span data-i18n="price_from">Price per night</span><b class="svc-range" data-min="50" data-max="200">$50 – $200</b><span data-i18n="price_night">double room</span></div>
+                        <div class="svc-hotels">
+                            <div><b data-i18n="c_bhk">Bukhara</b><span data-i18n="cn_bhk">Minzifa &#183; Amelia Boutique Hotel &#183; Komil — merchant houses of the 19th century in the old town</span></div>
+                            <div><b data-i18n="c_khv">Khiva</b><span data-i18n="cn_khv">Orient Star Khiva — rooms in the former cells of the Muhammad Amin Khan madrasa</span></div>
+                            <div><b data-i18n="c_skd">Samarkand</b><span data-i18n="cn_skd">Family boutique hotels a few minutes&#39; walk from the Registan</span></div>
+                            <div><b data-i18n="c_desert">Desert</b><span data-i18n="cn_desert">Yurt camps near Lake Aydarkul — a night under the stars of the Kyzylkum</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="air-note mt-6" data-i18n="price_note">Prices are approximate, per room per night, and depend on dates and availability. In high season (April–June and September–October) rates are higher — book early. We will send you exact prices for your dates.</p>
+        </section>
+
+        <!-- СРАВНЕНИЕ -->
+        <section class="bg-white py-20 md:py-28 px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="svc-head" data-aos="fade-up">
+                    <div class="svc-kicker" data-i18n="cmp_kicker">Comparison</div>
+                    <h2 data-i18n="cmp_t">Which style suits you?</h2>
+                </div>
+                <div class="svc-table-wrap" data-aos="fade-up">
+                    <table class="svc-table">
+                        <thead><tr><th></th><th data-i18n="tab_premium">Premium</th><th data-i18n="tab_mid">Mid-range</th><th data-i18n="tab_concept">Concept &amp; boutique</th></tr></thead>
+                        <tbody>
+                            <tr><td data-i18n="r1">Best for</td><td data-i18n="r1_a">Comfort lovers, business travelers, honeymooners</td><td data-i18n="r1_b">Most tours, families, groups</td><td data-i18n="r1_c">Atmosphere seekers, photographers, couples</td></tr>
+                            <tr><td data-i18n="r2">Location</td><td data-i18n="r2_a">City centers and resort zones</td><td data-i18n="r2_b">Central, close to sights</td><td data-i18n="r2_c">Right inside the old towns</td></tr>
+                            <tr><td data-i18n="r3">Facilities</td><td data-i18n="r3_a">Spa, pool, gym, restaurants</td><td data-i18n="r3_b">Restaurant, Wi-Fi, comfortable rooms</td><td data-i18n="r3_c">Courtyards, authentic interiors, home cooking</td></tr>
+                            <tr><td data-i18n="r4">Atmosphere</td><td data-i18n="r4_a">International luxury</td><td data-i18n="r4_b">Practical and cozy</td><td data-i18n="r4_c">Unique and authentic</td></tr>
+                            <tr><td data-i18n="r5">Price per night from</td><td><span data-usd="150"></span>+</td><td><span data-usd="60"></span>+</td><td><span data-usd="50"></span>+</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- СОВЕТЫ -->
+        <section class="max-w-6xl mx-auto px-6 py-20 md:py-28 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="svc-photo" data-aos="fade-right"><img src="https://images.unsplash.com/photo-1774810307189-5c43a4f46cc5?auto=format&fit=crop&w=1000&q=75" alt="" loading="lazy"></div>
+            <div data-aos="fade-left">
+                <div class="svc-kicker" data-i18n="tip_kicker">Our advice</div>
+                <h2 class="svc-h2" data-i18n="tip_t">How to choose a hotel in Uzbekistan</h2>
+                <ul class="svc-checks">
+                    <li data-i18n="tip_1">Combine styles: a premium hotel in Tashkent, a boutique house in Bukhara and a madrasa hotel in Khiva make the trip richer.</li>
+                    <li data-i18n="tip_2">In Bukhara and Khiva, stay inside the old town — the sights are a few steps away and the evenings are magical.</li>
+                    <li data-i18n="tip_3">Book spring and autumn trips 2–3 months in advance — the best hotels sell out first.</li>
+                    <li data-i18n="tip_4">Ask us about the desert yurt camp — one night there is often the highlight of the whole journey.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ЗАЯВКА -->
+        <section class="svc-cta">
+            <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+                <h2 data-i18n="cta_t">Find your perfect hotel</h2>
+                <p data-i18n="cta_p">Tell us your dates, cities and budget — we will send a selection of hotels with prices.</p>
+                <div class="svc-hero-btns justify-center">
+                    <a data-wa class="svc-btn svc-btn-gold"><span data-i18n="cta_wa">Write on WhatsApp</span></a>
+                    <a data-tg class="svc-btn svc-btn-ghost"><span data-i18n="cta_tg">Telegram</span></a>
+                    <a href="/#contact" class="svc-btn svc-btn-ghost" data-i18n="cta_form">Send a request</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-teal-900 text-cream pt-20 pb-10 px-6 border-t border-cream/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-cream/10 pb-12">
+            <div class="md:col-span-1">
+                <div class="font-serif text-3xl font-bold tracking-tight mb-6 text-gold">TGS</div>
+                <p class="text-cream/60 font-light text-sm mb-6" data-i18n="footer_desc">TGS Travel is a travel expert providing 5-star group & private tours in Europe and Asia. We sell not tours but emotions.</p>
+                <div class="flex items-center space-x-4 text-cream/60">
+                    <a href="https://instagram.com/tgs.travel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="https://t.me/tgs_travel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="send" class="w-5 h-5"></i></a>
+                    <a href="https://facebook.com/tgstravel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_nav">Navigation</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light">
+                    <li><a href="/" class="hover:text-gold transition" data-i18n="nav_home">Home</a></li>
+                    <li><a href="uzbekistan-tours" class="hover:text-gold transition" data-i18n="footer_uzbekistan_tours">Uzbekistan Tours</a></li>
+                    <li><a href="about" class="hover:text-gold transition" data-i18n="about_us">About Us</a></li>
+                    <li><a href="blog" class="hover:text-gold transition" data-i18n="nav_blog">Blog</a></li>
+                    <li><a href="/#contact" class="hover:text-gold transition" data-i18n="nav_contacts">Contacts</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_popular">Popular Tours</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light">
+                    <li><a href="tour?t=orient-journey" class="hover:text-gold transition" data-i18n="footer_tour_orient">Orient Journey</a></li>
+                    <li><a href="tour?t=echoes-silk-road" class="hover:text-gold transition" data-i18n="footer_tour_silk">Echoes of the Silk Road</a></li>
+                    <li><a href="tour?t=3stan" class="hover:text-gold transition" data-i18n="footer_tour_3stan">3Stan Tour</a></li>
+                    <li><a href="tour?t=majestic-minarets" class="hover:text-gold transition" data-i18n="footer_tour_minarets">Majestic Minarets Tour</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_hours">Working Hours</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light mb-6">
+                    <li data-i18n="footer_mon_fri">Monday - Friday: 10 AM - 6 PM</li>
+                    <li data-i18n="footer_sat">Saturday: 10 AM - 3 PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto text-center text-cream/40 text-xs mt-8" data-i18n="footer_rights">
+            © 2026 TGS Travel. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ТЕКСТЫ СТРАНИЦЫ (меняются в админке → «Тексты страниц») -->
+    <script>
+        window.PAGE_TRANSLATIONS = {
+            en: {
+                page_title: "Hotel Booking in Uzbekistan — premium, mid-range & boutique | TGS Travel",
+                hero_badge: "Hotel Booking",
+                hero_title: "Hotels in Uzbekistan, hand-picked for you",
+                hero_sub: "From five-star international brands to boutique hotels in centuries-old merchant houses — we know every address and book the room that suits you best.",
+                hero_btn: "Choose your style",
+                w1_t: "Partner rates",
+                w1_p: "We work directly with hotels and often get better prices than booking sites.",
+                w2_t: "Personally checked",
+                w2_p: "We recommend only hotels we have visited and trust ourselves.",
+                w3_t: "Little extras",
+                w3_p: "Early check-in, late check-out, a room with a view — we ask the hotel for you.",
+                w4_t: "All in one",
+                w4_p: "Hotels, transfers and excursions in one itinerary and one invoice.",
+                seg_kicker: "Three styles of stay",
+                seg_t: "Premium, mid-range or conceptual?",
+                seg_p: "Uzbekistan offers something for every taste. Choose a style — we will pick specific hotels for your dates and budget.",
+                tab_premium: "Premium",
+                tab_mid: "Mid-range",
+                tab_concept: "Concept & boutique",
+                pr_t: "Premium hotels",
+                pr_p: "International five-star brands and modern resort complexes: spa and pools, fine dining, spacious rooms and impeccable service. The best choice in Tashkent and Samarkand.",
+                md_t: "Mid-range hotels",
+                md_p: "Comfortable, reliable four-star and best three-star hotels in convenient locations — the optimal balance of price and quality for most tours.",
+                cn_t: "Concept & boutique hotels",
+                cn_p: "Stay inside history: restored merchant houses and a madrasa with carved wooden columns, family boutique hotels in the old towns and yurt camps in the desert. Unforgettable atmosphere.",
+                price_from: "Price per night",
+                price_night: "double room",
+                c_tas: "Tashkent",
+                c_skd: "Samarkand",
+                c_bhk: "Bukhara",
+                c_khv: "Khiva",
+                c_bhk_khv: "Bukhara & Khiva",
+                c_desert: "Desert",
+                pr_tas: "Hyatt Regency Tashkent · InterContinental Tashkent · Hilton Tashkent City",
+                pr_skd: "Hotels of the Silk Road Samarkand resort complex · Mövenpick Samarkand",
+                pr_bhk: "Here the most luxurious stays are the best boutique hotels in historic houses — see «Concept & boutique».",
+                md_tas: "Lotte City Hotel Tashkent Palace · Ramada by Wyndham Tashkent",
+                md_skd: "Registan Plaza · Asia Samarkand",
+                md_bhk: "Mercure Bukhara Old Town · Asia Bukhara",
+                md_khv: "Asia Khiva · Malika Kheivak",
+                cn_bhk: "Minzifa · Amelia Boutique Hotel · Komil — merchant houses of the 19th century in the old town",
+                cn_khv: "Orient Star Khiva — rooms in the former cells of the Muhammad Amin Khan madrasa",
+                cn_skd: "Family boutique hotels a few minutes' walk from the Registan",
+                cn_desert: "Yurt camps near Lake Aydarkul — a night under the stars of the Kyzylkum",
+                price_note: "Prices are approximate, per room per night, and depend on dates and availability. In high season (April–June and September–October) rates are higher — book early. We will send you exact prices for your dates.",
+                cmp_kicker: "Comparison",
+                cmp_t: "Which style suits you?",
+                r1: "Best for",
+                r1_a: "Comfort lovers, business travelers, honeymooners",
+                r1_b: "Most tours, families, groups",
+                r1_c: "Atmosphere seekers, photographers, couples",
+                r2: "Location",
+                r2_a: "City centers and resort zones",
+                r2_b: "Central, close to sights",
+                r2_c: "Right inside the old towns",
+                r3: "Facilities",
+                r3_a: "Spa, pool, gym, restaurants",
+                r3_b: "Restaurant, Wi-Fi, comfortable rooms",
+                r3_c: "Courtyards, authentic interiors, home cooking",
+                r4: "Atmosphere",
+                r4_a: "International luxury",
+                r4_b: "Practical and cozy",
+                r4_c: "Unique and authentic",
+                r5: "Price per night from",
+                tip_kicker: "Our advice",
+                tip_t: "How to choose a hotel in Uzbekistan",
+                tip_1: "Combine styles: a premium hotel in Tashkent, a boutique house in Bukhara and a madrasa hotel in Khiva make the trip richer.",
+                tip_2: "In Bukhara and Khiva, stay inside the old town — the sights are a few steps away and the evenings are magical.",
+                tip_3: "Book spring and autumn trips 2–3 months in advance — the best hotels sell out first.",
+                tip_4: "Ask us about the desert yurt camp — one night there is often the highlight of the whole journey.",
+                cta_t: "Find your perfect hotel",
+                cta_p: "Tell us your dates, cities and budget — we will send a selection of hotels with prices.",
+                cta_wa: "Write on WhatsApp",
+                cta_tg: "Telegram",
+                cta_form: "Send a request",
+                cta_wa_text: "Hello! I would like to book a hotel in Uzbekistan."
+            },
+            ru: {
+                page_title: "Бронирование отелей в Узбекистане — премиум, средний сегмент и бутик | TGS Travel",
+                hero_badge: "Бронирование отелей",
+                hero_title: "Отели Узбекистана, подобранные для вас",
+                hero_sub: "От пятизвёздочных международных брендов до бутик-отелей в старинных купеческих домах — мы знаем каждый адрес и бронируем номер, который подходит именно вам.",
+                hero_btn: "Выбрать стиль",
+                w1_t: "Партнёрские цены",
+                w1_p: "Работаем с отелями напрямую и часто получаем цены ниже, чем на сайтах бронирования.",
+                w2_t: "Проверено лично",
+                w2_p: "Рекомендуем только те отели, в которых были сами и которым доверяем.",
+                w3_t: "Приятные мелочи",
+                w3_p: "Ранний заезд, поздний выезд, номер с видом — договоримся с отелем за вас.",
+                w4_t: "Всё в одном",
+                w4_p: "Отели, трансферы и экскурсии — в одном маршруте и одном счёте.",
+                seg_kicker: "Три стиля проживания",
+                seg_t: "Премиум, средний сегмент или концептуальные?",
+                seg_p: "В Узбекистане есть варианты на любой вкус. Выберите стиль — а конкретные отели мы подберём под ваши даты и бюджет.",
+                tab_premium: "Премиум",
+                tab_mid: "Средний сегмент",
+                tab_concept: "Концептуальные и бутик",
+                pr_t: "Отели премиум-класса",
+                pr_p: "Международные пятизвёздочные бренды и современные курортные комплексы: спа и бассейны, рестораны высокой кухни, просторные номера и безупречный сервис. Лучший выбор в Ташкенте и Самарканде.",
+                md_t: "Отели среднего сегмента",
+                md_p: "Комфортные надёжные четырёхзвёздочные и лучшие трёхзвёздочные отели в удобных локациях — оптимальное соотношение цены и качества для большинства туров.",
+                cn_t: "Концептуальные и бутик-отели",
+                cn_p: "Живите внутри истории: отреставрированные купеческие дома и медресе с резными деревянными колоннами, семейные бутик-отели в старых городах и юртовые лагеря в пустыне. Атмосфера, которую не забыть.",
+                price_from: "Цена за ночь",
+                price_night: "двухместный номер",
+                c_tas: "Ташкент",
+                c_skd: "Самарканд",
+                c_bhk: "Бухара",
+                c_khv: "Хива",
+                c_bhk_khv: "Бухара и Хива",
+                c_desert: "Пустыня",
+                pr_tas: "Hyatt Regency Tashkent · InterContinental Tashkent · Hilton Tashkent City",
+                pr_skd: "Отели туристического комплекса Silk Road Samarkand · Mövenpick Samarkand",
+                pr_bhk: "Здесь самое роскошное проживание — лучшие бутик-отели в исторических домах, см. «Концептуальные и бутик».",
+                md_tas: "Lotte City Hotel Tashkent Palace · Ramada by Wyndham Tashkent",
+                md_skd: "Registan Plaza · Asia Samarkand",
+                md_bhk: "Mercure Bukhara Old Town · Asia Bukhara",
+                md_khv: "Asia Khiva · Malika Kheivak",
+                cn_bhk: "Minzifa · Amelia Boutique Hotel · Komil — купеческие дома XIX века в старом городе",
+                cn_khv: "Orient Star Khiva — номера в бывших кельях медресе Мухаммад Амин-хана",
+                cn_skd: "Семейные бутик-отели в нескольких минутах ходьбы от Регистана",
+                cn_desert: "Юртовые лагеря у озера Айдаркуль — ночь под звёздами Кызылкума",
+                price_note: "Цены ориентировочные, за номер в сутки, и зависят от дат и наличия мест. В высокий сезон (апрель–июнь и сентябрь–октябрь) цены выше — бронируйте заранее. Точные цены на ваши даты пришлём по запросу.",
+                cmp_kicker: "Сравнение",
+                cmp_t: "Какой стиль подходит вам?",
+                r1: "Кому подходит",
+                r1_a: "Ценителям комфорта, деловым путешественникам, молодожёнам",
+                r1_b: "Большинству туров, семьям, группам",
+                r1_c: "Любителям атмосферы, фотографам, парам",
+                r2: "Расположение",
+                r2_a: "Центры городов и курортные зоны",
+                r2_b: "В центре, рядом с достопримечательностями",
+                r2_c: "Прямо в старых городах",
+                r3: "Инфраструктура",
+                r3_a: "Спа, бассейн, фитнес, рестораны",
+                r3_b: "Ресторан, Wi-Fi, удобные номера",
+                r3_c: "Дворики, аутентичные интерьеры, домашняя кухня",
+                r4: "Атмосфера",
+                r4_a: "Международная роскошь",
+                r4_b: "Практично и уютно",
+                r4_c: "Уникально и аутентично",
+                r5: "Цена за ночь от",
+                tip_kicker: "Наш совет",
+                tip_t: "Как выбрать отель в Узбекистане",
+                tip_1: "Комбинируйте стили: премиальный отель в Ташкенте, бутик-дом в Бухаре и отель-медресе в Хиве сделают поездку богаче.",
+                tip_2: "В Бухаре и Хиве живите в старом городе — достопримечательности в двух шагах, а вечера там волшебные.",
+                tip_3: "Поездки весной и осенью бронируйте за 2–3 месяца — лучшие отели заканчиваются первыми.",
+                tip_4: "Спросите нас про юртовый лагерь в пустыне — одна ночь там часто становится главным впечатлением путешествия.",
+                cta_t: "Подберём идеальный отель",
+                cta_p: "Напишите даты, города и бюджет — пришлём подборку отелей с ценами.",
+                cta_wa: "Написать в WhatsApp",
+                cta_tg: "Telegram",
+                cta_form: "Оставить заявку",
+                cta_wa_text: "Здравствуйте! Хочу забронировать отель в Узбекистане."
+            },
+            fr: {
+                page_title: "Réservation d'hôtel en Ouzbékistan — premium, milieu de gamme et boutique | TGS Travel",
+                hero_badge: "Réservation d'hôtel",
+                hero_title: "Hôtels en Ouzbékistan, sélectionnés pour vous",
+                hero_sub: "Des marques internationales cinq étoiles aux hôtels-boutiques installés dans des maisons de marchands centenaires, nous connaissons chaque adresse et réservons la chambre qui vous convient le mieux.",
+                hero_btn: "Choisissez votre style",
+                w1_t: "Tarifs partenaires",
+                w1_p: "Nous travaillons directement avec les hôtels et obtenons souvent de meilleurs prix que les sites de réservation.",
+                w2_t: "Vérifié personnellement",
+                w2_p: "Nous recommandons uniquement les hôtels que nous avons visités et qui nous font confiance.",
+                w3_t: "Petits plus",
+                w3_p: "Check-in anticipé, check-out tardif, chambre avec vue : nous sollicitons votre attention auprès de l'hôtel.",
+                w4_t: "Tout en un",
+                w4_p: "Hôtels, transferts et excursions en un seul itinéraire et une seule facture.",
+                seg_kicker: "Trois styles de séjour",
+                seg_t: "Premium, milieu de gamme ou conceptuel ?",
+                seg_p: "L'Ouzbékistan offre quelque chose pour tous les goûts. Choisissez un style : nous sélectionnerons des hôtels spécifiques en fonction de vos dates et de votre budget.",
+                tab_premium: "Premium",
+                tab_mid: "Milieu de gamme",
+                tab_concept: "Concept & boutique",
+                pr_t: "Hôtels haut de gamme",
+                pr_p: "Marques internationales cinq étoiles et complexes hôteliers modernes : spa et piscines, cuisine raffinée, chambres spacieuses et service impeccable. Le meilleur choix à Tachkent et Samarkand.",
+                md_t: "Hôtels milieu de gamme",
+                md_p: "Des hôtels quatre étoiles et trois étoiles confortables et fiables dans des emplacements pratiques — l'équilibre optimal entre prix et qualité pour la plupart des circuits.",
+                cn_t: "Concepts et hôtels-boutiques",
+                cn_p: "Restez dans l'histoire : maisons de marchands restaurées et madrasa avec des colonnes en bois sculpté, hôtels de charme familiaux dans les vieilles villes et camps de yourtes dans le désert. Ambiance inoubliable.",
+                price_from: "Prix par nuit",
+                price_night: "chambre double",
+                c_tas: "Tachkent",
+                c_skd: "Samarcande",
+                c_bhk: "Boukhara",
+                c_khv: "Khiva",
+                c_bhk_khv: "Boukhara et Khiva",
+                c_desert: "Désert",
+                pr_tas: "Hyatt Regency Tashkent · InterContinental Tashkent · Hilton Tashkent City",
+                pr_skd: "Hôtels du complexe hôtelier Silk Road Samarkand · Mövenpick Samarkand",
+                pr_bhk: "Ici, les séjours les plus luxueux sont les meilleurs boutique hôtels dans des demeures historiques — voir « Concept & boutique ».",
+                md_tas: "Lotte City Hotel Tashkent Palace · Ramada by Wyndham Tashkent",
+                md_skd: "Registan Plaza · Asia Samarkand",
+                md_bhk: "Mercure Bukhara Old Town · Asia Bukhara",
+                md_khv: "Asia Khiva · Malika Kheivak",
+                cn_bhk: "Minzifa · Amelia Boutique Hotel · Komil — maisons de marchands du 19ème siècle dans la vieille ville",
+                cn_khv: "Orient Star Khiva — chambres situées dans les anciennes cellules de la madrasa Muhammad Amin Khan",
+                cn_skd: "Hôtels de charme familiaux à quelques minutes à pied du Registan",
+                cn_desert: "Camps de yourtes près du lac Aydarkul — une nuit sous les étoiles du Kyzylkum",
+                price_note: "Les prix sont approximatifs, par chambre et par nuit, et dépendent des dates et des disponibilités. En haute saison (avril-juin et septembre-octobre), les tarifs sont plus élevés : réservez tôt. Nous vous enverrons les prix exacts pour vos dates.",
+                cmp_kicker: "Comparaison",
+                cmp_t: "Quel style vous convient ?",
+                r1: "Idéal pour",
+                r1_a: "Amateurs de confort, voyageurs d'affaires, jeunes mariés",
+                r1_b: "La plupart des circuits, familles, groupes",
+                r1_c: "Chercheurs d'ambiance, photographes, couples",
+                r2: "Emplacement",
+                r2_a: "Centres-villes et zones de villégiature",
+                r2_b: "Central, proche des sites touristiques",
+                r2_c: "Juste à l'intérieur des vieilles villes",
+                r3: "Installations",
+                r3_a: "Spa, piscine, salle de sport, restaurants",
+                r3_b: "Restaurant, Wi-Fi, chambres confortables",
+                r3_c: "Cours, intérieurs authentiques, cuisine maison",
+                r4: "Ambiance",
+                r4_a: "Luxe international",
+                r4_b: "Pratique et douillet",
+                r4_c: "Unique et authentique",
+                r5: "Prix par nuit à partir de",
+                tip_kicker: "Nos conseils",
+                tip_t: "Comment choisir un hôtel en Ouzbékistan",
+                tip_1: "Combinez les styles : un hôtel premium à Tachkent, une maison de charme à Boukhara et un hôtel madrasa à Khiva enrichissent le voyage.",
+                tip_2: "À Boukhara et Khiva, restez dans la vieille ville : les sites touristiques sont à quelques pas et les soirées sont magiques.",
+                tip_3: "Réservez vos voyages de printemps et d'automne 2 à 3 mois à l'avance : les meilleurs hôtels se vendent en premier.",
+                tip_4: "Renseignez-vous sur le camp de yourtes dans le désert : une nuit là-bas est souvent le point culminant de tout le voyage.",
+                cta_t: "Trouvez votre hôtel idéal",
+                cta_p: "Indiquez-nous vos dates, vos villes et votre budget, nous vous enverrons une sélection d'hôtels avec leurs prix.",
+                cta_wa: "Écrivez sur WhatsApp",
+                cta_tg: "Telegram",
+                cta_form: "Envoyer une demande",
+                cta_wa_text: "Bonjour! Je souhaite réserver un hôtel en Ouzbékistan."
+            },
+            de: {
+                page_title: "Hotelbuchung in Usbekistan – Premium, Mittelklasse und Boutique | TGS Travel",
+                hero_badge: "Hotelbuchung",
+                hero_title: "Hotels in Usbekistan, handverlesen für Sie",
+                hero_sub: "Von internationalen Fünf-Sterne-Marken bis hin zu Boutique-Hotels in jahrhundertealten Kaufmannshäusern – wir kennen jede Adresse und buchen das Zimmer, das am besten zu Ihnen passt.",
+                hero_btn: "Wählen Sie Ihren Stil",
+                w1_t: "Partnertarife",
+                w1_p: "Wir arbeiten direkt mit Hotels zusammen und erzielen oft bessere Preise als Buchungsseiten.",
+                w2_t: "Persönlich überprüft",
+                w2_p: "Wir empfehlen nur Hotels, die wir besucht haben und denen wir vertrauen.",
+                w3_t: "Kleine Extras",
+                w3_p: "Früher Check-in, später Check-out, ein Zimmer mit Aussicht – wir bitten das Hotel für Sie.",
+                w4_t: "Alles in einem",
+                w4_p: "Hotels, Transfers und Ausflüge in einem Reiseplan und einer Rechnung.",
+                seg_kicker: "Drei Arten des Aufenthalts",
+                seg_t: "Premium, Mittelklasse oder Konzept?",
+                seg_p: "Usbekistan bietet für jeden Geschmack etwas. Wählen Sie einen Stil – wir wählen bestimmte Hotels für Ihren Zeitraum und Ihr Budget aus.",
+                tab_premium: "Premium",
+                tab_mid: "Mittelklasse",
+                tab_concept: "Konzept & Boutique",
+                pr_t: "Premium-Hotels",
+                pr_p: "Internationale Fünf-Sterne-Marken und moderne Resortkomplexe: Spa und Pools, gehobene Küche, geräumige Zimmer und tadelloser Service. Die beste Wahl in Taschkent und Samarkand.",
+                md_t: "Mittelklassehotels",
+                md_p: "Komfortable, zuverlässige Vier-Sterne- und beste Drei-Sterne-Hotels in günstiger Lage – das optimale Preis-Leistungs-Verhältnis für die meisten Touren.",
+                cn_t: "Konzept- und Boutique-Hotels",
+                cn_p: "Bleiben Sie in der Geschichte: restaurierte Kaufmannshäuser und eine Madrasa mit geschnitzten Holzsäulen, Familien-Boutique-Hotels in den Altstädten und Jurtencamps in der Wüste. Unvergessliche Atmosphäre.",
+                price_from: "Preis pro Nacht",
+                price_night: "Doppelzimmer",
+                c_tas: "Taschkent",
+                c_skd: "Samarkand",
+                c_bhk: "Buchara",
+                c_khv: "Chiwa",
+                c_bhk_khv: "Buchara und Chiwa",
+                c_desert: "Wüste",
+                pr_tas: "Hyatt Regency Tashkent · InterContinental Tashkent · Hilton Tashkent City",
+                pr_skd: "Hotels des Resortkomplexes Silk Road Samarkand · Mövenpick Samarkand",
+                pr_bhk: "Hier übernachten die besten Boutique-Hotels in historischen Häusern am luxuriösesten – siehe «Konzept & Boutique».",
+                md_tas: "Lotte City Hotel Tashkent Palace · Ramada by Wyndham Tashkent",
+                md_skd: "Registan Plaza · Asia Samarkand",
+                md_bhk: "Mercure Bukhara Old Town · Asia Bukhara",
+                md_khv: "Asia Khiva · Malika Kheivak",
+                cn_bhk: "Minzifa · Amelia Boutique Hotel · Komil – Kaufmannshäuser aus dem 19. Jahrhundert in der Altstadt",
+                cn_khv: "Orient Star Chiwa – Räume in den ehemaligen Zellen der Muhammad Amin Khan Madrasa",
+                cn_skd: "Familien-Boutique-Hotels, nur wenige Gehminuten vom Registan entfernt",
+                cn_desert: "Jurtencamps in der Nähe des Aydarkul-Sees – eine Nacht unter den Sternen von Kyzylkum",
+                price_note: "Die Preise verstehen sich als Richtpreise pro Zimmer und Nacht und hängen von Datum und Verfügbarkeit ab. In der Hochsaison (April–Juni und September–Oktober) sind die Preise höher – buchen Sie also frühzeitig. Wir senden Ihnen die genauen Preise für Ihre Termine zu.",
+                cmp_kicker: "Vergleich",
+                cmp_t: "Welcher Stil passt zu Ihnen?",
+                r1: "Am besten für",
+                r1_a: "Komfortliebhaber, Geschäftsreisende, Hochzeitsreisende",
+                r1_b: "Die meisten Touren, Familien, Gruppen",
+                r1_c: "Atmosphärensuchende, Fotografen, Paare",
+                r2: "Standort",
+                r2_a: "Stadtzentren und Erholungsgebiete",
+                r2_b: "Zentral, nah an Sehenswürdigkeiten",
+                r2_c: "Direkt in den Altstädten",
+                r3: "Einrichtungen",
+                r3_a: "Spa, Pool, Fitnessstudio, Restaurants",
+                r3_b: "Restaurant, WLAN, komfortable Zimmer",
+                r3_c: "Innenhöfe, authentische Innenräume, Hausmannskost",
+                r4: "Atmosphäre",
+                r4_a: "Internationaler Luxus",
+                r4_b: "Praktisch und gemütlich",
+                r4_c: "Einzigartig und authentisch",
+                r5: "Preis pro Nacht ab",
+                tip_kicker: "Unser Rat",
+                tip_t: "So wählen Sie ein Hotel in Usbekistan",
+                tip_1: "Kombinieren Sie Stile: Ein Premium-Hotel in Taschkent, ein Boutique-Haus in Buchara und ein Madrasa-Hotel in Chiwa machen die Reise reicher.",
+                tip_2: "Übernachten Sie in Buchara und Chiwa in der Altstadt – die Sehenswürdigkeiten sind nur wenige Schritte entfernt und die Abende sind magisch.",
+                tip_3: "Buchen Sie Frühlings- und Herbstreisen zwei bis drei Monate im Voraus – die besten Hotels sind zuerst ausverkauft.",
+                tip_4: "Fragen Sie uns nach dem Jurtencamp in der Wüste – eine Nacht dort ist oft der Höhepunkt der gesamten Reise.",
+                cta_t: "Finden Sie Ihr perfektes Hotel",
+                cta_p: "Teilen Sie uns Ihre Daten, Städte und Ihr Budget mit – wir senden Ihnen eine Auswahl an Hotels mit Preisen zu.",
+                cta_wa: "Schreiben Sie auf WhatsApp",
+                cta_tg: "Telegram",
+                cta_form: "Anfrage senden",
+                cta_wa_text: "Hallo! Ich möchte ein Hotel in Usbekistan buchen."
+            },
+            tr: {
+                page_title: "Özbekistan'da Otel Rezervasyonu — premium, orta sınıf ve butik | TGS Travel",
+                hero_badge: "Otel Rezervasyonu",
+                hero_title: "Sizin için özenle seçilmiş Özbekistan otelleri",
+                hero_sub: "Beş yıldızlı uluslararası markalardan asırlık ticaret evlerindeki butik otellere kadar her adresi biliyoruz ve size en uygun odayı ayırtıyoruz.",
+                hero_btn: "Tarzınızı seçin",
+                w1_t: "Partner fiyatları",
+                w1_p: "Doğrudan otellerle çalışıyoruz ve çoğu zaman rezervasyon sitelerinden daha iyi fiyatlar alıyoruz.",
+                w2_t: "Şahsen kontrol edildi",
+                w2_p: "Biz sadece gittiğimiz ve kendimize güvendiğimiz otelleri öneriyoruz.",
+                w3_t: "Küçük ekstralar",
+                w3_p: "Erken giriş, geç çıkış, manzaralı oda – biz sizin için otele soruyoruz.",
+                w4_t: "Hepsi bir arada",
+                w4_p: "Tek seyahat programında ve tek faturada oteller, transferler ve geziler.",
+                seg_kicker: "Üç konaklama tarzı",
+                seg_t: "Premium mu, orta sınıf mı yoksa konsept mi?",
+                seg_p: "Özbekistan her zevke uygun bir şeyler sunuyor. Bir stil seçin; tarihlerinize ve bütçenize uygun belirli otelleri seçeceğiz.",
+                tab_premium: "Premium",
+                tab_mid: "Orta seviye",
+                tab_concept: "Konsept & butik",
+                pr_t: "Premium oteller",
+                pr_p: "Uluslararası beş yıldızlı markalar ve modern tatil kompleksleri: spa ve havuzlar, kaliteli yemekler, geniş odalar ve kusursuz hizmet. Taşkent ve Semerkant'taki en iyi seçim.",
+                md_t: "Orta sınıf oteller",
+                md_p: "Elverişli konumlardaki konforlu, güvenilir dört yıldızlı ve en iyi üç yıldızlı oteller; çoğu tur için en uygun fiyat ve kalite dengesi.",
+                cn_t: "Konsept ve butik oteller",
+                cn_p: "Tarihin içinde kalın: restore edilmiş tüccar evleri ve oyma ahşap sütunlu medrese, eski şehirlerdeki aile butik otelleri ve çöldeki yurt kampları. Unutulmaz bir atmosfer.",
+                price_from: "Gecelik fiyat",
+                price_night: "çift kişilik oda",
+                c_tas: "Taşkent",
+                c_skd: "Semerkant",
+                c_bhk: "Buhara",
+                c_khv: "Hiva",
+                c_bhk_khv: "Buhara ve Hiva",
+                c_desert: "Çöl",
+                pr_tas: "Hyatt Regency Tashkent · InterContinental Tashkent · Hilton Tashkent City",
+                pr_skd: "İpek Yolu Semerkant tatil kompleksindeki oteller · Mövenpick Semerkant",
+                pr_bhk: "Burada en lüks konaklamalar, tarihi evlerdeki en iyi butik otellerdir - bkz. «Konsept ve butik».",
+                md_tas: "Lotte City Hotel Tashkent Palace · Ramada by Wyndham Tashkent",
+                md_skd: "Registan Plaza · Asia Samarkand",
+                md_bhk: "Mercure Bukhara Old Town · Asia Bukhara",
+                md_khv: "Asia Khiva · Malika Kheivak",
+                cn_bhk: "Minzifa · Amelia Butik Oteli · Komil — eski şehirdeki 19. yüzyılın tüccar evleri",
+                cn_khv: "Orient Star Hiva - Muhammed Emin Han medresesinin eski hücrelerindeki odalar",
+                cn_skd: "Registan'a birkaç dakikalık yürüme mesafesinde aile butik otelleri",
+                cn_desert: "Aydarkul Gölü yakınındaki yurt kampları - Kızılkum yıldızlarının altında bir gece",
+                price_note: "Fiyatlar oda başına gecelik yaklaşık olup tarihlere ve müsaitlik durumuna bağlıdır. Yüksek sezonda (Nisan-Haziran ve Eylül-Ekim) fiyatlar daha yüksektir; erken rezervasyon yaptırın. Tarihleriniz için size kesin fiyatları göndereceğiz.",
+                cmp_kicker: "Karşılaştırma",
+                cmp_t: "Hangi tarz size uygun?",
+                r1: "Kimler için",
+                r1_a: "Konfor severler, iş seyahatinde olanlar, balayı çiftleri",
+                r1_b: "Çoğu tur, aile, grup",
+                r1_c: "Atmosfer arayanlar, fotoğrafçılar, çiftler",
+                r2: "Konum",
+                r2_a: "Şehir merkezleri ve tatil bölgeleri",
+                r2_b: "Merkezi, gezilecek yerlere yakın",
+                r2_c: "Eski şehirlerin hemen içinde",
+                r3: "Tesisler",
+                r3_a: "Spa, havuz, spor salonu, restoranlar",
+                r3_b: "Restoran, Wi-Fi, konforlu odalar",
+                r3_c: "Avlular, otantik iç mekanlar, ev yemekleri",
+                r4: "Atmosfer",
+                r4_a: "Uluslararası lüks",
+                r4_b: "Pratik ve rahat",
+                r4_c: "Benzersiz ve otantik",
+                r5: "Gecelik fiyat (başlangıç)",
+                tip_kicker: "Tavsiyemiz",
+                tip_t: "Özbekistan'da otel nasıl seçilir",
+                tip_1: "Stilleri birleştirin: Taşkent'te birinci sınıf bir otel, Buhara'da bir butik ev ve Hiva'da bir medrese oteli geziyi daha zengin hale getirir.",
+                tip_2: "Buhara ve Hiva'da eski şehrin içinde kalın; görülecek yerler birkaç adım ötededir ve akşamlar büyülüdür.",
+                tip_3: "İlkbahar ve sonbahar gezileri için 2-3 ay önceden rezervasyon yaptırın; en iyi oteller ilk önce tükenir.",
+                tip_4: "Bize çöldeki yurt kampını sorun; bir gece genellikle tüm yolculuğun en önemli anıdır.",
+                cta_t: "Mükemmel otelinizi bulun",
+                cta_p: "Bize tarihlerinizi, şehirlerinizi ve bütçenizi söyleyin; biz de fiyatlarıyla birlikte çeşitli otelleri göndereceğiz.",
+                cta_wa: "WhatsApp'ta yaz",
+                cta_tg: "Telegram",
+                cta_form: "Talep gönder",
+                cta_wa_text: "Merhaba! Özbekistan'da bir otel rezervasyonu yapmak istiyorum."
+            }
+        };
+    </script>
+    <script src="lang.js?v=5"></script>
+    <script src="js/tgs-config.js?v=1"></script>
+    <script src="js/tgs-core.js?v=5"></script>
+    <script src="js/services.js?v=2"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, easing: 'ease-in-out-quad', once: true });
+
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileContactLink = document.getElementById('mobile-contact-link');
+        function toggleMobileMenu() {
+            if (mobileMenu) {
+                mobileMenu.classList.toggle('mobile-menu-open');
+                document.body.classList.toggle('overflow-hidden');
+            }
+        }
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', toggleMobileMenu);
+        if (mobileContactLink) mobileContactLink.addEventListener('click', toggleMobileMenu);
+    </script>
+    
+</body>
+</html>

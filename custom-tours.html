@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Tours — any destination, any date | TGS Travel</title>
+    <meta name="description" content="Any destination, any date, any request. Tell us what you dream of — we will turn it into a perfectly organized trip, down to the last detail.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TGS Travel">
+    <meta property="og:title" content="Custom Tours — any destination, any date | TGS Travel">
+    <link rel="canonical" href="https://tgstraveluz.com/custom-tours">
+    <meta property="og:url" content="https://tgstraveluz.com/custom-tours">
+    <meta property="og:description" content="Any destination, any date, any request. Tell us what you dream of — we will turn it into a perfectly organized trip, down to the last detail.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1733586092622-1b3201e802a5?auto=format&fit=crop&w=1200&h=630&q=80">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="css/services.css?v=2" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#EDE7E3',
+                        teal: {
+                            900: '#16697A',
+                            500: '#489FB5',
+                            300: '#82C0CC',
+                        },
+                        gold: '#FFA62B',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .image-zoom:hover img { transform: scale(1.05); transition: transform 0.7s ease; }
+        input, textarea { outline: none; }
+
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        .group:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Мобильное меню */
+        #mobile-menu { transition: transform 0.4s ease-in-out; }
+        .mobile-menu-open { transform: translateX(0) !important; }
+
+    </style>
+</head>
+<body class="bg-cream text-teal-900 font-sans antialiased selection:bg-gold selection:text-white">
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="fixed w-full z-50 bg-cream/95 backdrop-blur-md border-b border-teal-900/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex-shrink-0 flex items-center">
+                <a href="/">
+                    <img src="tgslogo.png" alt="TGS Logo" class="h-12 md:h-20 w-auto object-contain">
+                </a>
+            </div>
+
+            <div class="hidden lg:flex items-center space-x-10 text-sm font-medium tracking-wide">
+                <a href="/" class="hover:text-gold transition" data-i18n="nav_home">Home</a>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_destinations">Destinations</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-52 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="uzbekistan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_uzbekistan">Uzbekistan</a>
+                        <a href="kazakhstan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_kazakhstan">Kazakhstan</a>
+                        <a href="kyrgyzstan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_kyrgyzstan">Kyrgyzstan</a>
+                        <a href="tajikistan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_tajikistan">Tajikistan</a>
+                        <a href="turkmenistan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_turkmenistan">Turkmenistan</a>
+                        <a href="turkey" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_turkey">Turkey</a>
+                        <a href="azerbaijan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_azerbaijan">Azerbaijan</a>
+                        <a href="georgia" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_georgia">Georgia</a>
+                        <a href="armenia" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_armenia">Armenia</a>
+                    </div>
+                </div>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_tours">Tours</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-56 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="uzbekistan-tours" class="block px-4 py-2 text-sm text-gold font-bold hover:bg-cream transition" data-i18n="tours_uzbekistan">Uzbekistan tours</a>
+                        <a href="tours?c=central-asia" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="tours_central_asia">Central Asia tours</a>
+                        <a href="tours?c=worldwide" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="tours_worldwide">Worldwide tours</a>
+                    </div>
+                </div>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_about">About</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-52 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="about" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="about_us">About Us</a>
+                        <a href="uzbekistan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="about_uzbekistan">About Uzbekistan</a>
+                    </div>
+                </div>
+
+                <a href="blog" class="hover:text-gold transition" data-i18n="nav_blog">Blog</a>
+
+                <a href="/#contact" class="hover:text-gold transition" data-i18n="nav_contacts">Contacts</a>
+            </div>
+
+            <!-- Правый блок (ПК) -->
+            <div class="hidden lg:flex items-center space-x-5">
+                <div class="relative lang-switcher">
+                    <button type="button" class="lang-toggle-btn flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-teal-900 hover:text-gold border border-teal-900/20 rounded transition">
+                        <i data-lucide="globe" class="w-4 h-4 text-gold"></i>
+                        <span class="current-lang-label">EN</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <div class="lang-dropdown-list hidden absolute right-0 mt-2 w-40 bg-white shadow-xl border-t-2 border-gold py-1.5 z-50">
+                        <button type="button" data-lang-option="en" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>English</span><span class="text-xs opacity-60">EN</span></button>
+                        <button type="button" data-lang-option="ru" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Русский</span><span class="text-xs opacity-60">RU</span></button>
+                        <button type="button" data-lang-option="fr" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Français</span><span class="text-xs opacity-60">FR</span></button>
+                        <button type="button" data-lang-option="de" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Deutsch</span><span class="text-xs opacity-60">DE</span></button>
+                        <button type="button" data-lang-option="tr" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Türkçe</span><span class="text-xs opacity-60">TR</span></button>
+                    </div>
+                </div>
+                <a href="/#contact" class="px-6 py-3 border border-teal-900 text-teal-900 hover:bg-teal-900 hover:text-cream transition duration-300 text-sm font-medium whitespace-nowrap" data-i18n="nav_quote">Get a Quote</a>
+            </div>
+
+            <!-- Язык + Бургер-меню (Мобилки) -->
+            <div class="lg:hidden flex items-center gap-3">
+                <div class="relative lang-switcher">
+                    <button type="button" class="lang-toggle-btn flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-teal-900 border border-teal-900/20 rounded">
+                        <i data-lucide="globe" class="w-3.5 h-3.5 text-gold"></i>
+                        <span class="current-lang-label">EN</span>
+                        <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                    </button>
+                    <div class="lang-dropdown-list hidden absolute right-0 mt-2 w-36 bg-white shadow-xl border-t-2 border-gold py-1.5 z-50">
+                        <button type="button" data-lang-option="en" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">English</button>
+                        <button type="button" data-lang-option="ru" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Русский</button>
+                        <button type="button" data-lang-option="fr" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Français</button>
+                        <button type="button" data-lang-option="de" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Deutsch</button>
+                        <button type="button" data-lang-option="tr" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Türkçe</button>
+                    </div>
+                </div>
+                <button id="mobile-menu-btn" class="text-teal-900 focus:outline-none">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ВЫЕЗЖАЮЩЕЕ МОБИЛЬНОЕ МЕНЮ -->
+    <div id="mobile-menu" class="fixed inset-0 bg-cream z-[60] transform translate-x-full flex flex-col pt-20 px-6 pb-6 overflow-y-auto">
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-teal-900 focus:outline-none">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+
+        <a href="/" class="font-serif text-3xl font-bold text-teal-900 mb-6 border-b border-teal-900/10 pb-4" data-i18n="nav_home">Home</a>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_destinations">Destinations</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="uzbekistan" class="text-teal-900 text-lg" data-i18n="country_uzbekistan">Uzbekistan</a>
+                <a href="kazakhstan" class="text-teal-900 text-lg" data-i18n="country_kazakhstan">Kazakhstan</a>
+                <a href="kyrgyzstan" class="text-teal-900 text-lg" data-i18n="country_kyrgyzstan">Kyrgyzstan</a>
+                <a href="tajikistan" class="text-teal-900 text-lg" data-i18n="country_tajikistan">Tajikistan</a>
+                <a href="turkmenistan" class="text-teal-900 text-lg" data-i18n="country_turkmenistan">Turkmenistan</a>
+                <a href="turkey" class="text-teal-900 text-lg" data-i18n="country_turkey">Turkey</a>
+                <a href="azerbaijan" class="text-teal-900 text-lg" data-i18n="country_azerbaijan">Azerbaijan</a>
+                <a href="georgia" class="text-teal-900 text-lg" data-i18n="country_georgia">Georgia</a>
+                <a href="armenia" class="text-teal-900 text-lg" data-i18n="country_armenia">Armenia</a>
+            </div>
+        </div>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_tours">Tours</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="uzbekistan-tours" class="text-gold font-bold text-lg" data-i18n="tours_uzbekistan">Uzbekistan tours</a>
+                <a href="tours?c=central-asia" class="text-teal-900 text-lg" data-i18n="tours_central_asia">Central Asia tours</a>
+                <a href="tours?c=worldwide" class="text-teal-900 text-lg" data-i18n="tours_worldwide">Worldwide tours</a>
+            </div>
+        </div>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_about">About</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="about" class="text-teal-900 text-lg" data-i18n="about_us">About Us</a>
+                <a href="uzbekistan" class="text-teal-900 text-lg" data-i18n="about_uzbekistan">About Uzbekistan</a>
+            </div>
+        </div>
+
+        <a href="blog" class="font-serif text-2xl font-bold text-teal-900 mb-6 border-b border-teal-900/10 pb-4" data-i18n="nav_blog">Blog</a>
+
+        <a href="/#contact" class="font-serif text-2xl font-bold text-teal-900 mb-8" id="mobile-contact-link" data-i18n="nav_contacts">Contacts</a>
+        <a href="/#contact" class="bg-teal-900 text-cream text-center py-4 rounded font-medium text-lg shadow-lg" data-i18n="nav_quote">Get a Quote</a>
+    </div>
+
+
+    <!-- ИНДИВИДУАЛЬНЫЕ ТУРЫ (тексты можно менять в админке → «Тексты страниц») -->
+    <main>
+        <!-- HERO -->
+        <section class="svc-hero" style="background-image:url('https://images.unsplash.com/photo-1733586092622-1b3201e802a5?auto=format&fit=crop&w=1800&q=75')">
+            <div class="svc-hero-in" data-aos="fade-up">
+                <div class="svc-badge" data-i18n="hero_badge">Tailor-made travel</div>
+                <h1 data-i18n="hero_title">Your journey, designed around you</h1>
+                <p data-i18n="hero_sub">Any destination, any date, any request. Tell us what you dream of — we will turn it into a perfectly organized trip, down to the last detail.</p>
+                <div class="svc-hero-btns">
+                    <a href="/#contact" class="svc-btn svc-btn-gold" data-i18n="hero_btn">Plan my trip</a>
+                    <a data-wa class="svc-btn svc-btn-ghost"><span data-i18n="cta_wa">Write on WhatsApp</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ТРИ ОБЕЩАНИЯ -->
+        <section class="max-w-6xl mx-auto px-6 -mt-16 relative z-10">
+            <div class="grid md:grid-cols-3 gap-4 md:gap-6">
+                <div class="svc-pillar" data-aos="fade-up"><i data-lucide="map" class="w-8 h-8 text-gold"></i><h3 data-i18n="p1_t">Any destination</h3><p data-i18n="p1_p">Uzbekistan and all of Central Asia — and beyond: Europe, Turkey, the Middle East and Asia. If you can dream it, we can plan it.</p></div>
+                <div class="svc-pillar" data-aos="fade-up" data-aos-delay="100"><i data-lucide="calendar-heart" class="w-8 h-8 text-gold"></i><h3 data-i18n="p2_t">Any date</h3><p data-i18n="p2_p">Next week or next year, for two days or three weeks. We start the day you write to us and fit the trip to your calendar.</p></div>
+                <div class="svc-pillar" data-aos="fade-up" data-aos-delay="200"><i data-lucide="sparkles" class="w-8 h-8 text-gold"></i><h3 data-i18n="p3_t">Any request</h3><p data-i18n="p3_p">A quiet family holiday, a honeymoon, a photo tour, a pilgrimage or a corporate trip for a big team — every program is built from scratch.</p></div>
+            </div>
+        </section>
+
+        <!-- ИДЕИ ДЛЯ ПУТЕШЕСТВИЯ -->
+        <section class="max-w-7xl mx-auto px-6 py-20 md:py-28">
+            <div class="svc-head" data-aos="fade-up">
+                <div class="svc-kicker" data-i18n="ideas_kicker">Inspiration</div>
+                <h2 data-i18n="ideas_t">What kind of journey is yours?</h2>
+                <p data-i18n="ideas_p">A few ideas our guests love. Mix them, change them, or bring your own — no two of our private tours are the same.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="svc-idea" data-aos="fade-up"><img src="https://images.unsplash.com/photo-1623064696935-0898cae58292?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy"><div><h3 data-i18n="i1_t">Family holidays</h3><p data-i18n="i1_p">Comfortable pace, family rooms, kid-friendly guides, mountain lakes and master classes the whole family will remember.</p></div></div>
+                <div class="svc-idea" data-aos="fade-up" data-aos-delay="100"><img src="https://images.unsplash.com/photo-1491582990992-68ec88e070a3?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy"><div><h3 data-i18n="i2_t">Honeymoons &amp; romance</h3><p data-i18n="i2_p">Sunset rooftops in Bukhara, a private dinner in a madrasa courtyard, boutique hotels and little surprises along the way.</p></div></div>
+                <div class="svc-idea" data-aos="fade-up" data-aos-delay="200"><img src="https://images.unsplash.com/photo-1671048116414-67585c932b8f?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy"><div><h3 data-i18n="i3_t">Gastronomy</h3><p data-i18n="i3_p">Cook plov with a master chef, taste Samarkand bread straight from the tandoor, visit bazaars, wineries and family kitchens.</p></div></div>
+                <div class="svc-idea" data-aos="fade-up"><img src="https://images.unsplash.com/photo-1785042379212-af7cb35739d9?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy"><div><h3 data-i18n="i4_t">Desert &amp; nomad life</h3><p data-i18n="i4_p">A night in a yurt camp under the stars, camel rides, a campfire with folk songs and sunrise over the Kyzylkum desert.</p></div></div>
+                <div class="svc-idea" data-aos="fade-up" data-aos-delay="100"><img src="https://images.unsplash.com/photo-1774851406797-cd9ace6d6d6a?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy"><div><h3 data-i18n="i5_t">Heritage &amp; architecture</h3><p data-i18n="i5_p">Samarkand, Bukhara, Khiva and Shakhrisabz with expert historians — at the best hours, without the crowds.</p></div></div>
+                <div class="svc-idea" data-aos="fade-up" data-aos-delay="200"><img src="https://images.unsplash.com/photo-1744177311236-dd29ba5fb39f?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy"><div><h3 data-i18n="i6_t">Crafts &amp; bazaars</h3><p data-i18n="i6_p">Silk-weaving in Margilan, ceramics in Rishtan, suzani embroidery and carpet workshops — meet the masters in person.</p></div></div>
+            </div>
+        </section>
+
+        <!-- КАК МЫ РАБОТАЕМ -->
+        <section class="bg-teal-900 text-cream py-20 md:py-28 px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="svc-head svc-head-light" data-aos="fade-up">
+                    <div class="svc-kicker" data-i18n="how_kicker">How it works</div>
+                    <h2 data-i18n="how_t">From your idea to your journey in four steps</h2>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="svc-step" data-aos="fade-up"><span>01</span><h3 data-i18n="s1_t">Tell us your wishes</h3><p data-i18n="s1_p">Dates, budget, interests, travel style — write to us in any convenient way. A short message is enough to start.</p></div>
+                    <div class="svc-step" data-aos="fade-up" data-aos-delay="100"><span>02</span><h3 data-i18n="s2_t">Get your itinerary</h3><p data-i18n="s2_p">Within 24 hours your personal travel designer sends a day-by-day program with hotels, transport and a clear price.</p></div>
+                    <div class="svc-step" data-aos="fade-up" data-aos-delay="200"><span>03</span><h3 data-i18n="s3_t">Fine-tune together</h3><p data-i18n="s3_p">We adjust everything until it is exactly right: add a day, change a hotel, swap an excursion — as many times as you need.</p></div>
+                    <div class="svc-step" data-aos="fade-up" data-aos-delay="300"><span>04</span><h3 data-i18n="s4_t">Travel with care</h3><p data-i18n="s4_p">We take care of every booking, ticket and visa, and stay in touch with you 24/7 throughout the trip.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЧТО ВХОДИТ -->
+        <section class="max-w-6xl mx-auto px-6 py-20 md:py-28 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="svc-photo" data-aos="fade-right"><img src="https://images.unsplash.com/photo-1673446840855-1c82bafdb67d?auto=format&fit=crop&w=1000&q=75" alt="" loading="lazy"></div>
+            <div data-aos="fade-left">
+                <div class="svc-kicker" data-i18n="inc_kicker">All-inclusive care</div>
+                <h2 class="svc-h2" data-i18n="inc_t">What we take care of</h2>
+                <ul class="svc-checks">
+                    <li data-i18n="inc_1">A personal travel designer from the first message to your flight home</li>
+                    <li data-i18n="inc_2">Hand-picked hotels — from five-star to boutique houses in historic centers</li>
+                    <li data-i18n="inc_3">Meeting at the airport and premium cars with professional drivers</li>
+                    <li data-i18n="inc_4">Licensed guides speaking your language</li>
+                    <li data-i18n="inc_5">Flight, train and museum tickets bought for you</li>
+                    <li data-i18n="inc_6">Visa support and invitations when needed</li>
+                    <li data-i18n="inc_7">24/7 support on WhatsApp and Telegram, plus 5% cashback in your personal account</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- НАПРАВЛЕНИЯ -->
+        <section class="max-w-6xl mx-auto px-6 pb-20 md:pb-28">
+            <div class="svc-dest" data-aos="fade-up">
+                <div>
+                    <div class="svc-kicker" data-i18n="dest_kicker">Destinations</div>
+                    <h2 class="svc-h2" data-i18n="dest_t">Where we can take you</h2>
+                    <p class="text-teal-900/70 font-light" data-i18n="dest_p">Our home is Uzbekistan, and we know Central Asia inside out. We also organize trips for our guests from Uzbekistan to anywhere in the world.</p>
+                </div>
+                <div>
+                    <div class="svc-chip-label" data-i18n="dest_in">Central Asia</div>
+                    <div class="svc-chips"><span data-i18n="d_uz">Uzbekistan</span><span data-i18n="d_kz">Kazakhstan</span><span data-i18n="d_kg">Kyrgyzstan</span><span data-i18n="d_tj">Tajikistan</span><span data-i18n="d_tm">Turkmenistan</span></div>
+                    <div class="svc-chip-label mt-5" data-i18n="dest_out">Around the world</div>
+                    <div class="svc-chips svc-chips-alt"><span data-i18n="d_eu">Europe</span><span data-i18n="d_tr">Turkey</span><span data-i18n="d_me">Middle East</span><span data-i18n="d_as">Asia</span><span data-i18n="d_any">Anywhere you wish</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЗАЯВКА -->
+        <section class="svc-cta">
+            <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+                <h2 data-i18n="cta_t">Let&#39;s create your journey</h2>
+                <p data-i18n="cta_p">Tell us where and when — we will reply with first ideas within a few hours.</p>
+                <div class="svc-hero-btns justify-center">
+                    <a data-wa class="svc-btn svc-btn-gold"><span data-i18n="cta_wa">Write on WhatsApp</span></a>
+                    <a data-tg class="svc-btn svc-btn-ghost"><span data-i18n="cta_tg">Telegram</span></a>
+                    <a href="/#contact" class="svc-btn svc-btn-ghost" data-i18n="cta_form">Send a request</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-teal-900 text-cream pt-20 pb-10 px-6 border-t border-cream/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-cream/10 pb-12">
+            <div class="md:col-span-1">
+                <div class="font-serif text-3xl font-bold tracking-tight mb-6 text-gold">TGS</div>
+                <p class="text-cream/60 font-light text-sm mb-6" data-i18n="footer_desc">TGS Travel is a travel expert providing 5-star group & private tours in Europe and Asia. We sell not tours but emotions.</p>
+                <div class="flex items-center space-x-4 text-cream/60">
+                    <a href="https://instagram.com/tgs.travel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="https://t.me/tgs_travel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="send" class="w-5 h-5"></i></a>
+                    <a href="https://facebook.com/tgstravel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_nav">Navigation</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light">
+                    <li><a href="/" class="hover:text-gold transition" data-i18n="nav_home">Home</a></li>
+                    <li><a href="uzbekistan-tours" class="hover:text-gold transition" data-i18n="footer_uzbekistan_tours">Uzbekistan Tours</a></li>
+                    <li><a href="about" class="hover:text-gold transition" data-i18n="about_us">About Us</a></li>
+                    <li><a href="blog" class="hover:text-gold transition" data-i18n="nav_blog">Blog</a></li>
+                    <li><a href="/#contact" class="hover:text-gold transition" data-i18n="nav_contacts">Contacts</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_popular">Popular Tours</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light">
+                    <li><a href="tour?t=orient-journey" class="hover:text-gold transition" data-i18n="footer_tour_orient">Orient Journey</a></li>
+                    <li><a href="tour?t=echoes-silk-road" class="hover:text-gold transition" data-i18n="footer_tour_silk">Echoes of the Silk Road</a></li>
+                    <li><a href="tour?t=3stan" class="hover:text-gold transition" data-i18n="footer_tour_3stan">3Stan Tour</a></li>
+                    <li><a href="tour?t=majestic-minarets" class="hover:text-gold transition" data-i18n="footer_tour_minarets">Majestic Minarets Tour</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-6 text-cream" data-i18n="footer_hours">Working Hours</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light mb-6">
+                    <li data-i18n="footer_mon_fri">Monday - Friday: 10 AM - 6 PM</li>
+                    <li data-i18n="footer_sat">Saturday: 10 AM - 3 PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto text-center text-cream/40 text-xs mt-8" data-i18n="footer_rights">
+            © 2026 TGS Travel. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ТЕКСТЫ СТРАНИЦЫ (меняются в админке → «Тексты страниц») -->
+    <script>
+        window.PAGE_TRANSLATIONS = {
+            en: {
+                page_title: "Custom Tours — any destination, any date | TGS Travel",
+                hero_badge: "Tailor-made travel",
+                hero_title: "Your journey, designed around you",
+                hero_sub: "Any destination, any date, any request. Tell us what you dream of — we will turn it into a perfectly organized trip, down to the last detail.",
+                hero_btn: "Plan my trip",
+                p1_t: "Any destination",
+                p1_p: "Uzbekistan and all of Central Asia — and beyond: Europe, Turkey, the Middle East and Asia. If you can dream it, we can plan it.",
+                p2_t: "Any date",
+                p2_p: "Next week or next year, for two days or three weeks. We start the day you write to us and fit the trip to your calendar.",
+                p3_t: "Any request",
+                p3_p: "A quiet family holiday, a honeymoon, a photo tour, a pilgrimage or a corporate trip for a big team — every program is built from scratch.",
+                ideas_kicker: "Inspiration",
+                ideas_t: "What kind of journey is yours?",
+                ideas_p: "A few ideas our guests love. Mix them, change them, or bring your own — no two of our private tours are the same.",
+                i1_t: "Family holidays",
+                i1_p: "Comfortable pace, family rooms, kid-friendly guides, mountain lakes and master classes the whole family will remember.",
+                i2_t: "Honeymoons & romance",
+                i2_p: "Sunset rooftops in Bukhara, a private dinner in a madrasa courtyard, boutique hotels and little surprises along the way.",
+                i3_t: "Gastronomy",
+                i3_p: "Cook plov with a master chef, taste Samarkand bread straight from the tandoor, visit bazaars, wineries and family kitchens.",
+                i4_t: "Desert & nomad life",
+                i4_p: "A night in a yurt camp under the stars, camel rides, a campfire with folk songs and sunrise over the Kyzylkum desert.",
+                i5_t: "Heritage & architecture",
+                i5_p: "Samarkand, Bukhara, Khiva and Shakhrisabz with expert historians — at the best hours, without the crowds.",
+                i6_t: "Crafts & bazaars",
+                i6_p: "Silk-weaving in Margilan, ceramics in Rishtan, suzani embroidery and carpet workshops — meet the masters in person.",
+                how_kicker: "How it works",
+                how_t: "From your idea to your journey in four steps",
+                s1_t: "Tell us your wishes",
+                s1_p: "Dates, budget, interests, travel style — write to us in any convenient way. A short message is enough to start.",
+                s2_t: "Get your itinerary",
+                s2_p: "Within 24 hours your personal travel designer sends a day-by-day program with hotels, transport and a clear price.",
+                s3_t: "Fine-tune together",
+                s3_p: "We adjust everything until it is exactly right: add a day, change a hotel, swap an excursion — as many times as you need.",
+                s4_t: "Travel with care",
+                s4_p: "We take care of every booking, ticket and visa, and stay in touch with you 24/7 throughout the trip.",
+                inc_kicker: "All-inclusive care",
+                inc_t: "What we take care of",
+                inc_1: "A personal travel designer from the first message to your flight home",
+                inc_2: "Hand-picked hotels — from five-star to boutique houses in historic centers",
+                inc_3: "Meeting at the airport and premium cars with professional drivers",
+                inc_4: "Licensed guides speaking your language",
+                inc_5: "Flight, train and museum tickets bought for you",
+                inc_6: "Visa support and invitations when needed",
+                inc_7: "24/7 support on WhatsApp and Telegram, plus 5% cashback in your personal account",
+                dest_kicker: "Destinations",
+                dest_t: "Where we can take you",
+                dest_p: "Our home is Uzbekistan, and we know Central Asia inside out. We also organize trips for our guests from Uzbekistan to anywhere in the world.",
+                dest_in: "Central Asia",
+                dest_out: "Around the world",
+                d_uz: "Uzbekistan",
+                d_kz: "Kazakhstan",
+                d_kg: "Kyrgyzstan",
+                d_tj: "Tajikistan",
+                d_tm: "Turkmenistan",
+                d_eu: "Europe",
+                d_tr: "Turkey",
+                d_me: "Middle East",
+                d_as: "Asia",
+                d_any: "Anywhere you wish",
+                cta_t: "Let's create your journey",
+                cta_p: "Tell us where and when — we will reply with first ideas within a few hours.",
+                cta_wa: "Write on WhatsApp",
+                cta_tg: "Telegram",
+                cta_form: "Send a request",
+                cta_wa_text: "Hello! I would like a custom tour."
+            },
+            ru: {
+                page_title: "Индивидуальные туры — куда угодно и когда угодно | TGS Travel",
+                hero_badge: "Путешествия под вас",
+                hero_title: "Путешествие, созданное именно для вас",
+                hero_sub: "Любое направление, любые даты, любой запрос. Расскажите, о чём мечтаете, — а мы превратим это в идеально организованную поездку до последней детали.",
+                hero_btn: "Спланировать поездку",
+                p1_t: "Любое направление",
+                p1_p: "Узбекистан и вся Центральная Азия — и не только: Европа, Турция, Ближний Восток и Азия. Если вы можете об этом мечтать, мы можем это организовать.",
+                p2_t: "Любые даты",
+                p2_p: "На следующей неделе или через год, на два дня или на три недели. Мы начинаем в день вашего обращения и подстраиваем поездку под ваш календарь.",
+                p3_t: "Любой запрос",
+                p3_p: "Спокойный семейный отдых, медовый месяц, фототур, паломничество или корпоративная поездка для большой команды — каждую программу создаём с нуля.",
+                ideas_kicker: "Вдохновение",
+                ideas_t: "Какое путешествие ваше?",
+                ideas_p: "Несколько идей, которые любят наши гости. Комбинируйте, меняйте или предложите свою — двух одинаковых индивидуальных туров у нас не бывает.",
+                i1_t: "Семейный отдых",
+                i1_p: "Спокойный темп, семейные номера, гиды, которые умеют увлечь детей, горные озёра и мастер-классы, которые запомнятся всей семье.",
+                i2_t: "Медовый месяц и романтика",
+                i2_p: "Закаты на крышах Бухары, ужин вдвоём во дворике медресе, бутик-отели и маленькие сюрпризы в пути.",
+                i3_t: "Гастрономия",
+                i3_p: "Плов с мастером-ошпазом, самаркандская лепёшка прямо из тандыра, базары, винодельни и домашние кухни.",
+                i4_t: "Пустыня и жизнь кочевников",
+                i4_p: "Ночь в юртовом лагере под звёздами, прогулка на верблюдах, костёр с народными песнями и рассвет над пустыней Кызылкум.",
+                i5_t: "История и архитектура",
+                i5_p: "Самарканд, Бухара, Хива и Шахрисабз с гидами-историками — в лучшие часы и без толп туристов.",
+                i6_t: "Ремёсла и базары",
+                i6_p: "Шёлкоткачество в Маргилане, керамика Риштана, вышивка сюзане и ковровые мастерские — знакомство с мастерами лично.",
+                how_kicker: "Как мы работаем",
+                how_t: "От идеи до путешествия — четыре шага",
+                s1_t: "Расскажите о пожеланиях",
+                s1_p: "Даты, бюджет, интересы, стиль поездки — напишите нам любым удобным способом. Для начала достаточно короткого сообщения.",
+                s2_t: "Получите маршрут",
+                s2_p: "В течение 24 часов ваш персональный тревел-дизайнер пришлёт программу по дням с отелями, транспортом и понятной ценой.",
+                s3_t: "Доработаем вместе",
+                s3_p: "Меняем всё, пока не станет идеально: добавим день, заменим отель, поменяем экскурсию — столько раз, сколько нужно.",
+                s4_t: "Путешествуйте спокойно",
+                s4_p: "Мы берём на себя все брони, билеты и визы и остаёмся на связи 24/7 на протяжении всей поездки.",
+                inc_kicker: "Забота обо всём",
+                inc_t: "Что мы берём на себя",
+                inc_1: "Персональный тревел-дизайнер — от первого сообщения до вылета домой",
+                inc_2: "Тщательно подобранные отели — от пятизвёздочных до бутик-домов в исторических центрах",
+                inc_3: "Встреча в аэропорту и автомобили премиум-класса с профессиональными водителями",
+                inc_4: "Лицензированные гиды на вашем языке",
+                inc_5: "Покупка авиа- и ж/д билетов, билетов в музеи",
+                inc_6: "Визовая поддержка и приглашения, если они нужны",
+                inc_7: "Поддержка 24/7 в WhatsApp и Telegram, а также 5% кэшбэка в личном кабинете",
+                dest_kicker: "Направления",
+                dest_t: "Куда мы можем вас отвезти",
+                dest_p: "Наш дом — Узбекистан, и Центральную Азию мы знаем досконально. А для гостей из Узбекистана организуем поездки в любую точку мира.",
+                dest_in: "Центральная Азия",
+                dest_out: "По всему миру",
+                d_uz: "Узбекистан",
+                d_kz: "Казахстан",
+                d_kg: "Кыргызстан",
+                d_tj: "Таджикистан",
+                d_tm: "Туркменистан",
+                d_eu: "Европа",
+                d_tr: "Турция",
+                d_me: "Ближний Восток",
+                d_as: "Азия",
+                d_any: "Куда пожелаете",
+                cta_t: "Давайте создадим ваше путешествие",
+                cta_p: "Расскажите, куда и когда, — первые идеи пришлём в течение нескольких часов.",
+                cta_wa: "Написать в WhatsApp",
+                cta_tg: "Telegram",
+                cta_form: "Оставить заявку",
+                cta_wa_text: "Здравствуйте! Хочу индивидуальный тур."
+            },
+            fr: {
+                page_title: "Circuits personnalisés — n'importe quelle destination, n'importe quelle date | TGS Travel",
+                hero_badge: "Voyage sur mesure",
+                hero_title: "Un voyage conçu pour vous",
+                hero_sub: "Toute destination, toute date, toute demande. Dites-nous de quoi vous rêvez, nous en ferons un voyage parfaitement organisé, dans les moindres détails.",
+                hero_btn: "Planifier mon voyage",
+                p1_t: "N'importe quelle destination",
+                p1_p: "L’Ouzbékistan et toute l’Asie centrale – et au-delà : l’Europe, la Turquie, le Moyen-Orient et l’Asie. Si vous pouvez le rêver, nous pouvons le planifier.",
+                p2_t: "N'importe quelle date",
+                p2_p: "La semaine prochaine ou l'année prochaine, pendant deux jours ou trois semaines. Nous commençons le jour où vous nous écrivez et adaptons le voyage à votre calendrier.",
+                p3_t: "Toute demande",
+                p3_p: "Des vacances tranquilles en famille, une lune de miel, une visite photo, un pèlerinage ou un voyage d'entreprise pour une grande équipe : chaque programme est construit à partir de zéro.",
+                ideas_kicker: "Inspiration",
+                ideas_t: "Quel genre de voyage est le vôtre ?",
+                ideas_p: "Quelques idées que nos invités adorent. Mélangez-les, changez-les ou apportez les vôtres : il n'y a pas deux de nos visites privées identiques.",
+                i1_t: "Vacances en famille",
+                i1_p: "Rythme confortable, chambres familiales, guides adaptés aux enfants, lacs de montagne et master classes dont toute la famille se souviendra.",
+                i2_t: "Lunes de miel et romance",
+                i2_p: "Toits au coucher du soleil à Boukhara, dîner privé dans une cour de madrasa, hôtels de charme et petites surprises en cours de route.",
+                i3_t: "Gastronomie",
+                i3_p: "Cuisinez du plov avec un chef cuisinier, dégustez le pain de Samarkand directement du tandoor, visitez les bazars, les vignobles et les cuisines familiales.",
+                i4_t: "Désert et vie nomade",
+                i4_p: "Une nuit dans un camp de yourtes à la belle étoile, des balades à dos de chameau, un feu de camp avec des chants folkloriques et un lever de soleil sur le désert de Kyzylkum.",
+                i5_t: "Patrimoine & architecture",
+                i5_p: "Samarkand, Boukhara, Khiva et Shakhrisabz avec des historiens experts — aux meilleures heures, sans la foule.",
+                i6_t: "Artisanat et bazars",
+                i6_p: "Tissage de la soie à Margilan, céramique à Rishtan, ateliers de broderie suzani et de tapis : rencontrez les maîtres en personne.",
+                how_kicker: "Comment ça marche",
+                how_t: "De votre idée à votre parcours en quatre étapes",
+                s1_t: "Faites-nous part de vos souhaits",
+                s1_p: "Dates, budget, intérêts, style de voyage – écrivez-nous de la manière qui vous convient. Un court message suffit pour commencer.",
+                s2_t: "Obtenez votre itinéraire",
+                s2_p: "Dans les 24 heures, votre concepteur de voyages personnel envoie un programme quotidien avec les hôtels, les transports et un prix clair.",
+                s3_t: "Ajustons ensemble",
+                s3_p: "Nous ajustons tout jusqu'à ce que tout soit parfait : ajoutez une journée, changez d'hôtel, échangez une excursion — autant de fois que nécessaire.",
+                s4_t: "Voyagez l'esprit léger",
+                s4_p: "Nous nous occupons de chaque réservation, billet et visa, et restons en contact avec vous 24h/24 et 7j/7 tout au long du voyage.",
+                inc_kicker: "Nous nous occupons de tout",
+                inc_t: "Ce que nous prenons en charge",
+                inc_1: "Un concepteur de voyage personnel depuis le premier message jusqu'à votre vol de retour",
+                inc_2: "Hôtels triés sur le volet – du cinq étoiles aux maisons de charme dans les centres historiques",
+                inc_3: "Rendez-vous à l'aéroport et voitures premium avec chauffeurs professionnels",
+                inc_4: "Guides agréés parlant votre langue",
+                inc_5: "Billets d'avion, de train et de musée achetés pour vous",
+                inc_6: "Assistance visa et invitations si nécessaire",
+                inc_7: "Assistance 24h/24 et 7j/7 sur WhatsApp et Telegram, plus 5 % de cashback sur votre compte personnel",
+                dest_kicker: "Destinations",
+                dest_t: "Où nous pouvons vous emmener",
+                dest_p: "Notre pays est l’Ouzbékistan et nous connaissons parfaitement l’Asie centrale. Nous organisons également des voyages pour nos clients d'Ouzbékistan vers n'importe où dans le monde.",
+                dest_in: "Asie centrale",
+                dest_out: "Partout dans le monde",
+                d_uz: "Ouzbékistan",
+                d_kz: "Kazakhstan",
+                d_kg: "Kirghizistan",
+                d_tj: "Tadjikistan",
+                d_tm: "Turkménistan",
+                d_eu: "Europe",
+                d_tr: "Turquie",
+                d_me: "Moyen-Orient",
+                d_as: "Asie",
+                d_any: "Partout où vous le souhaitez",
+                cta_t: "Créons votre voyage",
+                cta_p: "Dites-nous où et quand – nous vous répondrons avec les premières idées dans quelques heures.",
+                cta_wa: "Écrivez sur WhatsApp",
+                cta_tg: "Telegram",
+                cta_form: "Envoyer une demande",
+                cta_wa_text: "Bonjour ! Je souhaite une visite personnalisée."
+            },
+            de: {
+                page_title: "Individuelle Touren – jedes Ziel, jedes Datum | TGS Travel",
+                hero_badge: "Maßgeschneiderte Reise",
+                hero_title: "Ihre Reise – ganz nach Ihren Wünschen",
+                hero_sub: "Jedes Ziel, jedes Datum, jede Anfrage. Sagen Sie uns, wovon Sie träumen – wir machen daraus eine bis ins Detail perfekt organisierte Reise.",
+                hero_btn: "Meine Reise planen",
+                p1_t: "Jedes Ziel",
+                p1_p: "Usbekistan und ganz Zentralasien – und darüber hinaus: Europa, die Türkei, der Nahe Osten und Asien. Wenn Sie davon träumen können, können wir es planen.",
+                p2_t: "Jedes Datum",
+                p2_p: "Nächste Woche oder nächstes Jahr, für zwei Tage oder drei Wochen. Wir beginnen an dem Tag, an dem Sie uns schreiben, und passen die Reise in Ihren Kalender ein.",
+                p3_t: "Jede Anfrage",
+                p3_p: "Ein ruhiger Familienurlaub, eine Hochzeitsreise, eine Fototour, eine Pilgerreise oder eine Firmenreise für ein großes Team – jedes Programm wird von Grund auf neu zusammengestellt.",
+                ideas_kicker: "Inspiration",
+                ideas_t: "Welche Reise passt zu Ihnen?",
+                ideas_p: "Ein paar Ideen, die unsere Gäste lieben. Mischen Sie sie, ändern Sie sie oder bringen Sie Ihre eigenen mit – keine zwei unserer privaten Touren sind gleich.",
+                i1_t: "Familienurlaub",
+                i1_p: "Gemütliches Tempo, Familienzimmer, kinderfreundliche Führer, Bergseen und Meisterkurse, an die sich die ganze Familie erinnern wird.",
+                i2_t: "Flitterwochen und Romantik",
+                i2_p: "Sonnenuntergang über den Dächern von Buchara, ein privates Abendessen im Innenhof einer Madrasa, Boutique-Hotels und kleine Überraschungen unterwegs.",
+                i3_t: "Gastronomie",
+                i3_p: "Kochen Sie Plov mit einem Meisterkoch, probieren Sie Samarkand-Brot direkt aus dem Tandoor, besuchen Sie Basare, Weingüter und Familienküchen.",
+                i4_t: "Wüsten- und Nomadenleben",
+                i4_p: "Eine Nacht in einem Jurtenlager unter den Sternen, Kamelreiten, ein Lagerfeuer mit Volksliedern und Sonnenaufgang über der Kyzylkum-Wüste.",
+                i5_t: "Erbe und Architektur",
+                i5_p: "Samarkand, Buchara, Chiwa und Shakhrisabz mit erfahrenen Historikern – zu den besten Zeiten, ohne Menschenmassen.",
+                i6_t: "Kunsthandwerk und Basare",
+                i6_p: "Seidenweberei in Margilan, Keramik in Rischtan, Susani-Stickerei und Teppichwerkstätten – treffen Sie die Meister persönlich.",
+                how_kicker: "Wie es funktioniert",
+                how_t: "Von Ihrer Idee zu Ihrer Reise in vier Schritten",
+                s1_t: "Teilen Sie uns Ihre Wünsche mit",
+                s1_p: "Termine, Budget, Interessen, Reisestil – schreiben Sie uns auf beliebige Weise. Für den Start genügt eine kurze Nachricht.",
+                s2_t: "Holen Sie sich Ihre Reiseroute",
+                s2_p: "Ihr persönlicher Reiseplaner sendet Ihnen innerhalb von 24 Stunden ein Tagesprogramm mit Hotels, Transport und einem klaren Preis.",
+                s3_t: "Gemeinsam verfeinern",
+                s3_p: "Wir passen alles an, bis es genau passt: einen Tag hinzufügen, ein Hotel wechseln, einen Ausflug tauschen – so oft, wie Sie brauchen.",
+                s4_t: "Sorglos reisen",
+                s4_p: "Wir kümmern uns um jede Buchung, jedes Ticket und jedes Visum und bleiben während der gesamten Reise rund um die Uhr mit Ihnen in Kontakt.",
+                inc_kicker: "Rundum-Betreuung",
+                inc_t: "Worum wir uns kümmern",
+                inc_1: "Ein persönlicher Reisedesigner von der ersten Nachricht bis zu Ihrem Heimflug",
+                inc_2: "Handverlesene Hotels – vom Fünf-Sterne-Hotel bis zum Boutique-Hotel in historischen Zentren",
+                inc_3: "Treffen am Flughafen und Premium-Autos mit professionellen Fahrern",
+                inc_4: "Lizenzierte Reiseführer, die Ihre Sprache sprechen",
+                inc_5: "Für Sie gekaufte Flug-, Bahn- und Museumstickets",
+                inc_6: "Visa-Unterstützung und Einladungen bei Bedarf",
+                inc_7: "Support rund um die Uhr auf WhatsApp und Telegram, plus 5 % Cashback auf Ihr persönliches Konto",
+                dest_kicker: "Reiseziele",
+                dest_t: "Wohin wir Sie bringen können",
+                dest_p: "Unsere Heimat ist Usbekistan und wir kennen Zentralasien in- und auswendig. Wir organisieren für unsere Gäste auch Reisen von Usbekistan in die ganze Welt.",
+                dest_in: "Zentralasien",
+                dest_out: "Auf der ganzen Welt",
+                d_uz: "Usbekistan",
+                d_kz: "Kasachstan",
+                d_kg: "Kirgisistan",
+                d_tj: "Tadschikistan",
+                d_tm: "Turkmenistan",
+                d_eu: "Europa",
+                d_tr: "Türkei",
+                d_me: "Naher Osten",
+                d_as: "Asien",
+                d_any: "Wo immer Sie möchten",
+                cta_t: "Lassen Sie uns Ihre Reise gestalten",
+                cta_p: "Sagen Sie uns, wo und wann – wir werden Ihnen innerhalb weniger Stunden mit ersten Ideen antworten.",
+                cta_wa: "Schreiben Sie auf WhatsApp",
+                cta_tg: "Telegram",
+                cta_form: "Anfrage senden",
+                cta_wa_text: "Hallo! Ich möchte eine individuelle Tour."
+            },
+            tr: {
+                page_title: "Özel Turlar — herhangi bir destinasyon, herhangi bir tarih | TGS Travel",
+                hero_badge: "Kişiye özel seyahat",
+                hero_title: "Size göre tasarlanmış bir yolculuk",
+                hero_sub: "Herhangi bir varış noktası, herhangi bir tarih, herhangi bir talep. Bize ne hayal ettiğinizi söyleyin; biz bunu en ince ayrıntısına kadar mükemmel organize edilmiş bir geziye dönüştürelim.",
+                hero_btn: "Seyahatimi planla",
+                p1_t: "Her destinasyon",
+                p1_p: "Özbekistan ve tüm Orta Asya ve ötesi: Avrupa, Türkiye, Orta Doğu ve Asya. Siz hayal ederseniz planlayabiliriz.",
+                p2_t: "Her tarih",
+                p2_p: "Gelecek hafta ya da gelecek yıl, iki gün ya da üç haftalığına. Bize yazdığınız güne başlıyoruz ve geziyi takviminize sığdırıyoruz.",
+                p3_t: "Her istek",
+                p3_p: "Sessiz bir aile tatili, balayı, fotoğraf turu, hac veya büyük bir ekip için kurumsal gezi; her program sıfırdan oluşturulur.",
+                ideas_kicker: "İlham",
+                ideas_t: "Sizinki nasıl bir yolculuk?",
+                ideas_p: "Misafirlerimizin sevdiği birkaç fikir. Bunları karıştırın, değiştirin veya kendinizinkini getirin; özel turlarımızın hiçbiri aynı değildir.",
+                i1_t: "Aile tatilleri",
+                i1_p: "Konforlu tempo, aile odaları, çocuk dostu rehberler, dağ gölleri ve tüm ailenin hatırlayacağı ustalık sınıfları.",
+                i2_t: "Balayı ve romantizm",
+                i2_p: "Buhara'da gün batımı çatıları, medrese avlusunda özel bir akşam yemeği, butik oteller ve yol boyunca küçük sürprizler.",
+                i3_t: "Gastronomi",
+                i3_p: "Usta bir aşçı eşliğinde plov pişirin, tandırdan Semerkand ekmeğinin tadına bakın, çarşıları, şarap imalathanelerini ve aile mutfaklarını ziyaret edin.",
+                i4_t: "Çöl ve göçebe yaşamı",
+                i4_p: "Yıldızların altında yurt kampında bir gece, deveye binme, türküler eşliğinde kamp ateşi ve Kızılkum çölünde gün doğumu.",
+                i5_t: "Miras ve mimari",
+                i5_p: "Semerkand, Buhara, Hiva ve Şahrisabz uzman tarihçilerle birlikte - en iyi saatlerde, kalabalık olmadan.",
+                i6_t: "El sanatları ve pazarlar",
+                i6_p: "Margilan'da ipek dokuma, Rishtan'da seramik, suzani nakış ve halı atölyeleri ustalarla bizzat tanışıyor.",
+                how_kicker: "Nasıl çalışır?",
+                how_t: "Dört adımda fikrinizden yolculuğunuza",
+                s1_t: "Bize dileklerinizi söyleyin",
+                s1_p: "Tarihler, bütçe, ilgi alanları, seyahat tarzı - bize istediğiniz şekilde yazın. Başlamak için kısa bir mesaj yeterlidir.",
+                s2_t: "Seyahat planınızı alın",
+                s2_p: "Kişisel seyahat tasarımcınız 24 saat içinde oteller, ulaşım ve net bir fiyat içeren günlük bir program gönderir.",
+                s3_t: "Birlikte ince ayar yapın",
+                s3_p: "Her şeyi tam olarak doğru olana kadar ayarlıyoruz: bir gün ekleyin, oteli değiştirin, geziyi değiştirin - ihtiyacınız olduğu kadar.",
+                s4_t: "Gönül rahatlığıyla seyahat edin",
+                s4_p: "Her rezervasyon, bilet ve vizeyle ilgileniyoruz ve seyahat boyunca sizinle 7/24 iletişim halinde kalıyoruz.",
+                inc_kicker: "Her şeyle ilgileniyoruz",
+                inc_t: "Neleri üstleniyoruz",
+                inc_1: "İlk mesajınızdan uçuş evinize kadar kişisel bir seyahat tasarımcısı",
+                inc_2: "Beş yıldızlı otellerden tarihi merkezlerdeki butik evlere kadar özenle seçilmiş oteller",
+                inc_3: "Havaalanında buluşma ve profesyonel sürücülerle premium araçlar",
+                inc_4: "Dilinizi konuşan lisanslı rehberler",
+                inc_5: "Sizin için alınan uçak, tren ve müze biletleri",
+                inc_6: "Gerektiğinde vize desteği ve davetiyeler",
+                inc_7: "WhatsApp ve Telegram'da 7/24 destek, ayrıca kişisel hesabınızda %5 para iadesi",
+                dest_kicker: "Destinasyonlar",
+                dest_t: "Sizi nereye götürebiliriz",
+                dest_p: "Bizim evimiz Özbekistan, Orta Asya’yı da tepeden tırnağa biliyoruz. Ayrıca misafirlerimiz için Özbekistan'dan dünyanın her yerine geziler düzenliyoruz.",
+                dest_in: "Orta Asya",
+                dest_out: "Dünya çapında",
+                d_uz: "Özbekistan",
+                d_kz: "Kazakistan",
+                d_kg: "Kırgızistan",
+                d_tj: "Tacikistan",
+                d_tm: "Türkmenistan",
+                d_eu: "Avrupa",
+                d_tr: "Türkiye",
+                d_me: "Orta Doğu",
+                d_as: "Asya",
+                d_any: "Dilediğiniz her yer",
+                cta_t: "Gelin yolculuğunuzu yaratalım",
+                cta_p: "Bize nerede ve ne zaman olduğunu söyleyin; birkaç saat içinde ilk fikirlerle yanıt vereceğiz.",
+                cta_wa: "WhatsApp'ta yaz",
+                cta_tg: "Telegram",
+                cta_form: "Talep gönder",
+                cta_wa_text: "Merhaba! Özel bir tur istiyorum."
+            }
+        };
+    </script>
+    <script src="lang.js?v=5"></script>
+    <script src="js/tgs-config.js?v=1"></script>
+    <script src="js/tgs-core.js?v=5"></script>
+    <script src="js/services.js?v=2"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, easing: 'ease-in-out-quad', once: true });
+
+        // Мобильное меню
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileContactLink = document.getElementById('mobile-contact-link');
+        function toggleMobileMenu() {
+            if (mobileMenu) {
+                mobileMenu.classList.toggle('mobile-menu-open');
+                document.body.classList.toggle('overflow-hidden');
+            }
+        }
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', toggleMobileMenu);
+        if (mobileContactLink) mobileContactLink.addEventListener('click', toggleMobileMenu);
+    </script>
+    
+</body>
+</html>

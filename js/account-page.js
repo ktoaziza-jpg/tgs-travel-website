@@ -1,4 +1,4 @@
-// account-page.js — регистрация, вход и личный кабинет клиента (account.html)
+// account-page.js — регистрация, вход и личный кабинет клиента (account)
 (function () {
     const esc = (s) => TGS.esc(s);
     const root = document.getElementById("account-root");
@@ -9,7 +9,7 @@
 
     function safeNext() {
         const n = new URLSearchParams(location.search).get("next") || "";
-        return /^[a-z0-9\-]+\.html(\?[^\s:]*)?$/i.test(n) ? n : "";
+        return /^[a-z0-9\-]+(\.html)?(\?[^\s:]*)?$/i.test(n) ? n : "";
     }
     function status(el, kind, key, extra) {
         el.className = "text-sm px-4 py-3 mt-4 " + (kind === "ok"
@@ -69,7 +69,7 @@
                     email: f.email.value.trim(),
                     password: f.password.value,
                     options: {
-                        emailRedirectTo: location.origin + location.pathname,
+                        emailRedirectTo: location.origin + "/account",
                         data: { full_name: f.full_name.value.trim(), phone: f.phone.value.trim(), telegram: f.telegram.value.trim(), lang: window.tgsLang || "en", privacy_consent_at: new Date().toISOString() }
                     }
                 });
@@ -83,7 +83,7 @@
         if (forgot) forgot.addEventListener("click", async () => {
             const email = f.email.value.trim();
             if (!email) return status(st, "err", "acc_enter_email");
-            await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+            await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/account" });
             status(st, "ok", "acc_reset_sent");
         });
         done();
@@ -171,7 +171,7 @@
             '<div class="lg:col-span-2 bg-white p-8 shadow-sm" data-aos="fade-up" data-aos-delay="100">' +
             '<h2 class="font-serif text-2xl font-bold text-teal-900 mb-2" data-i18n="acc_my_tours"></h2>' +
             (bookingRows || '<p class="text-sm text-teal-900/60 py-6" data-i18n="acc_no_tours"></p>') +
-            '<a href="uzbekistan-tours.html" class="inline-block mt-6 bg-gold text-cream px-6 py-3 text-sm font-medium hover:bg-teal-900 transition" data-i18n="acc_choose_tour"></a>' +
+            '<a href="uzbekistan-tours" class="inline-block mt-6 bg-gold text-cream px-6 py-3 text-sm font-medium hover:bg-teal-900 transition" data-i18n="acc_choose_tour"></a>' +
             "</div></div>" +
 
             '<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">' +
