@@ -434,7 +434,9 @@
                         '<td class="text-xs">' + [esc(p.phone || ""), p.telegram ? '<a class="text-teal-500" target="_blank" href="https://t.me/' + esc(p.telegram.replace(/^@/, "")) + '">' + esc(p.telegram) + "</a>" : "", esc(p.email || "")].filter(Boolean).join("<br>") + "</td>" +
                         '<td class="text-xs">' + fmtDate(p.created_at) + "</td><td>" + s.n + " / " + s.paid + "</td><td>" + TGS.money(s.sum) + "</td>" +
                         '<td class="font-bold text-gold">' + TGS.money(p.bonus_balance) + "</td>" +
-                        '<td><button class="btn btn-line !py-1 text-xs" data-bonus="' + p.id + '" data-name="' + esc(p.full_name || p.email) + '">± бонусы</button></td></tr>';
+                        '<td class="whitespace-nowrap"><button class="btn btn-line !py-1 text-xs" data-bonus="' + p.id + '" data-name="' + esc(p.full_name || p.email) + '">± бонусы</button> ' +
+                        (p.id === me.id ? "" : '<button class="btn btn-line !py-1 text-xs' + (p.is_admin ? " !text-red-700 !border-red-200" : "") + '" data-admin="' + p.id + '" data-on="' + (p.is_admin ? "0" : "1") + '" data-name="' + esc(p.full_name || p.email) + '">' + (p.is_admin ? "Снять админа" : "Сделать админом") + "</button>") +
+                        "</td></tr>";
                 }).join("") + "</tbody></table>";
             $$("[data-bonus]").forEach((b) => b.onclick = async () => {
                 const v = prompt("Сколько бонусов ($) начислить клиенту «" + b.dataset.name + "»?\nЧтобы списать — введите с минусом, например -20");
@@ -445,6 +447,20 @@
                 const { error } = await db.rpc("admin_adjust_bonus", { p_user: b.dataset.bonus, p_amount: amount, p_note: note });
                 if (error) return toast("Ошибка: " + error.message, false);
                 toast("Баланс обновлён"); renderClients();
+            });
+            $$("[data-admin]").forEach((b) => b.onclick = async () => {
+                const on = b.dataset.on === "1";
+                const q = on
+                    ? "Дать «" + b.dataset.name + "» доступ к админ-панели?\n\nАдминистратор видит всех клиентов и заявки, может менять туры, тексты, блог, настройки бота и назначать других админов."
+                    : "Забрать у «" + b.dataset.name + "» доступ к админ-панели?";
+                if (!confirm(q)) return;
+                const { error } = await db.rpc("admin_set_admin", { p_user: b.dataset.admin, p_value: on });
+                if (error) {
+                    const m = /admin_set_admin/.test(error.message) || error.code === "PGRST202"
+                        ? "Сначала выполните в Supabase файл supabase/08_admin_roles.sql" : error.message;
+                    return toast("Ошибка: " + m, false);
+                }
+                toast(on ? "Теперь это администратор" : "Права администратора сняты"); renderClients();
             });
         }
         draw();
