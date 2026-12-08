@@ -21,7 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link href="css/services.css?v=3" rel="stylesheet">
+    <link href="css/services.css?v=4" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -283,9 +283,9 @@
                 <div class="svc-head svc-head-light" data-aos="fade-up">
                     <div class="svc-kicker" data-i18n="al_kicker">Local airlines</div>
                     <h2 data-i18n="al_t">The wings of Uzbekistan</h2>
-                    <p data-i18n="al_p">Two Uzbek airlines connect the country with dozens of cities on four continents — and together they make getting here easier every year.</p>
+                    <p data-i18n="al_p">Three Uzbek airlines connect the country with dozens of cities on four continents — and together they make getting here easier every year.</p>
                 </div>
-                <div class="grid lg:grid-cols-2 gap-6">
+                <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
                     <article class="svc-airline" data-aos="fade-up">
                         <div class="svc-airline-top"><div class="svc-airline-logo">HY</div><div><h3>Uzbekistan Airways</h3><div class="svc-airline-sub" data-i18n="hy_sub">National flag carrier &#183; hub: Tashkent</div></div></div>
                         <p data-i18n="hy_p">Founded in 1992, the national carrier flies a modern fleet of Boeing 787 Dreamliners and Airbus A320neo aircraft. It offers nonstop flights from Europe, Asia and even North America, plus the densest domestic network in the country.</p>
@@ -299,6 +299,13 @@
                         <div class="svc-stats"><div><b>2023</b><span data-i18n="c6_s1">first flights</span></div><div><b>A320</b><span data-i18n="c6_s2">Airbus fleet</span></div><div><b>50+</b><span data-i18n="c6_s3">destinations</span></div></div>
                         <div class="svc-chip-label" data-i18n="hy_dest_l">Flies to, among others</div>
                         <div class="svc-chips svc-chips-dark"><span data-i18n="c6_d1">Frankfurt &#183; Copenhagen</span><span data-i18n="c6_d2">Istanbul &#183; Antalya &#183; Tbilisi &#183; Baku</span><span data-i18n="c6_d3">Dubai &#183; Tel Aviv &#183; Salalah</span><span data-i18n="c6_d4">Delhi &#183; Bangkok &#183; Phuket &#183; Mal&#233;</span><span data-i18n="c6_d5">Seoul &#183; Guangzhou &#183; Nha Trang</span></div>
+                    </article>
+                    <article class="svc-airline md:col-span-2 xl:col-span-1" data-aos="fade-up" data-aos-delay="200">
+                        <div class="svc-airline-top"><div class="svc-airline-logo svc-airline-logo-hh">HH</div><div><h3>Qanot Sharq</h3><div class="svc-airline-sub" data-i18n="hh_sub">Private airline &#183; hub: Tashkent, also flies from Samarkand</div></div></div>
+                        <p data-i18n="hh_p">Founded in 1998 as a cargo carrier, Qanot Sharq relaunched passenger flights in 2021 and has grown fast since. Its all-Airbus fleet includes wide-body A330s and the new long-range A321XLR, flying from Tashkent and Samarkand to Europe, the Middle East and Asia.</p>
+                        <div class="svc-stats"><div><b>1998</b><span data-i18n="hh_s1">founded</span></div><div><b>A330</b><span data-i18n="hh_s2">wide-body fleet</span></div><div><b>25+</b><span data-i18n="hh_s3">destinations</span></div></div>
+                        <div class="svc-chip-label" data-i18n="hy_dest_l">Flies to, among others</div>
+                        <div class="svc-chips svc-chips-dark"><span data-i18n="hh_d1">Frankfurt &#183; Milan &#183; Prague &#183; Budapest</span><span data-i18n="hh_d2">Istanbul &#183; Trabzon &#183; Dubai</span><span data-i18n="hh_d3">Jeddah &#183; Medina</span><span data-i18n="hh_d4">Beijing &#183; Guangzhou &#183; Seoul</span><span data-i18n="hh_d5">Phuket &#183; Nha Trang &#183; Da Nang</span></div>
                     </article>
                 </div>
                 <div class="svc-domestic" data-aos="fade-up">
@@ -477,7 +484,7 @@
                 tick_3p: "Flights, trains, transfers and hotels are synchronized into one schedule.",
                 al_kicker: "Local airlines",
                 al_t: "The wings of Uzbekistan",
-                al_p: "Two Uzbek airlines connect the country with dozens of cities on four continents — and together they make getting here easier every year.",
+                al_p: "Three Uzbek airlines connect the country with dozens of cities on four continents — and together they make getting here easier every year.",
                 hy_sub: "National flag carrier · hub: Tashkent",
                 hy_p: "Founded in 1992, the national carrier flies a modern fleet of Boeing 787 Dreamliners and Airbus A320neo aircraft. It offers nonstop flights from Europe, Asia and even North America, plus the densest domestic network in the country.",
                 hy_s1: "founded",
@@ -499,6 +506,16 @@
                 c6_d3: "Dubai · Tel Aviv · Salalah",
                 c6_d4: "Delhi · Bangkok · Phuket · Malé",
                 c6_d5: "Seoul · Guangzhou · Nha Trang",
+                hh_sub: "Private airline · hub: Tashkent, also flies from Samarkand",
+                hh_p: "Founded in 1998 as a cargo carrier, Qanot Sharq relaunched passenger flights in 2021 and has grown fast since. Its all-Airbus fleet includes wide-body A330s and the new long-range A321XLR, flying from Tashkent and Samarkand to Europe, the Middle East and Asia.",
+                hh_s1: "founded",
+                hh_s2: "wide-body fleet",
+                hh_s3: "destinations",
+                hh_d1: "Frankfurt · Milan · Prague · Budapest",
+                hh_d2: "Istanbul · Trabzon · Dubai",
+                hh_d3: "Jeddah · Medina",
+                hh_d4: "Beijing · Guangzhou · Seoul",
+                hh_d5: "Phuket · Nha Trang · Da Nang",
                 dom_t: "Domestic flights",
                 dom_p: "Short flights from Tashkent save a whole day on the road — perfect for reaching Khiva or Karakalpakstan.",
                 dom_1c: "Tashkent → Samarkand",
@@ -596,7 +613,7 @@
                 tick_3p: "Перелёты, поезда, трансферы и отели сведены в одно расписание.",
                 al_kicker: "Местные авиалинии",
                 al_t: "Крылья Узбекистана",
-                al_p: "Две узбекские авиакомпании связывают страну с десятками городов на четырёх континентах — и с каждым годом добраться сюда всё проще.",
+                al_p: "Три узбекские авиакомпании связывают страну с десятками городов на четырёх континентах — и с каждым годом добраться сюда всё проще.",
                 hy_sub: "Национальный перевозчик · хаб: Ташкент",
                 hy_p: "Национальная авиакомпания, основанная в 1992 году, летает на современных Boeing 787 Dreamliner и Airbus A320neo. Прямые рейсы из Европы, Азии и даже Северной Америки, а также самая плотная сеть внутренних рейсов в стране.",
                 hy_s1: "год основания",
@@ -618,6 +635,16 @@
                 c6_d3: "Дубай · Тель-Авив · Салала",
                 c6_d4: "Дели · Бангкок · Пхукет · Мале",
                 c6_d5: "Сеул · Гуанчжоу · Нячанг",
+                hh_sub: "Частная авиакомпания · хаб: Ташкент, рейсы также из Самарканда",
+                hh_p: "Основана в 1998 году как грузовой перевозчик, в 2021 году возобновила пассажирские рейсы и с тех пор быстро растёт. Флот только из Airbus — широкофюзеляжные A330 и новейший дальнемагистральный A321XLR — летает из Ташкента и Самарканда в Европу, на Ближний Восток и в Азию.",
+                hh_s1: "год основания",
+                hh_s2: "широкофюзеляжный флот",
+                hh_s3: "направлений",
+                hh_d1: "Франкфурт · Милан · Прага · Будапешт",
+                hh_d2: "Стамбул · Трабзон · Дубай",
+                hh_d3: "Джидда · Медина",
+                hh_d4: "Пекин · Гуанчжоу · Сеул",
+                hh_d5: "Пхукет · Нячанг · Дананг",
                 dom_t: "Внутренние рейсы",
                 dom_p: "Короткие перелёты из Ташкента экономят целый день в дороге — идеально, чтобы добраться до Хивы или Каракалпакстана.",
                 dom_1c: "Ташкент → Самарканд",
@@ -715,7 +742,7 @@
                 tick_3p: "Les vols, trains, transferts et hôtels sont synchronisés en un seul horaire.",
                 al_kicker: "Compagnies aériennes locales",
                 al_t: "Les ailes de l'Ouzbékistan",
-                al_p: "Deux compagnies aériennes ouzbèkes relient le pays à des dizaines de villes sur quatre continents et, ensemble, elles facilitent l'arrivée ici chaque année.",
+                al_p: "Trois compagnies aériennes ouzbèkes relient le pays à des dizaines de villes sur quatre continents et, ensemble, elles facilitent l'arrivée ici chaque année.",
                 hy_sub: "Compagnie nationale · hub : Tachkent",
                 hy_p: "Fondée en 1992, la compagnie aérienne nationale exploite une flotte moderne de Boeing 787 Dreamliners et d'Airbus A320neo. Elle propose des vols sans escale depuis l'Europe, l'Asie et même l'Amérique du Nord, ainsi que le réseau intérieur le plus dense du pays.",
                 hy_s1: "fondation",
@@ -737,6 +764,16 @@
                 c6_d3: "Dubaï · Tel-Aviv · Salalah",
                 c6_d4: "Delhi · Bangkok · Phuket · Malé",
                 c6_d5: "Séoul · Canton · Nha Trang",
+                hh_sub: "Compagnie privée · hub : Tachkent, vole aussi depuis Samarcande",
+                hh_p: "Fondée en 1998 en tant que transporteur de fret, Qanot Sharq a relancé les vols passagers en 2021 et connaît une croissance rapide depuis. Sa flotte entièrement Airbus comprend des gros-porteurs A330 et le nouveau long-courrier A321XLR, desservant Tachkent et Samarkand vers l'Europe, le Moyen-Orient et l'Asie.",
+                hh_s1: "fondation",
+                hh_s2: "flotte de gros porteurs",
+                hh_s3: "destinations",
+                hh_d1: "Francfort · Milan · Prague · Budapest",
+                hh_d2: "Istanbul · Trabzon · Dubaï",
+                hh_d3: "Djeddah · Médine",
+                hh_d4: "Pékin · Canton · Séoul",
+                hh_d5: "Phuket · Nha Trang · Da Nang",
                 dom_t: "Vols intérieurs",
                 dom_p: "Les vols courts au départ de Tachkent permettent d'économiser une journée entière sur la route – parfait pour atteindre Khiva ou le Karakalpakstan.",
                 dom_1c: "Tachkent → Samarcande",
@@ -834,7 +871,7 @@
                 tick_3p: "Flüge, Züge, Transfers und Hotels werden in einem Fahrplan synchronisiert.",
                 al_kicker: "Lokale Fluggesellschaften",
                 al_t: "Die Flügel Usbekistans",
-                al_p: "Zwei usbekische Fluggesellschaften verbinden das Land mit Dutzenden Städten auf vier Kontinenten – und gemeinsam machen sie die Anreise jedes Jahr einfacher.",
+                al_p: "Drei usbekische Fluggesellschaften verbinden das Land mit Dutzenden Städten auf vier Kontinenten – und gemeinsam machen sie die Anreise jedes Jahr einfacher.",
                 hy_sub: "Nationale Fluggesellschaft · Drehkreuz: Taschkent",
                 hy_p: "Die 1992 gegründete nationale Fluggesellschaft verfügt über eine moderne Flotte von Boeing 787 Dreamlinern und Airbus A320neo-Flugzeugen. Es bietet Nonstop-Flüge aus Europa, Asien und sogar Nordamerika sowie das dichteste Inlandsnetz des Landes.",
                 hy_s1: "gegründet",
@@ -856,6 +893,16 @@
                 c6_d3: "Dubai · Tel Aviv · Salalah",
                 c6_d4: "Delhi · Bangkok · Phuket · Malé",
                 c6_d5: "Seoul · Guangzhou · Nha Trang",
+                hh_sub: "Private Fluggesellschaft · Drehkreuz: Taschkent, fliegt auch von Samarkand",
+                hh_p: "Qanot Sharq wurde 1998 als Frachtfluggesellschaft gegründet, nahm 2021 wieder Passagierflüge auf und ist seitdem schnell gewachsen. Die reine Airbus-Flotte besteht aus Großraumflugzeugen des Typs A330 und dem neuen Langstreckenflugzeug A321XLR und fliegt von Taschkent und Samarkand nach Europa, in den Nahen Osten und nach Asien.",
+                hh_s1: "gegründet",
+                hh_s2: "Großraumflotte",
+                hh_s3: "Ziele",
+                hh_d1: "Frankfurt · Mailand · Prag · Budapest",
+                hh_d2: "Istanbul · Trabzon · Dubai",
+                hh_d3: "Dschidda · Medina",
+                hh_d4: "Peking · Guangzhou · Seoul",
+                hh_d5: "Phuket · Nha Trang · Da Nang",
                 dom_t: "Inlandsflüge",
                 dom_p: "Durch kurze Flüge von Taschkent sparen Sie einen ganzen Tag unterwegs – ideal, um Chiwa oder Karakalpakstan zu erreichen.",
                 dom_1c: "Taschkent → Samarkand",
@@ -953,7 +1000,7 @@
                 tick_3p: "Uçuşlar, trenler, transferler ve oteller tek bir programda senkronize edilir.",
                 al_kicker: "Yerel havayolları",
                 al_t: "Özbekistan'ın kanatları",
-                al_p: "İki Özbek havayolu şirketi ülkeyi dört kıtadaki düzinelerce şehre bağlıyor ve birlikte buraya gelmeyi her yıl kolaylaştırıyorlar.",
+                al_p: "Üç Özbek havayolu şirketi, ülkeyi dört kıtadaki düzinelerce şehre bağlıyor ve birlikte buraya gelmeyi her yıl kolaylaştırıyorlar.",
                 hy_sub: "Ulusal bayrak taşıyıcı · merkez: Taşkent",
                 hy_p: "1992 yılında kurulan ulusal havayolu, Boeing 787 Dreamliners ve Airbus A320neo uçaklarından oluşan modern bir filoyu uçuruyor. Avrupa, Asya ve hatta Kuzey Amerika'dan aktarmasız uçuşların yanı sıra ülkedeki en yoğun yurt içi ağı da sunuyor.",
                 hy_s1: "kuruluş",
@@ -975,6 +1022,16 @@
                 c6_d3: "Dubai · Tel Aviv · Salalah",
                 c6_d4: "Delhi · Bangkok · Phuket · Malé",
                 c6_d5: "Seul · Guangzhou · Nha Trang",
+                hh_sub: "Özel havayolu · merkez: Taşkent, Semerkant'tan da uçuyor",
+                hh_p: "1998 yılında kargo taşıyıcısı olarak kurulan Qanot Sharq, 2021 yılında yolcu uçuşlarına yeniden başladı ve o tarihten bu yana hızla büyüdü. Tamamı Airbus'tan oluşan filosu, Taşkent ve Semerkant'tan Avrupa, Orta Doğu ve Asya'ya uçan geniş gövdeli A330'ları ve yeni uzun menzilli A321XLR'yi içeriyor.",
+                hh_s1: "kuruluş",
+                hh_s2: "geniş gövdeli filo",
+                hh_s3: "destinasyon",
+                hh_d1: "Frankfurt · Milano · Prag · Budapeşte",
+                hh_d2: "İstanbul · Trabzon · Dubai",
+                hh_d3: "Cidde · Medine",
+                hh_d4: "Pekin · Guangzhou · Seul",
+                hh_d5: "Phuket · Nha Trang · Da Nang",
                 dom_t: "Yurt içi uçuşlar",
                 dom_p: "Taşkent'ten kısa uçuşlar yolda bir gününüzü kurtarır; Hiva veya Karakalpakstan'a ulaşmak için mükemmeldir.",
                 dom_1c: "Taşkent → Semerkant",
@@ -1042,7 +1099,7 @@
     <script src="lang.js?v=7"></script>
     <script src="js/tgs-config.js?v=1"></script>
     <script src="js/tgs-core.js?v=6"></script>
-    <script src="js/services.js?v=4"></script>
+    <script src="js/services.js?v=5"></script>
 
     <script>
         lucide.createIcons();

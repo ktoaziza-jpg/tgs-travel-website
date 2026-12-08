@@ -76,6 +76,7 @@ html, body { overflow-x: clip; }
 .svc-airline-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
 .svc-airline-logo { width: 3.6rem; height: 3.6rem; flex-shrink: 0; border-radius: 50%; background: #EDE7E3; color: #16697A; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; }
 .svc-airline-logo-alt { background: #FFA62B; color: #fff; }
+.svc-airline-logo-hh { background: #82C0CC; color: #16697A; }
 .svc-airline h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; }
 .svc-airline-sub { font-size: .8rem; color: #FFA62B; letter-spacing: .05em; }
 .svc-airline > p { color: rgba(237,231,227,.86); font-weight: 400; line-height: 1.7; margin-bottom: 1.4rem; }
