@@ -72,11 +72,18 @@ html, body { overflow-x: clip; }
 .svc-mini span { font-size: .94rem; font-weight: 400; color: rgba(22,105,122,.86); line-height: 1.5; }
 
 /* Авиакомпании */
-.svc-airline { background: rgba(237,231,227,.06); border: 1px solid rgba(237,231,227,.14); padding: 2rem; }
+.svc-airline { background: rgba(237,231,227,.06); border: 1px solid rgba(237,231,227,.14); padding: 2rem; min-width: 0; }
+@media (max-width: 480px) { .svc-airline { padding: 1.5rem; } .svc-airline-photo { margin: -1.5rem -1.5rem 1.2rem; width: calc(100% + 3rem); } .svc-stats b { font-size: 1.25rem; } }
 .svc-airline-top { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
-.svc-airline-logo { width: 3.6rem; height: 3.6rem; flex-shrink: 0; border-radius: 50%; background: #EDE7E3; color: #16697A; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; justify-content: center; }
-.svc-airline-logo-alt { background: #FFA62B; color: #fff; }
-.svc-airline-logo-hh { background: #82C0CC; color: #16697A; }
+.svc-airline-photo { position: relative; margin: -2rem -2rem 1.4rem; aspect-ratio: 16 / 9; max-height: 17rem; width: calc(100% + 4rem); overflow: hidden; background: rgba(237,231,227,.08); }
+.svc-airline-photo > img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.svc-airline:hover .svc-airline-photo > img { transform: scale(1.04); }
+.svc-airline-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,40,48,.55), transparent 45%); pointer-events: none; }
+.svc-airline-logo { position: absolute; left: 1.1rem; bottom: 1.1rem; z-index: 2; background: #fff; border-radius: .6rem; padding: .55rem .9rem; height: 3.1rem; display: flex; align-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.svc-airline-logo img { height: 100%; width: auto; max-width: 10rem; object-fit: contain; display: block; }
+.svc-airline-photo figcaption { position: absolute; right: .5rem; top: .4rem; z-index: 2; font-size: .62rem; color: rgba(255,255,255,.85); background: rgba(0,0,0,.35); padding: .1rem .45rem; border-radius: .3rem; }
+.svc-airline-photo figcaption a { color: inherit; text-decoration: none; }
+.svc-airline-photo figcaption a:hover { text-decoration: underline; }
 .svc-airline h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; }
 .svc-airline-sub { font-size: .8rem; color: #FFA62B; letter-spacing: .05em; }
 .svc-airline > p { color: rgba(237,231,227,.86); font-weight: 400; line-height: 1.7; margin-bottom: 1.4rem; }
@@ -129,8 +136,7 @@ html, body { overflow-x: clip; }
 .air-card.is-uz { border-left-color: #FFA62B; }
 @keyframes airIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .air-cardtop { display: flex; justify-content: space-between; align-items: center; gap: .6rem; margin-bottom: .35rem; }
-.air-name { display: flex; align-items: center; gap: .45rem; font-weight: 600; color: #16697A; font-size: .95rem; }
-.air-route { display: flex; align-items: center; gap: .5rem; font-size: .94rem; color: rgba(22,105,122,.8); font-weight: 400; flex-wrap: wrap; }
+.air-name { display: flex; align-items: center; gap: .45rem; font-weight: 600; color: #16697A; font-size: .95rem; }.air-route { display: flex; align-items: center; gap: .5rem; font-size: .94rem; color: rgba(22,105,122,.8); font-weight: 400; flex-wrap: wrap; }
 .air-uz { display: inline-block; margin-top: .45rem; font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #c97800; }
 .air-freq { font-size: .68rem; font-weight: 700; padding: .2rem .6rem; border-radius: 999px; white-space: nowrap; }
 .air-f-d { background: rgba(22,105,122,.12); color: #16697A; }

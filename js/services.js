@@ -38,9 +38,8 @@
 
     // ── Кто летает в Узбекистан ──
     // [авиакомпания, [города вылета], аэропорты в Узбекистане, частота d=ежедневно r=регулярно s=сезон n=новый, узбекская?, есть ещё города?]
-    const UZ = "Uzbekistan Airways", C6 = "Centrum Air", HH = "Qanot Sharq";
-    const AIR = [
-        { c: "TR", g: "eu", a: [["Turkish Airlines", ["Istanbul"], "TAS SKD BHK", "d"], [UZ, ["Istanbul", "Ankara"], "TAS", "d", 1], [C6, ["Istanbul", "Antalya"], "TAS", "r", 1], ["AJet", ["Ankara"], "TAS", "r"], ["SunExpress", ["Izmir"], "TAS SKD", "r"], ["Pegasus Airlines", ["Istanbul"], "BHK", "n"], [HH, ["Istanbul", "Trabzon"], "TAS", "r", 1]] },
+    const UZ = "Uzbekistan Airways", C6 = "Centrum Air", HH = "Qanot Sharq", US = "Silk Avia", FK = "Fly Khiva";    const AIR = [
+        { c: "TR", g: "eu", a: [["Turkish Airlines", ["Istanbul"], "TAS SKD BHK", "d"], [UZ, ["Istanbul", "Ankara"], "TAS", "d", 1], [C6, ["Istanbul", "Antalya"], "TAS", "r", 1], ["AJet", ["Ankara"], "TAS", "r"], ["SunExpress", ["Izmir"], "TAS SKD", "r"], ["Pegasus Airlines", ["Istanbul"], "BHK", "n"], [HH, ["Istanbul", "Trabzon"], "TAS", "r", 1], [FK, ["Istanbul"], "TMJ", "n", 1]] },
         { c: "DE", g: "eu", a: [[UZ, ["Munich"], "TAS", "r", 1], [C6, ["Frankfurt"], "TAS", "s", 1], [HH, ["Frankfurt"], "TAS", "r", 1]] },
         { c: "GB", g: "eu", a: [[UZ, ["London"], "TAS", "r", 1], [HH, ["London"], "TAS", "s", 1]] },
         { c: "FR", g: "eu", a: [[UZ, ["Paris"], "TAS", "r", 1]] },
@@ -69,8 +68,8 @@
         { c: "MV", g: "as", a: [[C6, ["Malé"], "TAS", "r", 1]] },
         { c: "PK", g: "as", a: [[UZ, ["Lahore", "Islamabad"], "TAS", "r", 1], [C6, ["Lahore", "Karachi"], "TAS", "r", 1]] },
         { c: "RU", g: "cis", a: [["Aeroflot", ["Moscow", "St Petersburg"], "TAS SKD BHK", "d"], [UZ, ["Moscow", "St Petersburg", "Kazan", "Yekaterinburg"], "TAS", "d", 1, 1], [C6, ["Moscow", "St Petersburg", "Kazan", "Novosibirsk"], "TAS", "d", 1, 1], [HH, ["Moscow", "St Petersburg"], "TAS SKD", "r", 1], ["Ural Airlines", ["Moscow", "Yekaterinburg", "Sochi"], "TAS SKD", "r"], ["S7 Airlines", ["Novosibirsk"], "TAS SKD", "r"], ["Pobeda", ["Moscow"], "TAS SKD", "r"], ["Utair", ["Moscow", "Tyumen", "Surgut"], "TAS SKD BHK", "r"]] },
-        { c: "KZ", g: "cis", a: [["Air Astana", ["Almaty", "Astana"], "TAS", "d"], ["FlyArystan", ["Astana", "Almaty"], "TAS SKD", "r"], ["SCAT Airlines", ["Turkistan"], "SKD BHK", "r"], [UZ, ["Almaty", "Astana"], "TAS", "r", 1], [C6, ["Almaty", "Astana"], "TAS", "r", 1], [HH, ["Almaty"], "TAS", "r", 1]] },
-        { c: "KG", g: "cis", a: [["Aero Nomad", ["Bishkek"], "TAS", "r"], [UZ, ["Bishkek"], "TAS", "r", 1], [C6, ["Bishkek", "Osh"], "TAS", "r", 1], [HH, ["Bishkek"], "TAS", "n", 1]] },
+        { c: "KZ", g: "cis", a: [["Air Astana", ["Almaty", "Astana"], "TAS", "d"], ["FlyArystan", ["Astana", "Almaty"], "TAS SKD", "r"], ["SCAT Airlines", ["Turkistan"], "SKD BHK", "r"], [UZ, ["Almaty", "Astana"], "TAS", "r", 1], [C6, ["Almaty", "Astana"], "TAS", "r", 1], [HH, ["Almaty"], "TAS", "r", 1], [US, ["Turkistan"], "SKD", "r", 1]] },
+        { c: "KG", g: "cis", a: [["Aero Nomad", ["Bishkek"], "TAS", "r"], [UZ, ["Bishkek"], "TAS", "r", 1], [C6, ["Bishkek", "Osh"], "TAS", "r", 1], [HH, ["Bishkek"], "TAS", "n", 1], [US, ["Issyk-Kul"], "TAS", "s", 1]] },
         { c: "TJ", g: "cis", a: [["Somon Air", ["Dushanbe"], "TAS", "r"]] },
         { c: "AZ", g: "cis", a: [["Azerbaijan Airlines", ["Baku"], "TAS SKD", "r"], [UZ, ["Baku"], "TAS", "r", 1], [C6, ["Baku"], "TAS", "r", 1]] },
         { c: "GE", g: "cis", a: [[UZ, ["Tbilisi"], "TAS", "r", 1], [C6, ["Tbilisi"], "TAS", "r", 1]] },
@@ -89,7 +88,7 @@
         "Nha Trang": "Нячанг", "Malé": "Мале", "Lahore": "Лахор", "Islamabad": "Исламабад", "Karachi": "Карачи", "Moscow": "Москва",
         "St Petersburg": "Санкт-Петербург", "Kazan": "Казань", "Yekaterinburg": "Екатеринбург", "Novosibirsk": "Новосибирск", "Sochi": "Сочи",
         "Tyumen": "Тюмень", "Surgut": "Сургут", "Almaty": "Алматы", "Astana": "Астана", "Turkistan": "Туркестан", "Bishkek": "Бишкек",
-        "Osh": "Ош", "Dushanbe": "Душанбе", "Baku": "Баку", "Tbilisi": "Тбилиси", "Yerevan": "Ереван", "Minsk": "Минск", "New York": "Нью-Йорк", "Trabzon": "Трабзон", "Medina": "Медина", "Da Nang": "Дананг", "Pattaya": "Паттайя", "Burgas": "Бургас", "Prague": "Прага", "Budapest": "Будапешт", "Bali": "Бали"
+        "Osh": "Ош", "Dushanbe": "Душанбе", "Baku": "Баку", "Tbilisi": "Тбилиси", "Yerevan": "Ереван", "Minsk": "Минск", "New York": "Нью-Йорк", "Trabzon": "Трабзон", "Medina": "Медина", "Da Nang": "Дананг", "Pattaya": "Паттайя", "Burgas": "Бургас", "Prague": "Прага", "Budapest": "Будапешт", "Bali": "Бали", "Issyk-Kul": "Иссык-Куль"
     };
     const HOME = { ru: "RU", de: "DE", fr: "FR", tr: "TR", en: "GB" };
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

@@ -21,7 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <link href="css/services.css?v=4" rel="stylesheet">
+    <link href="css/services.css?v=5" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -283,29 +283,68 @@
                 <div class="svc-head svc-head-light" data-aos="fade-up">
                     <div class="svc-kicker" data-i18n="al_kicker">Local airlines</div>
                     <h2 data-i18n="al_t">The wings of Uzbekistan</h2>
-                    <p data-i18n="al_p">Three Uzbek airlines connect the country with dozens of cities on four continents — and together they make getting here easier every year.</p>
+                    <p data-i18n="al_p">Five Uzbek airlines connect the country with dozens of cities on four continents — and together they make getting here easier every year.</p>
                 </div>
-                <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-                    <article class="svc-airline" data-aos="fade-up">
-                        <div class="svc-airline-top"><div class="svc-airline-logo">HY</div><div><h3>Uzbekistan Airways</h3><div class="svc-airline-sub" data-i18n="hy_sub">National flag carrier &#183; hub: Tashkent</div></div></div>
+                <div class="grid md:grid-cols-2 xl:grid-cols-6 gap-6">
+                    <article class="svc-airline xl:col-span-2" data-aos="fade-up">
+                        <figure class="svc-airline-photo">
+                            <img src="img/airlines/hy.jpg" alt="Uzbekistan Airways Boeing 787-8 Dreamliner" loading="lazy">
+                            <div class="svc-airline-logo"><img src="img/airlines/hy-logo.svg" alt="Uzbekistan Airways logo"></div>
+                            <figcaption><span data-i18n="photo_by">Photo:</span> <a href="https://commons.wikimedia.org/wiki/File:Uzbekistan_Airways,_UK78703,_Boeing_787-8_Dreamliner_(32695581957).jpg" target="_blank" rel="noopener">Anna Zvereva · CC BY-SA 2.0</a></figcaption>
+                        </figure>
+                        <div class="svc-airline-top"><div><h3>Uzbekistan Airways</h3><div class="svc-airline-sub" data-i18n="hy_sub">National flag carrier &#183; hub: Tashkent</div></div></div>
                         <p data-i18n="hy_p">Founded in 1992, the national carrier flies a modern fleet of Boeing 787 Dreamliners and Airbus A320neo aircraft. It offers nonstop flights from Europe, Asia and even North America, plus the densest domestic network in the country.</p>
                         <div class="svc-stats"><div><b>1992</b><span data-i18n="hy_s1">founded</span></div><div><b>787</b><span data-i18n="hy_s2">Dreamliner fleet</span></div><div><b>60+</b><span data-i18n="hy_s3">destinations</span></div></div>
                         <div class="svc-chip-label" data-i18n="hy_dest_l">Flies to, among others</div>
                         <div class="svc-chips svc-chips-dark"><span data-i18n="hy_d1">New York</span><span data-i18n="hy_d2">London &#183; Paris &#183; Rome &#183; Milan &#183; Madrid &#183; Munich</span><span data-i18n="hy_d3">Istanbul &#183; Dubai &#183; Jeddah</span><span data-i18n="hy_d4">Tokyo &#183; Seoul &#183; Beijing &#183; Delhi</span><span data-i18n="hy_d5">Bangkok &#183; Kuala Lumpur &#183; Phuket</span></div>
                     </article>
-                    <article class="svc-airline" data-aos="fade-up" data-aos-delay="100">
-                        <div class="svc-airline-top"><div class="svc-airline-logo svc-airline-logo-alt">C6</div><div><h3>Centrum Air</h3><div class="svc-airline-sub" data-i18n="c6_sub">Private airline &#183; hub: Tashkent</div></div></div>
+                    <article class="svc-airline xl:col-span-2" data-aos="fade-up" data-aos-delay="100">
+                        <figure class="svc-airline-photo">
+                            <img src="img/airlines/c6.jpg" alt="Centrum Air Airbus A321neo" loading="lazy">
+                            <div class="svc-airline-logo"><img src="img/airlines/c6-logo.svg" alt="Centrum Air logo"></div>
+                            <figcaption><span data-i18n="photo_by">Photo:</span> <a href="https://commons.wikimedia.org/wiki/File:Centrum_Air,_UK32130,_Airbus_A321-251N.jpg" target="_blank" rel="noopener">Anna Zvereva · CC BY-SA 2.0</a></figcaption>
+                        </figure>
+                        <div class="svc-airline-top"><div><h3>Centrum Air</h3><div class="svc-airline-sub" data-i18n="c6_sub">Private airline &#183; hub: Tashkent</div></div></div>
                         <p data-i18n="c6_p">A young private airline that launched in 2023 with an Airbus A320-family fleet and quickly became one of the fastest-growing carriers in the region. In 2026 it opened its first European routes — to Frankfurt and Copenhagen.</p>
                         <div class="svc-stats"><div><b>2023</b><span data-i18n="c6_s1">first flights</span></div><div><b>A320</b><span data-i18n="c6_s2">Airbus fleet</span></div><div><b>50+</b><span data-i18n="c6_s3">destinations</span></div></div>
                         <div class="svc-chip-label" data-i18n="hy_dest_l">Flies to, among others</div>
                         <div class="svc-chips svc-chips-dark"><span data-i18n="c6_d1">Frankfurt &#183; Copenhagen</span><span data-i18n="c6_d2">Istanbul &#183; Antalya &#183; Tbilisi &#183; Baku</span><span data-i18n="c6_d3">Dubai &#183; Tel Aviv &#183; Salalah</span><span data-i18n="c6_d4">Delhi &#183; Bangkok &#183; Phuket &#183; Mal&#233;</span><span data-i18n="c6_d5">Seoul &#183; Guangzhou &#183; Nha Trang</span></div>
                     </article>
-                    <article class="svc-airline md:col-span-2 xl:col-span-1" data-aos="fade-up" data-aos-delay="200">
-                        <div class="svc-airline-top"><div class="svc-airline-logo svc-airline-logo-hh">HH</div><div><h3>Qanot Sharq</h3><div class="svc-airline-sub" data-i18n="hh_sub">Private airline &#183; hub: Tashkent, also flies from Samarkand</div></div></div>
+                    <article class="svc-airline xl:col-span-2" data-aos="fade-up" data-aos-delay="200">
+                        <figure class="svc-airline-photo">
+                            <img src="img/airlines/hh.jpg" alt="Qanot Sharq Airbus A320" loading="lazy">
+                            <div class="svc-airline-logo"><img src="img/airlines/hh-logo.svg" alt="Qanot Sharq logo"></div>
+                            <figcaption><span data-i18n="photo_by">Photo:</span> <a href="https://commons.wikimedia.org/wiki/File:Qanot_Sharq,_UK32031,_Airbus_A320-214_(52287645153)_(cropped).jpg" target="_blank" rel="noopener">Anna Zvereva · CC BY-SA 2.0</a></figcaption>
+                        </figure>
+                        <div class="svc-airline-top"><div><h3>Qanot Sharq</h3><div class="svc-airline-sub" data-i18n="hh_sub">Private airline &#183; hub: Tashkent, also flies from Samarkand</div></div></div>
                         <p data-i18n="hh_p">Founded in 1998 as a cargo carrier, Qanot Sharq relaunched passenger flights in 2021 and has grown fast since. Its all-Airbus fleet includes wide-body A330s and the new long-range A321XLR, flying from Tashkent and Samarkand to Europe, the Middle East and Asia.</p>
                         <div class="svc-stats"><div><b>1998</b><span data-i18n="hh_s1">founded</span></div><div><b>A330</b><span data-i18n="hh_s2">wide-body fleet</span></div><div><b>25+</b><span data-i18n="hh_s3">destinations</span></div></div>
                         <div class="svc-chip-label" data-i18n="hy_dest_l">Flies to, among others</div>
                         <div class="svc-chips svc-chips-dark"><span data-i18n="hh_d1">Frankfurt &#183; Milan &#183; Prague &#183; Budapest</span><span data-i18n="hh_d2">Istanbul &#183; Trabzon &#183; Dubai</span><span data-i18n="hh_d3">Jeddah &#183; Medina</span><span data-i18n="hh_d4">Beijing &#183; Guangzhou &#183; Seoul</span><span data-i18n="hh_d5">Phuket &#183; Nha Trang &#183; Da Nang</span></div>
+                    </article>
+                    <article class="svc-airline xl:col-span-3" data-aos="fade-up">
+                        <figure class="svc-airline-photo">
+                            <img src="img/airlines/us.jpg" alt="Silk Avia ATR 72-600" loading="lazy">
+                            <div class="svc-airline-logo"><img src="img/airlines/us-logo.svg" alt="Silk Avia logo"></div>
+                            <figcaption><span data-i18n="photo_by">Photo:</span> <a href="https://commons.wikimedia.org/wiki/File:Silk_Avia%27s_ATR_72-600.jpg" target="_blank" rel="noopener">Zarifboyev · CC BY 4.0</a></figcaption>
+                        </figure>
+                        <div class="svc-airline-top"><div><h3>Silk Avia</h3><div class="svc-airline-sub" data-i18n="us_sub">Regional airline &#183; hub: Tashkent, focus city Samarkand</div></div></div>
+                        <p data-i18n="us_p">Founded in 2021 and flying since 2023, Silk Avia was the first airline in Central Asia to operate the ATR 72-600. Its turboprops reach the small airports big jets skip — Muynak by the Aral Sea, Zaamin in the mountains, Shahrisabz — which makes it ideal for hopping between Silk Road cities.</p>
+                        <div class="svc-stats"><div><b>2023</b><span data-i18n="us_s1">first flights</span></div><div><b>ATR 72</b><span data-i18n="us_s2">ATR turboprop fleet</span></div><div><b>15+</b><span data-i18n="us_s3">destinations</span></div></div>
+                        <div class="svc-chip-label" data-i18n="hy_dest_l">Flies to, among others</div>
+                        <div class="svc-chips svc-chips-dark"><span data-i18n="us_d1">Samarkand &#183; Bukhara &#183; Urgench (Khiva)</span><span data-i18n="us_d2">Nukus &#183; Muynak (Aral Sea)</span><span data-i18n="us_d3">Termez &#183; Qarshi &#183; Shahrisabz</span><span data-i18n="us_d4">Fergana &#183; Namangan &#183; Kokand &#183; Zaamin</span><span data-i18n="us_d5">Turkistan &#183; Issyk-Kul (seasonal)</span></div>
+                    </article>
+                    <article class="svc-airline md:col-span-2 xl:col-span-3" data-aos="fade-up" data-aos-delay="100">
+                        <figure class="svc-airline-photo">
+                            <img src="img/airlines/2u.jpg" alt="Fly Khiva Boeing 767" loading="lazy">
+                            <div class="svc-airline-logo"><img src="img/airlines/2u-logo.svg" alt="Fly Khiva logo"></div>
+                            <figcaption><span data-i18n="photo_by">Photo:</span> <a href="https://commons.wikimedia.org/wiki/File:Fly_Khiva,_UK67014,_Boeing_767-304ER(BCF)_(54432695690).jpg" target="_blank" rel="noopener">Anna Zvereva · CC BY-SA 2.0</a></figcaption>
+                        </figure>
+                        <div class="svc-airline-top"><div><h3>Fly Khiva</h3><div class="svc-airline-sub" data-i18n="fk_sub">Private airline &#183; hub: Tashkent</div></div></div>
+                        <p data-i18n="fk_p">Founded in 2021, Fly Khiva started as a cargo carrier and launched passenger flights in December 2024. It flies Boeing 757-300s with business and economy cabins, and also runs charter and Umrah flights through its own tour operator, Fly Khiva Travel.</p>
+                        <div class="svc-stats"><div><b>2021</b><span data-i18n="fk_s1">founded</span></div><div><b>757</b><span data-i18n="fk_s2">Boeing fleet</span></div><div><b>225</b><span data-i18n="fk_s3">seats on board</span></div></div>
+                        <div class="svc-chip-label" data-i18n="hy_dest_l">Flies to, among others</div>
+                        <div class="svc-chips svc-chips-dark"><span data-i18n="fk_d1">Istanbul &#183; Termez</span><span data-i18n="fk_d2">Medina (Umrah, seasonal)</span><span data-i18n="fk_d3">Charter flights</span></div>
                     </article>
                 </div>
                 <div class="svc-domestic" data-aos="fade-up">
@@ -484,7 +523,7 @@
                 tick_3p: "Flights, trains, transfers and hotels are synchronized into one schedule.",
                 al_kicker: "Local airlines",
                 al_t: "The wings of Uzbekistan",
-                al_p: "Three Uzbek airlines connect the country with dozens of cities on four continents — and together they make getting here easier every year.",
+                al_p: "Five Uzbek airlines connect the country with dozens of cities on four continents — and together they make getting here easier every year.",
                 hy_sub: "National flag carrier · hub: Tashkent",
                 hy_p: "Founded in 1992, the national carrier flies a modern fleet of Boeing 787 Dreamliners and Airbus A320neo aircraft. It offers nonstop flights from Europe, Asia and even North America, plus the densest domestic network in the country.",
                 hy_s1: "founded",
@@ -516,6 +555,25 @@
                 hh_d3: "Jeddah · Medina",
                 hh_d4: "Beijing · Guangzhou · Seoul",
                 hh_d5: "Phuket · Nha Trang · Da Nang",
+                us_sub: "Regional airline · hub: Tashkent, focus city Samarkand",
+                us_p: "Founded in 2021 and flying since 2023, Silk Avia was the first airline in Central Asia to operate the ATR 72-600. Its turboprops reach the small airports big jets skip — Muynak by the Aral Sea, Zaamin in the mountains, Shahrisabz — which makes it ideal for hopping between Silk Road cities.",
+                us_s1: "first flights",
+                us_s2: "ATR turboprop fleet",
+                us_s3: "destinations",
+                us_d1: "Samarkand · Bukhara · Urgench (Khiva)",
+                us_d2: "Nukus · Muynak (Aral Sea)",
+                us_d3: "Termez · Qarshi · Shahrisabz",
+                us_d4: "Fergana · Namangan · Kokand · Zaamin",
+                us_d5: "Turkistan · Issyk-Kul (seasonal)",
+                fk_sub: "Private airline · hub: Tashkent",
+                fk_p: "Founded in 2021, Fly Khiva started as a cargo carrier and launched passenger flights in December 2024. It flies Boeing 757-300s with business and economy cabins, and also runs charter and Umrah flights through its own tour operator, Fly Khiva Travel.",
+                fk_s1: "founded",
+                fk_s2: "Boeing fleet",
+                fk_s3: "seats on board",
+                fk_d1: "Istanbul · Termez",
+                fk_d2: "Medina (Umrah, seasonal)",
+                fk_d3: "Charter flights",
+                photo_by: "Photo:",
                 dom_t: "Domestic flights",
                 dom_p: "Short flights from Tashkent save a whole day on the road — perfect for reaching Khiva or Karakalpakstan.",
                 dom_1c: "Tashkent → Samarkand",
@@ -540,6 +598,7 @@
                 ap_TAS: "Tashkent",
                 ap_SKD: "Samarkand",
                 ap_BHK: "Bukhara",
+                ap_TMJ: "Termez",
                 f_d: "Daily",
                 f_r: "Regular flights",
                 f_s: "Seasonal",
@@ -613,7 +672,7 @@
                 tick_3p: "Перелёты, поезда, трансферы и отели сведены в одно расписание.",
                 al_kicker: "Местные авиалинии",
                 al_t: "Крылья Узбекистана",
-                al_p: "Три узбекские авиакомпании связывают страну с десятками городов на четырёх континентах — и с каждым годом добраться сюда всё проще.",
+                al_p: "Пять узбекских авиакомпаний связывают страну с десятками городов на четырёх континентах — и с каждым годом добраться сюда всё проще.",
                 hy_sub: "Национальный перевозчик · хаб: Ташкент",
                 hy_p: "Национальная авиакомпания, основанная в 1992 году, летает на современных Boeing 787 Dreamliner и Airbus A320neo. Прямые рейсы из Европы, Азии и даже Северной Америки, а также самая плотная сеть внутренних рейсов в стране.",
                 hy_s1: "год основания",
@@ -645,6 +704,25 @@
                 hh_d3: "Джидда · Медина",
                 hh_d4: "Пекин · Гуанчжоу · Сеул",
                 hh_d5: "Пхукет · Нячанг · Дананг",
+                us_sub: "Региональная авиакомпания · хаб: Ташкент, база в Самарканде",
+                us_p: "Основана в 2021 году, летает с 2023-го и стала первым в Центральной Азии оператором ATR 72-600. Её турбовинтовые самолёты садятся там, куда не летают большие лайнеры, — в Муйнаке у Аральского моря, в горном Заамине, в Шахрисабзе. Удобно для перелётов между городами Шёлкового пути.",
+                us_s1: "первые рейсы",
+                us_s2: "турбовинтовой флот ATR",
+                us_s3: "направлений",
+                us_d1: "Самарканд · Бухара · Ургенч (Хива)",
+                us_d2: "Нукус · Муйнак (Аральское море)",
+                us_d3: "Термез · Карши · Шахрисабз",
+                us_d4: "Фергана · Наманган · Коканд · Заамин",
+                us_d5: "Туркестан · Иссык-Куль (сезонно)",
+                fk_sub: "Частная авиакомпания · хаб: Ташкент",
+                fk_p: "Основана в 2021 году: начинала с грузовых перевозок, а в декабре 2024 года запустила пассажирские рейсы. Летает на Boeing 757-300 с бизнес- и эконом-классом, выполняет чартеры и рейсы для умры через собственного туроператора Fly Khiva Travel.",
+                fk_s1: "год основания",
+                fk_s2: "флот Boeing",
+                fk_s3: "мест на борту",
+                fk_d1: "Стамбул · Термез",
+                fk_d2: "Медина (умра, сезонно)",
+                fk_d3: "Чартерные рейсы",
+                photo_by: "Фото:",
                 dom_t: "Внутренние рейсы",
                 dom_p: "Короткие перелёты из Ташкента экономят целый день в дороге — идеально, чтобы добраться до Хивы или Каракалпакстана.",
                 dom_1c: "Ташкент → Самарканд",
@@ -669,6 +747,7 @@
                 ap_TAS: "Ташкент",
                 ap_SKD: "Самарканд",
                 ap_BHK: "Бухара",
+                ap_TMJ: "Термез",
                 f_d: "Ежедневно",
                 f_r: "Регулярные рейсы",
                 f_s: "Сезонный",
@@ -742,7 +821,7 @@
                 tick_3p: "Les vols, trains, transferts et hôtels sont synchronisés en un seul horaire.",
                 al_kicker: "Compagnies aériennes locales",
                 al_t: "Les ailes de l'Ouzbékistan",
-                al_p: "Trois compagnies aériennes ouzbèkes relient le pays à des dizaines de villes sur quatre continents et, ensemble, elles facilitent l'arrivée ici chaque année.",
+                al_p: "Cinq compagnies aériennes ouzbèkes relient le pays à des dizaines de villes sur quatre continents et, ensemble, elles facilitent l'arrivée ici chaque année.",
                 hy_sub: "Compagnie nationale · hub : Tachkent",
                 hy_p: "Fondée en 1992, la compagnie aérienne nationale exploite une flotte moderne de Boeing 787 Dreamliners et d'Airbus A320neo. Elle propose des vols sans escale depuis l'Europe, l'Asie et même l'Amérique du Nord, ainsi que le réseau intérieur le plus dense du pays.",
                 hy_s1: "fondation",
@@ -774,6 +853,25 @@
                 hh_d3: "Djeddah · Médine",
                 hh_d4: "Pékin · Canton · Séoul",
                 hh_d5: "Phuket · Nha Trang · Da Nang",
+                us_sub: "Compagnie régionale · hub : Tachkent, base à Samarcande",
+                us_p: "Fondée en 2021 et volant depuis 2023, Silk Avia a été la première compagnie aérienne d'Asie centrale à exploiter l'ATR 72-600. Ses turbopropulseurs atteignent les petits aéroports que les grands jets évitent – ​​Muynak au bord de la mer d'Aral, Zaamin dans les montagnes, Shahrisabz – ce qui le rend idéal pour se déplacer entre les villes de la Route de la Soie.",
+                us_s1: "premiers vols",
+                us_s2: "Flotte de turbopropulseurs ATR",
+                us_s3: "destinations",
+                us_d1: "Samarcande · Boukhara · Ourguentch (Khiva)",
+                us_d2: "Noukous · Muynak (mer d'Aral)",
+                us_d3: "Termez · Qarchi · Shahrisabz",
+                us_d4: "Fergana · Namangan · Kokand · Zaamin",
+                us_d5: "Turkistan · Issyk-Kul (saisonnier)",
+                fk_sub: "Compagnie aérienne privée · hub : Tachkent",
+                fk_p: "Fondée en 2021, Fly Khiva a débuté comme transporteur de fret et a lancé des vols de passagers en décembre 2024. Elle exploite des Boeing 757-300 avec des cabines affaires et économiques, et propose également des vols charters et Omra par l'intermédiaire de son propre voyagiste, Fly Khiva Travel.",
+                fk_s1: "fondation",
+                fk_s2: "Flotte Boeing",
+                fk_s3: "sièges à bord",
+                fk_d1: "Istanbul · Termez",
+                fk_d2: "Médine (Omra, saisonnière)",
+                fk_d3: "Vols charters",
+                photo_by: "Photo :",
                 dom_t: "Vols intérieurs",
                 dom_p: "Les vols courts au départ de Tachkent permettent d'économiser une journée entière sur la route – parfait pour atteindre Khiva ou le Karakalpakstan.",
                 dom_1c: "Tachkent → Samarcande",
@@ -798,6 +896,7 @@
                 ap_TAS: "Tachkent",
                 ap_SKD: "Samarcande",
                 ap_BHK: "Boukhara",
+                ap_TMJ: "Termez",
                 f_d: "Quotidien",
                 f_r: "Vols réguliers",
                 f_s: "Saisonnier",
@@ -871,7 +970,7 @@
                 tick_3p: "Flüge, Züge, Transfers und Hotels werden in einem Fahrplan synchronisiert.",
                 al_kicker: "Lokale Fluggesellschaften",
                 al_t: "Die Flügel Usbekistans",
-                al_p: "Drei usbekische Fluggesellschaften verbinden das Land mit Dutzenden Städten auf vier Kontinenten – und gemeinsam machen sie die Anreise jedes Jahr einfacher.",
+                al_p: "Fünf usbekische Fluggesellschaften verbinden das Land mit Dutzenden Städten auf vier Kontinenten – und gemeinsam machen sie die Anreise jedes Jahr einfacher.",
                 hy_sub: "Nationale Fluggesellschaft · Drehkreuz: Taschkent",
                 hy_p: "Die 1992 gegründete nationale Fluggesellschaft verfügt über eine moderne Flotte von Boeing 787 Dreamlinern und Airbus A320neo-Flugzeugen. Es bietet Nonstop-Flüge aus Europa, Asien und sogar Nordamerika sowie das dichteste Inlandsnetz des Landes.",
                 hy_s1: "gegründet",
@@ -903,6 +1002,25 @@
                 hh_d3: "Dschidda · Medina",
                 hh_d4: "Peking · Guangzhou · Seoul",
                 hh_d5: "Phuket · Nha Trang · Da Nang",
+                us_sub: "Regionalfluggesellschaft · Drehkreuz: Taschkent, Basis in Samarkand",
+                us_p: "Silk Avia wurde 2021 gegründet und fliegt seit 2023 und war die erste Fluggesellschaft in Zentralasien, die die ATR 72-600 betrieb. Seine Turboprops erreichen die kleinen Flughäfen, die große Jets überspringen – Muynak am Aralsee, Zaamin in den Bergen, Shahrisabz – was ihn ideal zum Hin- und Herpendeln zwischen Seidenstraßenstädten macht.",
+                us_s1: "Erstflüge",
+                us_s2: "ATR-Turboprop-Flotte",
+                us_s3: "Ziele",
+                us_d1: "Samarkand · Buchara · Urgentsch (Chiwa)",
+                us_d2: "Nukus · Muynak (Aralsee)",
+                us_d3: "Termez · Qarshi · Shahrisabz",
+                us_d4: "Fergana · Namangan · Kokand · Zaamin",
+                us_d5: "Turkistan · Issyk-Kul (saisonal)",
+                fk_sub: "Private Fluggesellschaft · Drehkreuz: Taschkent",
+                fk_p: "Fly Khiva wurde 2021 gegründet, begann als Frachtfluggesellschaft und nahm im Dezember 2024 den Passagierverkehr auf. Geflogen wird mit Boeing 757-300 mit Business- und Economy-Kabine; über den eigenen Reiseveranstalter Fly Khiva Travel bietet die Airline außerdem Charter- und Umrah-Flüge an.",
+                fk_s1: "gegründet",
+                fk_s2: "Boeing-Flotte",
+                fk_s3: "Sitzplätze an Bord",
+                fk_d1: "Istanbul · Termez",
+                fk_d2: "Medina (Umrah, saisonal)",
+                fk_d3: "Charterflüge",
+                photo_by: "Foto:",
                 dom_t: "Inlandsflüge",
                 dom_p: "Durch kurze Flüge von Taschkent sparen Sie einen ganzen Tag unterwegs – ideal, um Chiwa oder Karakalpakstan zu erreichen.",
                 dom_1c: "Taschkent → Samarkand",
@@ -927,6 +1045,7 @@
                 ap_TAS: "Taschkent",
                 ap_SKD: "Samarkand",
                 ap_BHK: "Buchara",
+                ap_TMJ: "Termez",
                 f_d: "Täglich",
                 f_r: "Regelmäßige Flüge",
                 f_s: "Saisonal",
@@ -1000,7 +1119,7 @@
                 tick_3p: "Uçuşlar, trenler, transferler ve oteller tek bir programda senkronize edilir.",
                 al_kicker: "Yerel havayolları",
                 al_t: "Özbekistan'ın kanatları",
-                al_p: "Üç Özbek havayolu şirketi, ülkeyi dört kıtadaki düzinelerce şehre bağlıyor ve birlikte buraya gelmeyi her yıl kolaylaştırıyorlar.",
+                al_p: "Beş Özbek havayolu, ülkeyi dört kıtadaki düzinelerce şehre bağlıyor ve birlikte buraya gelmeyi her yıl kolaylaştırıyor.",
                 hy_sub: "Ulusal bayrak taşıyıcı · merkez: Taşkent",
                 hy_p: "1992 yılında kurulan ulusal havayolu, Boeing 787 Dreamliners ve Airbus A320neo uçaklarından oluşan modern bir filoyu uçuruyor. Avrupa, Asya ve hatta Kuzey Amerika'dan aktarmasız uçuşların yanı sıra ülkedeki en yoğun yurt içi ağı da sunuyor.",
                 hy_s1: "kuruluş",
@@ -1032,6 +1151,25 @@
                 hh_d3: "Cidde · Medine",
                 hh_d4: "Pekin · Guangzhou · Seul",
                 hh_d5: "Phuket · Nha Trang · Da Nang",
+                us_sub: "Bölgesel havayolu · merkez: Taşkent, üs: Semerkant",
+                us_p: "2021 yılında kurulan ve 2023 yılından bu yana uçuş yapan Silk Avia, Orta Asya'da ATR 72-600'ü işleten ilk havayolu şirketi oldu. Turbopropları, büyük jetlerin atladığı küçük havalimanlarına (Aral Denizi kıyısındaki Muynak, dağlardaki Zaamin, Şehrisabz) ulaşıyor ve bu da onu İpek Yolu şehirleri arasında geçiş yapmak için ideal kılıyor.",
+                us_s1: "ilk uçuşlar",
+                us_s2: "ATR turboprop filosu",
+                us_s3: "destinasyon",
+                us_d1: "Semerkant · Buhara · Urgenç (Hive)",
+                us_d2: "Nukus · Muynak (Aral Denizi)",
+                us_d3: "Termez · Karşi · Şehrisabz",
+                us_d4: "Fergana · Namangan · Kokand · Zaamin",
+                us_d5: "Türkistan · Issyk-Kul (mevsimlik)",
+                fk_sub: "Özel havayolu · merkez: Taşkent",
+                fk_p: "2021 yılında kurulan Fly Khiva, kargo taşıyıcısı olarak faaliyete başladı ve Aralık 2024'te yolcu uçuşlarına başladı. Business ve ekonomi kabinli Boeing 757-300'lerle uçuyor, ayrıca kendi tur operatörü Fly Khiva Travel aracılığıyla charter ve Umre uçuşları da gerçekleştiriyor.",
+                fk_s1: "kuruluş",
+                fk_s2: "Boeing filosu",
+                fk_s3: "gemideki koltuklar",
+                fk_d1: "İstanbul · Termez",
+                fk_d2: "Medine (Umre, mevsimlik)",
+                fk_d3: "Charter uçuşları",
+                photo_by: "Fotoğraf:",
                 dom_t: "Yurt içi uçuşlar",
                 dom_p: "Taşkent'ten kısa uçuşlar yolda bir gününüzü kurtarır; Hiva veya Karakalpakstan'a ulaşmak için mükemmeldir.",
                 dom_1c: "Taşkent → Semerkant",
@@ -1056,6 +1194,7 @@
                 ap_TAS: "Taşkent",
                 ap_SKD: "Semerkant",
                 ap_BHK: "Buhara",
+                ap_TMJ: "Termez",
                 f_d: "Günlük",
                 f_r: "Düzenli uçuşlar",
                 f_s: "Mevsimsel",
@@ -1099,7 +1238,7 @@
     <script src="lang.js?v=7"></script>
     <script src="js/tgs-config.js?v=1"></script>
     <script src="js/tgs-core.js?v=6"></script>
-    <script src="js/services.js?v=5"></script>
+    <script src="js/services.js?v=6"></script>
 
     <script>
         lucide.createIcons();
