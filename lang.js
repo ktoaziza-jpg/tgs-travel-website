@@ -1,5 +1,34 @@
 // lang.js — Языковой модуль (EN, RU, FR, DE, TR) + Тревел-консьерж + Отправка заявок + Favicon
 
+// ── Читаемость: мелкий и бледный текст чуть крупнее и контрастнее на всех страницах ──
+// (заголовки, меню и кнопки не трогаем; элементы с адаптивным размером вроде md:text-base — тоже)
+(function () {
+    if (document.getElementById("tgs-readability")) return;
+    const st = document.createElement("style");
+    st.id = "tgs-readability";
+    const area = ":is(main, section, footer, article, aside)";
+    const fixed = ':not([class*=":text-"])';
+    const noHover = ':not([class*="hover:text"])';
+    const c = (cls, rgba) => "." + cls.replace("/", "\\/") + noHover + "{color:" + rgba + "!important}";
+    st.textContent = [
+        area + " .text-xs" + fixed + ":not(.uppercase){font-size:13px!important;line-height:1.5!important}",
+        area + " .text-sm" + fixed + "{font-size:15px!important;line-height:1.6!important}",
+        ".font-light{font-weight:400!important}",
+        c("text-teal-900/40", "rgba(22,105,122,.62)"),
+        c("text-teal-900/50", "rgba(22,105,122,.72)"),
+        c("text-teal-900/60", "rgba(22,105,122,.8)"),
+        c("text-teal-900/70", "rgba(22,105,122,.86)"),
+        c("text-teal-900/75", "rgba(22,105,122,.9)"),
+        c("text-teal-900/80", "rgba(22,105,122,.92)"),
+        c("text-cream/40", "rgba(237,231,227,.62)"),
+        c("text-cream/50", "rgba(237,231,227,.72)"),
+        c("text-cream/60", "rgba(237,231,227,.8)"),
+        c("text-cream/70", "rgba(237,231,227,.86)"),
+        c("text-cream/80", "rgba(237,231,227,.92)")
+    ].join("\n");
+    (document.head || document.documentElement).appendChild(st);
+})();
+
 window.TGS_COMMON_TRANSLATIONS = {
     en: {
         nav_home: "Home",
