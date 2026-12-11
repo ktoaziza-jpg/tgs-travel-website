@@ -445,6 +445,66 @@
         TGS.applyLang();
     }
 
+    // ── Верхнее меню: пункты не переносятся и не налезают друг на друга ──
+    // На экранах 1024–1279 px полное меню не помещается (особенно RU/FR/DE) — там показываем бургер.
+    function mountNavFix() {
+        if (document.getElementById("tgs-nav-fix")) return;
+        const st = document.createElement("style");
+        st.id = "tgs-nav-fix";
+        st.textContent =
+            "nav a, nav button, nav select, .tgs-account-btn{white-space:nowrap}" +
+            "@media (min-width:1024px) and (max-width:1279.98px){nav .hidden.lg\\:flex{display:none!important}nav .lg\\:hidden{display:flex!important}}" +
+            "@media (min-width:1280px) and (max-width:1439.98px){nav .space-x-10>:not([hidden])~:not([hidden]){margin-left:1.6rem!important}nav .space-x-5>:not([hidden])~:not([hidden]){margin-left:.75rem!important}}";
+        document.head.appendChild(st);
+    }
+    mountNavFix();
+
+    // Аналитика (GA4 + Яндекс Метрика). ID задаются в js/tgs-config.js; на админке не грузится.
+    async function mountAnalytics() {
+        if (window.__tgsAnalytics || /\/admin(\.html)?$/.test(location.pathname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+        window.__tgsAnalytics = true;
+        if (!window.TGS_CONFIG) { try { await loadScript("js/tgs-config.js"); } catch (e) { return; } }
+        const cfg = window.TGS_CONFIG || {};
+        const ga = String(cfg.GA_ID || "").trim(), ym = String(cfg.YM_ID || "").trim();
+        if (/^G-[A-Z0-9]+$/i.test(ga)) {
+            const s = document.createElement("script");
+            s.async = true;
+            s.src = "https://www.googletagmanager.com/gtag/js?id=" + ga;
+            document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { window.dataLayer.push(arguments); };
+            window.gtag("js", new Date());
+            window.gtag("config", ga, { anonymize_ip: true });
+        }
+        if (/^\d+$/.test(ym)) {
+            (function (m, e, t, r, i) {
+                m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+                m[i].l = 1 * new Date();
+                const k = e.createElement(t); k.async = 1; k.src = r; e.head.appendChild(k);
+            })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+            window.ym(Number(ym), "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+        }
+        // Цели: клики по WhatsApp / Telegram / почте / телефону и отправка форм
+        const goal = (name) => {
+            try { if (window.gtag) window.gtag("event", name, { page_path: location.pathname }); } catch (e) {}
+            try { if (window.ym && /^\d+$/.test(ym)) window.ym(Number(ym), "reachGoal", name); } catch (e) {}
+        };
+        document.addEventListener("click", (e) => {
+            const a = e.target.closest && e.target.closest("a[href]");
+            if (!a) return;
+            const h = a.getAttribute("href") || "";
+            if (/wa\.me|whatsapp/i.test(h)) goal("click_whatsapp");
+            else if (/t\.me\//i.test(h)) goal("click_telegram");
+            else if (/^mailto:/i.test(h)) goal("click_email");
+            else if (/^tel:/i.test(h)) goal("click_phone");
+        }, true);
+        document.addEventListener("submit", (e) => {
+            const f = e.target;
+            if (f && f.matches && f.matches("form[data-tgs-form]")) goal(location.pathname.indexOf("partners") >= 0 ? "form_b2b" : "form_request");
+        }, true);
+    }
+    mountAnalytics();
+
     // Специальные возможности (версия для слабовидящих) — js/a11y.js, на всех страницах кроме админки
     function mountA11y() {
         if (window.__tgsA11y || /\/admin(\.html)?$/.test(location.pathname)) return;

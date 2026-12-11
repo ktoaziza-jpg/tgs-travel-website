@@ -53,7 +53,7 @@ window.TGS_COMMON_TRANSLATIONS = {
         tours_worldwide: "Worldwide tours",
 
         about_us: "About Us",
-        about_uzbekistan: "About Uzbekistan",
+        about_uzbekistan: "About Uzbekistan", nav_partners: "For Tour Operators",
 
         footer_desc: "TGS Travel is a travel expert providing 5-star group & private tours in Europe and Asia. We sell not tours but emotions.",
         footer_nav: "Navigation",
@@ -67,7 +67,7 @@ window.TGS_COMMON_TRANSLATIONS = {
         footer_hours: "Working Hours",
         footer_contacts_hours: "Contacts & Hours",
         footer_mon_fri: "Monday - Friday: 10 AM - 6 PM",
-        footer_sat: "Saturday: 10 AM - 3 PM",
+        footer_sat: "Saturday – Sunday: online only",
         footer_rights: "© 2026 TGS Travel. All rights reserved.",
 
         map_tap_explore: "Tap to explore →",
@@ -107,7 +107,7 @@ window.TGS_COMMON_TRANSLATIONS = {
         tours_worldwide: "Туры по всему миру",
 
         about_us: "О компании",
-        about_uzbekistan: "Об Узбекистане",
+        about_uzbekistan: "Об Узбекистане", nav_partners: "Для туроператоров",
 
         footer_desc: "TGS Travel — эксперт по организации 5-звёздочных групповых и индивидуальных туров по Европе и Азии. Мы продаём не туры, а эмоции.",
         footer_nav: "Навигация",
@@ -121,7 +121,7 @@ window.TGS_COMMON_TRANSLATIONS = {
         footer_hours: "Часы работы",
         footer_contacts_hours: "Контакты и часы работы",
         footer_mon_fri: "Понедельник – Пятница: 10:00 – 18:00",
-        footer_sat: "Суббота: 10:00 – 15:00",
+        footer_sat: "Суббота – Воскресенье: только онлайн",
         footer_rights: "© 2026 TGS Travel. Все права защищены.",
 
         map_tap_explore: "Нажмите, чтобы открыть →",
@@ -161,7 +161,7 @@ window.TGS_COMMON_TRANSLATIONS = {
         tours_worldwide: "Circuits dans le monde",
 
         about_us: "Qui sommes-nous",
-        about_uzbekistan: "Découvrir l'Ouzbékistan",
+        about_uzbekistan: "Découvrir l'Ouzbékistan", nav_partners: "Pour les tour-opérateurs",
 
         footer_desc: "TGS Travel est un expert du voyage proposant des circuits privés et en groupe 5 étoiles en Europe et en Asie. Nous ne vendons pas des voyages, mais des émotions.",
         footer_nav: "Navigation",
@@ -175,7 +175,7 @@ window.TGS_COMMON_TRANSLATIONS = {
         footer_hours: "Horaires d'ouverture",
         footer_contacts_hours: "Contact & Horaires",
         footer_mon_fri: "Lundi – Vendredi : 10h00 – 18h00",
-        footer_sat: "Samedi : 10h00 – 15h00",
+        footer_sat: "Samedi – Dimanche : en ligne uniquement",
         footer_rights: "© 2026 TGS Travel. Tous droits réservés.",
 
         map_tap_explore: "Cliquer pour explorer →",
@@ -215,7 +215,7 @@ window.TGS_COMMON_TRANSLATIONS = {
         tours_worldwide: "Weltweite Touren",
 
         about_us: "Über uns",
-        about_uzbekistan: "Über Usbekistan",
+        about_uzbekistan: "Über Usbekistan", nav_partners: "Für Reiseveranstalter",
 
         footer_desc: "TGS Travel ist Ihr Reiseexperte für erstklassige 5-Sterne-Gruppen- und Privatreisen in Europa und Asien. Wir verkaufen keine Reisen, sondern Emotionen.",
         footer_nav: "Navigation",
@@ -229,7 +229,7 @@ window.TGS_COMMON_TRANSLATIONS = {
         footer_hours: "Öffnungszeiten",
         footer_contacts_hours: "Kontakt & Öffnungszeiten",
         footer_mon_fri: "Montag – Freitag: 10:00 – 18:00 Uhr",
-        footer_sat: "Samstag: 10:00 – 15:00 Uhr",
+        footer_sat: "Samstag – Sonntag: nur online",
         footer_rights: "© 2026 TGS Travel. Alle Rechte vorbehalten.",
 
         map_tap_explore: "Zum Entdecken klicken →",
@@ -269,7 +269,7 @@ window.TGS_COMMON_TRANSLATIONS = {
         tours_worldwide: "Dünya Turları",
 
         about_us: "Biz Kimiz",
-        about_uzbekistan: "Özbekistan Hakkında",
+        about_uzbekistan: "Özbekistan Hakkında", nav_partners: "Tur Operatörleri İçin",
 
         footer_desc: "TGS Travel, Avrupa ve Asya'da 5 yıldızlı grup ve özel turlar sunan bir seyahat uzmanıdır. Biz tur değil, unutulmaz duygular sunuyoruz.",
         footer_nav: "Menü",
@@ -283,7 +283,7 @@ window.TGS_COMMON_TRANSLATIONS = {
         footer_hours: "Çalışma Saatleri",
         footer_contacts_hours: "İletişim ve Saatler",
         footer_mon_fri: "Pazartesi – Cuma: 10:00 – 18:00",
-        footer_sat: "Cumartesi: 10:00 – 15:00",
+        footer_sat: "Cumartesi – Pazar: yalnızca çevrimiçi",
         footer_rights: "© 2026 TGS Travel. Tüm hakları saklıdır.",
 
         map_tap_explore: "Keşfetmek için tıklayın →",
@@ -580,7 +580,7 @@ window.TGS_COMMON_TRANSLATIONS = {
     // ── База данных: кабинет клиента и туры из админки (js/tgs-core.js) ──
     if (!window.TGS && !document.querySelector('script[src^="js/tgs-core.js"]')) {
         const core = document.createElement("script");
-        core.src = "js/tgs-core.js?v=8";
+        core.src = "js/tgs-core.js?v=9";
         document.head.appendChild(core);
     }
 })();

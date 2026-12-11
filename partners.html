@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Tour Operators &amp; Travel Agencies | TGS Travel</title>
+    <meta name="description" content="TGS Travel — destination management company in Tashkent since 2013. Net rates, ready-made programs and 24/7 support in Uzbekistan, Central Asia and the Caucasus for tour operators and travel agencies worldwide.">
+    <link rel="canonical" href="https://tgstraveluz.com/partners">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TGS Travel">
+    <meta property="og:title" content="For Tour Operators &amp; Travel Agencies | TGS Travel">
+    <meta property="og:description" content="TGS Travel — destination management company in Tashkent since 2013. Net rates, ready-made programs and 24/7 support in Uzbekistan, Central Asia and the Caucasus for tour operators and travel agencies worldwide.">
+    <meta property="og:url" content="https://tgstraveluz.com/partners">
+    <meta property="og:image" content="https://tgstraveluz.com/img/blog/summit-group.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#EDE7E3',
+                        teal: {
+                            900: '#16697A',
+                            500: '#489FB5',
+                            300: '#82C0CC',
+                        },
+                        gold: '#FFA62B',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .image-zoom:hover img { transform: scale(1.05); transition: transform 0.7s ease; }
+        input, textarea { outline: none; }
+
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        .group:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Stat card hover lift */
+        .stat-card:hover { transform: translateY(-5px); transition: all 0.3s ease; }
+        .stat-card { transition: all 0.3s ease; }
+
+        /* Timeline */
+        .timeline-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            width: 1px;
+            background: rgba(22, 105, 122, 0.15);
+        }
+        @media (min-width: 768px) {
+            .timeline-line { left: 40px; }
+        }
+        .timeline-dot {
+            position: absolute;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9999px;
+            background-color: #FFA62B;
+        }
+
+        /* Decorative flying plane */
+        .flight-divider {
+            position: relative;
+            height: 4rem;
+            overflow: hidden;
+        }
+        .flight-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            border-top: 2px dashed rgba(22, 105, 122, 0.15);
+        }
+        .flying-plane {
+            position: absolute;
+            top: 50%;
+            animation: fly-across 10s ease-in-out infinite;
+        }
+        @keyframes fly-across {
+            0%   { left: -8%;  transform: translate(0, -50%) rotate(0deg); }
+            50%  { left: 50%;  transform: translate(-50%, calc(-50% - 14px)) rotate(8deg); }
+            100% { left: 108%; transform: translate(-100%, -50%) rotate(0deg); }
+        }
+
+        /* Мобильное меню */
+        #mobile-menu {
+            transition: transform 0.4s ease-in-out;
+        }
+        .mobile-menu-open {
+            transform: translateX(0) !important;
+        }
+    </style>
+</head>
+<body class="bg-cream text-teal-900 font-sans antialiased selection:bg-gold selection:text-white">
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="fixed w-full z-50 bg-cream/95 backdrop-blur-md border-b border-teal-900/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex-shrink-0 flex items-center">
+                <a href="/">
+                    <img src="tgslogo.png" alt="TGS Logo" class="h-12 md:h-20 w-auto object-contain">
+                </a>
+            </div>
+
+            <div class="hidden lg:flex items-center space-x-10 text-sm font-medium tracking-wide">
+                <a href="/" class="hover:text-gold transition" data-i18n="nav_home">Home</a>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_destinations">Destinations</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-52 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="uzbekistan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_uzbekistan">Uzbekistan</a>
+                        <a href="kazakhstan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_kazakhstan">Kazakhstan</a>
+                        <a href="kyrgyzstan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_kyrgyzstan">Kyrgyzstan</a>
+                        <a href="tajikistan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_tajikistan">Tajikistan</a>
+                        <a href="turkmenistan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_turkmenistan">Turkmenistan</a>
+                        <a href="turkey" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_turkey">Turkey</a>
+                        <a href="azerbaijan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_azerbaijan">Azerbaijan</a>
+                        <a href="georgia" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_georgia">Georgia</a>
+                        <a href="armenia" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="country_armenia">Armenia</a>
+                    </div>
+                </div>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition">
+                        <span data-i18n="nav_tours">Tours</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-56 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="uzbekistan-tours" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="tours_uzbekistan">Uzbekistan tours</a>
+                        <a href="tours?c=central-asia" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="tours_central_asia">Central Asia tours</a>
+                        <a href="tours?c=worldwide" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="tours_worldwide">Worldwide tours</a>
+                    </div>
+                </div>
+
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-gold transition text-gold font-bold">
+                        <span data-i18n="nav_about">About</span> <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 mt-4 w-52 bg-white shadow-xl border-t-2 border-gold py-2 z-50">
+                        <a href="about" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="about_us">About Us</a>
+                        <a href="uzbekistan" class="block px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition" data-i18n="about_uzbekistan">About Uzbekistan</a>
+                        <a href="partners" class="block px-4 py-2 text-sm text-gold font-bold hover:bg-cream transition" data-i18n="nav_partners">For Tour Operators</a>
+                    </div>
+                </div>
+
+                <a href="blog" class="hover:text-gold transition" data-i18n="nav_blog">Blog</a>
+
+                <a href="/#contact" class="hover:text-gold transition" data-i18n="nav_contacts">Contacts</a>
+            </div>
+
+            <!-- Правый блок (ПК) -->
+            <div class="hidden lg:flex items-center space-x-5">
+                <div class="relative lang-switcher">
+                    <button type="button" class="lang-toggle-btn flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-teal-900 hover:text-gold border border-teal-900/20 rounded transition">
+                        <i data-lucide="globe" class="w-4 h-4 text-gold"></i>
+                        <span class="current-lang-label">EN</span>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <div class="lang-dropdown-list hidden absolute right-0 mt-2 w-40 bg-white shadow-xl border-t-2 border-gold py-1.5 z-50">
+                        <button type="button" data-lang-option="en" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>English</span><span class="text-xs opacity-60">EN</span></button>
+                        <button type="button" data-lang-option="ru" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Русский</span><span class="text-xs opacity-60">RU</span></button>
+                        <button type="button" data-lang-option="fr" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Français</span><span class="text-xs opacity-60">FR</span></button>
+                        <button type="button" data-lang-option="de" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Deutsch</span><span class="text-xs opacity-60">DE</span></button>
+                        <button type="button" data-lang-option="tr" class="w-full text-left px-4 py-2 text-sm text-teal-900 hover:bg-cream hover:text-gold transition flex justify-between items-center"><span>Türkçe</span><span class="text-xs opacity-60">TR</span></button>
+                    </div>
+                </div>
+                <a href="/#contact" class="px-6 py-3 border border-teal-900 text-teal-900 hover:bg-teal-900 hover:text-cream transition duration-300 text-sm font-medium whitespace-nowrap" data-i18n="nav_quote">Get a Quote</a>
+            </div>
+
+            <!-- Язык + Бургер-меню (Мобилки) -->
+            <div class="lg:hidden flex items-center gap-3">
+                <div class="relative lang-switcher">
+                    <button type="button" class="lang-toggle-btn flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-teal-900 border border-teal-900/20 rounded">
+                        <i data-lucide="globe" class="w-3.5 h-3.5 text-gold"></i>
+                        <span class="current-lang-label">EN</span>
+                        <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                    </button>
+                    <div class="lang-dropdown-list hidden absolute right-0 mt-2 w-36 bg-white shadow-xl border-t-2 border-gold py-1.5 z-50">
+                        <button type="button" data-lang-option="en" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">English</button>
+                        <button type="button" data-lang-option="ru" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Русский</button>
+                        <button type="button" data-lang-option="fr" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Français</button>
+                        <button type="button" data-lang-option="de" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Deutsch</button>
+                        <button type="button" data-lang-option="tr" class="w-full text-left px-3.5 py-2 text-sm text-teal-900 hover:bg-cream transition">Türkçe</button>
+                    </div>
+                </div>
+                <button id="mobile-menu-btn" class="text-teal-900 focus:outline-none">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ВЫЕЗЖАЮЩЕЕ МОБИЛЬНОЕ МЕНЮ -->
+    <div id="mobile-menu" class="fixed inset-0 bg-cream z-[60] transform translate-x-full flex flex-col pt-20 px-6 pb-6 overflow-y-auto">
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-teal-900 focus:outline-none">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+
+        <a href="/" class="font-serif text-3xl font-bold text-teal-900 mb-6 border-b border-teal-900/10 pb-4" data-i18n="nav_home">Home</a>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_destinations">Destinations</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="uzbekistan" class="text-teal-900 text-lg" data-i18n="country_uzbekistan">Uzbekistan</a>
+                <a href="kazakhstan" class="text-teal-900 text-lg" data-i18n="country_kazakhstan">Kazakhstan</a>
+                <a href="kyrgyzstan" class="text-teal-900 text-lg" data-i18n="country_kyrgyzstan">Kyrgyzstan</a>
+                <a href="tajikistan" class="text-teal-900 text-lg" data-i18n="country_tajikistan">Tajikistan</a>
+                <a href="turkmenistan" class="text-teal-900 text-lg" data-i18n="country_turkmenistan">Turkmenistan</a>
+                <a href="turkey" class="text-teal-900 text-lg" data-i18n="country_turkey">Turkey</a>
+                <a href="azerbaijan" class="text-teal-900 text-lg" data-i18n="country_azerbaijan">Azerbaijan</a>
+                <a href="georgia" class="text-teal-900 text-lg" data-i18n="country_georgia">Georgia</a>
+                <a href="armenia" class="text-teal-900 text-lg" data-i18n="country_armenia">Armenia</a>
+            </div>
+        </div>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_tours">Tours</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="uzbekistan-tours" class="text-teal-900 text-lg" data-i18n="tours_uzbekistan">Uzbekistan tours</a>
+                <a href="tours?c=central-asia" class="text-teal-900 text-lg" data-i18n="tours_central_asia">Central Asia tours</a>
+                <a href="tours?c=worldwide" class="text-teal-900 text-lg" data-i18n="tours_worldwide">Worldwide tours</a>
+            </div>
+        </div>
+
+        <div class="mb-6 border-b border-teal-900/10 pb-4">
+            <span class="font-serif text-2xl font-bold text-teal-900 block mb-4" data-i18n="nav_about">About</span>
+            <div class="flex flex-col space-y-3 pl-4 border-l-2 border-gold/40">
+                <a href="about" class="text-teal-900 text-lg" data-i18n="about_us">About Us</a>
+                <a href="uzbekistan" class="text-teal-900 text-lg" data-i18n="about_uzbekistan">About Uzbekistan</a>
+                <a href="partners" class="text-gold font-bold text-lg" data-i18n="nav_partners">For Tour Operators</a>
+            </div>
+        </div>
+
+        <a href="blog" class="font-serif text-2xl font-bold text-teal-900 mb-6 border-b border-teal-900/10 pb-4" data-i18n="nav_blog">Blog</a>
+
+        <a href="/#contact" class="font-serif text-2xl font-bold text-teal-900 mb-8" id="mobile-contact-link" data-i18n="nav_contacts">Contacts</a>
+        <a href="/#contact" class="bg-teal-900 text-cream text-center py-4 rounded font-medium text-lg shadow-lg" data-i18n="nav_quote">Get a Quote</a>
+    </div>
+
+        <!-- HERO -->
+    <section class="relative pt-36 md:pt-44 pb-20 md:pb-28 overflow-hidden bg-teal-900 text-cream">
+        <div class="absolute inset-0 z-0">
+            <img src="img/blog/summit-group.jpg" alt="" class="w-full h-full object-cover opacity-25">
+            <div class="absolute inset-0 bg-gradient-to-r from-teal-900 via-teal-900/85 to-teal-900/50"></div>
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-gold uppercase mb-5" data-aos="fade-up"><i data-lucide="handshake" class="w-4 h-4"></i><span data-i18n="b2b_kicker">B2B &#183; Destination Management Company</span></div>
+                <h1 class="font-serif text-4xl md:text-6xl font-bold leading-tight mb-6" data-aos="fade-up" data-aos-delay="100" data-i18n="b2b_h1">Your Partner on the Ground in Uzbekistan &amp; Central Asia</h1>
+                <p class="text-cream/80 font-light text-base md:text-lg leading-relaxed mb-8 max-w-2xl" data-aos="fade-up" data-aos-delay="200" data-i18n="b2b_sub">We help tour operators and travel agencies worldwide sell Uzbekistan, Central Asia and the Caucasus — with net rates, ready-made programs and a local team that takes care of everything on the spot.</p>
+                <div class="flex flex-wrap gap-3" data-aos="fade-up" data-aos-delay="300">
+                    <a href="#b2b-form" class="inline-flex items-center gap-2 bg-gold text-teal-900 px-7 py-4 font-bold hover:bg-cream transition"><span data-i18n="b2b_cta">Become a Partner</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    <a href="https://wa.me/998931815191" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-cream/40 px-7 py-4 hover:border-gold hover:text-gold transition"><i data-lucide="message-circle" class="w-4 h-4"></i><span data-i18n="b2b_cta2">Message us on WhatsApp</span></a>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-14 md:mt-20 border-t border-cream/15 pt-8" data-aos="fade-up" data-aos-delay="400">
+                <div><div class="font-serif text-3xl md:text-5xl font-bold text-gold">2013</div><div class="text-cream/60 text-xs md:text-sm mt-1" data-i18n="b2b_s1l">on the market since</div></div>
+                <div><div class="font-serif text-3xl md:text-5xl font-bold text-gold">9</div><div class="text-cream/60 text-xs md:text-sm mt-1" data-i18n="b2b_s2l">countries we operate</div></div>
+                <div><div class="font-serif text-3xl md:text-5xl font-bold text-gold">6 000+</div><div class="text-cream/60 text-xs md:text-sm mt-1" data-i18n="b2b_s3l">travelers a year</div></div>
+                <div><div class="font-serif text-3xl md:text-5xl font-bold text-gold">24/7</div><div class="text-cream/60 text-xs md:text-sm mt-1" data-i18n="b2b_s4l">support for your groups</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОЧЕМУ МЫ -->
+    <section class="py-16 md:py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 md:mb-16" data-aos="fade-up">
+                <div class="text-xs font-bold tracking-widest text-gold uppercase mb-3" data-i18n="b2b_why_k">Why TGS Travel</div>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-teal-900" data-i18n="b2b_why_t">Why Partners Choose Us</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-7 md:p-8 shadow-sm hover:shadow-xl transition duration-300 border-t-4 border-transparent hover:border-gold" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-cream rounded-full p-4 inline-flex mb-5"><i data-lucide="map-pin" class="w-6 h-6 text-gold"></i></div>
+                    <h3 class="font-serif text-xl md:text-2xl font-bold text-teal-900 mb-3" data-i18n="b2b_w1_t">Local Experts Since 2013</h3>
+                    <p class="text-teal-900/70 font-light text-sm leading-relaxed" data-i18n="b2b_w1_d">Our team is based in Tashkent and knows every route, hotel and guide personally — no middlemen between you and the destination.</p>
+                </div>
+                <div class="bg-white p-7 md:p-8 shadow-sm hover:shadow-xl transition duration-300 border-t-4 border-transparent hover:border-gold" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-cream rounded-full p-4 inline-flex mb-5"><i data-lucide="badge-percent" class="w-6 h-6 text-gold"></i></div>
+                    <h3 class="font-serif text-xl md:text-2xl font-bold text-teal-900 mb-3" data-i18n="b2b_w2_t">Net Rates &amp; Fair Terms</h3>
+                    <p class="text-teal-900/70 font-light text-sm leading-relaxed" data-i18n="b2b_w2_d">Competitive net prices for groups and FIT, transparent quotes and a flexible commission model for your agency.</p>
+                </div>
+                <div class="bg-white p-7 md:p-8 shadow-sm hover:shadow-xl transition duration-300 border-t-4 border-transparent hover:border-gold" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-cream rounded-full p-4 inline-flex mb-5"><i data-lucide="briefcase" class="w-6 h-6 text-gold"></i></div>
+                    <h3 class="font-serif text-xl md:text-2xl font-bold text-teal-900 mb-3" data-i18n="b2b_w3_t">Your Brand, Our Service</h3>
+                    <p class="text-teal-900/70 font-light text-sm leading-relaxed" data-i18n="b2b_w3_d">We work white-label: your clients see your brand, while we handle the logistics behind the scenes.</p>
+                </div>
+                <div class="bg-white p-7 md:p-8 shadow-sm hover:shadow-xl transition duration-300 border-t-4 border-transparent hover:border-gold" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-cream rounded-full p-4 inline-flex mb-5"><i data-lucide="zap" class="w-6 h-6 text-gold"></i></div>
+                    <h3 class="font-serif text-xl md:text-2xl font-bold text-teal-900 mb-3" data-i18n="b2b_w4_t">Fast, Clear Quotes</h3>
+                    <p class="text-teal-900/70 font-light text-sm leading-relaxed" data-i18n="b2b_w4_d">Send a request and get a detailed program with prices, usually within one business day.</p>
+                </div>
+                <div class="bg-white p-7 md:p-8 shadow-sm hover:shadow-xl transition duration-300 border-t-4 border-transparent hover:border-gold" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-cream rounded-full p-4 inline-flex mb-5"><i data-lucide="headset" class="w-6 h-6 text-gold"></i></div>
+                    <h3 class="font-serif text-xl md:text-2xl font-bold text-teal-900 mb-3" data-i18n="b2b_w5_t">24/7 On-the-Ground Support</h3>
+                    <p class="text-teal-900/70 font-light text-sm leading-relaxed" data-i18n="b2b_w5_d">A dedicated manager and round-the-clock assistance while your travelers are in the region.</p>
+                </div>
+                <div class="bg-white p-7 md:p-8 shadow-sm hover:shadow-xl transition duration-300 border-t-4 border-transparent hover:border-gold" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-cream rounded-full p-4 inline-flex mb-5"><i data-lucide="landmark" class="w-6 h-6 text-gold"></i></div>
+                    <h3 class="font-serif text-xl md:text-2xl font-bold text-teal-900 mb-3" data-i18n="b2b_w6_t">Trusted by the State Tourism Body</h3>
+                    <p class="text-teal-900/70 font-light text-sm leading-relaxed" data-i18n="b2b_w6_d">In 2026 we co-organized the International Ecotourism Summit in Tashkent together with the Tourism Committee of Uzbekistan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- УСЛУГИ И НАПРАВЛЕНИЯ -->
+    <section class="py-16 md:py-24 px-6 bg-teal-900 text-cream">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+            <div data-aos="fade-right">
+                <div class="text-xs font-bold tracking-widest text-gold uppercase mb-3" data-i18n="b2b_sv_k">What We Offer</div>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold mb-8" data-i18n="b2b_sv_t">Everything Your Clients Need</h2>
+                <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-4 text-cream/85 text-sm md:text-base">
+                    <li class="flex items-start gap-3"><i data-lucide="users" class="w-5 h-5 text-gold flex-shrink-0 mt-0.5"></i><span data-i18n="b2b_sv1">Group and individual (FIT) tours</span></li>
+                    <li class="flex items-start gap-3"><i data-lucide="presentation" class="w-5 h-5 text-gold flex-shrink-0 mt-0.5"></i><span data-i18n="b2b_sv2">MICE, incentives and corporate events</span></li>
+                    <li class="flex items-start gap-3"><i data-lucide="hotel" class="w-5 h-5 text-gold flex-shrink-0 mt-0.5"></i><span data-i18n="b2b_sv3">Hotels at contracted rates</span></li>
+                    <li class="flex items-start gap-3"><i data-lucide="train-front" class="w-5 h-5 text-gold flex-shrink-0 mt-0.5"></i><span data-i18n="b2b_sv4">Private transport and high-speed train tickets</span></li>
+                    <li class="flex items-start gap-3"><i data-lucide="plane" class="w-5 h-5 text-gold flex-shrink-0 mt-0.5"></i><span data-i18n="b2b_sv5">Domestic flights and airport transfers</span></li>
+                    <li class="flex items-start gap-3"><i data-lucide="stamp" class="w-5 h-5 text-gold flex-shrink-0 mt-0.5"></i><span data-i18n="b2b_sv6">Visa support and invitation letters</span></li>
+                    <li class="flex items-start gap-3"><i data-lucide="route" class="w-5 h-5 text-gold flex-shrink-0 mt-0.5"></i><span data-i18n="b2b_sv7">Multi-country routes: Central Asia, the Caucasus and Turkey</span></li>
+                    <li class="flex items-start gap-3"><i data-lucide="user-check" class="w-5 h-5 text-gold flex-shrink-0 mt-0.5"></i><span data-i18n="b2b_sv8">Professional local guides</span></li>
+                    <li class="flex items-start gap-3"><i data-lucide="compass" class="w-5 h-5 text-gold flex-shrink-0 mt-0.5"></i><span data-i18n="b2b_sv9">Familiarization trips for your team</span></li>
+                </ul>
+            </div>
+            <div data-aos="fade-left">
+                <figure class="mb-8">
+                    <img src="img/blog/summit-b2b.jpg" alt="" class="w-full aspect-[16/10] object-cover rounded shadow-2xl" loading="lazy">
+                </figure>
+                <h3 class="font-serif text-xl font-bold text-gold mb-4" data-i18n="b2b_dest_t">Destinations we operate</h3>
+                <div class="flex flex-wrap gap-2">
+                        <a href="uzbekistan" class="px-4 py-2 rounded-full border border-cream/25 text-sm hover:border-gold hover:text-gold transition" data-i18n="country_uzbekistan">Uzbekistan</a>
+                        <a href="kazakhstan" class="px-4 py-2 rounded-full border border-cream/25 text-sm hover:border-gold hover:text-gold transition" data-i18n="country_kazakhstan">Kazakhstan</a>
+                        <a href="kyrgyzstan" class="px-4 py-2 rounded-full border border-cream/25 text-sm hover:border-gold hover:text-gold transition" data-i18n="country_kyrgyzstan">Kyrgyzstan</a>
+                        <a href="tajikistan" class="px-4 py-2 rounded-full border border-cream/25 text-sm hover:border-gold hover:text-gold transition" data-i18n="country_tajikistan">Tajikistan</a>
+                        <a href="turkmenistan" class="px-4 py-2 rounded-full border border-cream/25 text-sm hover:border-gold hover:text-gold transition" data-i18n="country_turkmenistan">Turkmenistan</a>
+                        <a href="azerbaijan" class="px-4 py-2 rounded-full border border-cream/25 text-sm hover:border-gold hover:text-gold transition" data-i18n="country_azerbaijan">Azerbaijan</a>
+                        <a href="georgia" class="px-4 py-2 rounded-full border border-cream/25 text-sm hover:border-gold hover:text-gold transition" data-i18n="country_georgia">Georgia</a>
+                        <a href="armenia" class="px-4 py-2 rounded-full border border-cream/25 text-sm hover:border-gold hover:text-gold transition" data-i18n="country_armenia">Armenia</a>
+                        <a href="turkey" class="px-4 py-2 rounded-full border border-cream/25 text-sm hover:border-gold hover:text-gold transition" data-i18n="country_turkey">Turkey</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАК МЫ РАБОТАЕМ -->
+    <section class="py-16 md:py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 md:mb-16" data-aos="fade-up">
+                <div class="text-xs font-bold tracking-widest text-gold uppercase mb-3" data-i18n="b2b_st_k">How It Works</div>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-teal-900" data-i18n="b2b_st_t">Start Working With Us in 4 Steps</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="relative bg-white p-7 shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                    <div class="font-serif text-5xl font-bold text-gold/30 mb-3">01</div>
+                    <h3 class="font-serif text-xl font-bold text-teal-900 mb-2" data-i18n="b2b_st1_t">Send a Request</h3>
+                    <p class="text-teal-900/70 font-light text-sm leading-relaxed" data-i18n="b2b_st1_d">Tell us about your group: dates, number of travelers, budget and interests.</p>
+                </div>
+                <div class="relative bg-white p-7 shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                    <div class="font-serif text-5xl font-bold text-gold/30 mb-3">02</div>
+                    <h3 class="font-serif text-xl font-bold text-teal-900 mb-2" data-i18n="b2b_st2_t">Get a Program &amp; Net Price</h3>
+                    <p class="text-teal-900/70 font-light text-sm leading-relaxed" data-i18n="b2b_st2_d">We prepare a detailed itinerary with net rates that you can adjust and resell.</p>
+                </div>
+                <div class="relative bg-white p-7 shadow-sm" data-aos="fade-up" data-aos-delay="300">
+                    <div class="font-serif text-5xl font-bold text-gold/30 mb-3">03</div>
+                    <h3 class="font-serif text-xl font-bold text-teal-900 mb-2" data-i18n="b2b_st3_t">Sell Under Your Brand</h3>
+                    <p class="text-teal-900/70 font-light text-sm leading-relaxed" data-i18n="b2b_st3_d">Offer the tour to your clients — we can provide descriptions and photos.</p>
+                </div>
+                <div class="relative bg-white p-7 shadow-sm" data-aos="fade-up" data-aos-delay="400">
+                    <div class="font-serif text-5xl font-bold text-gold/30 mb-3">04</div>
+                    <h3 class="font-serif text-xl font-bold text-teal-900 mb-2" data-i18n="b2b_st4_t">We Take Care of the Rest</h3>
+                    <p class="text-teal-900/70 font-light text-sm leading-relaxed" data-i18n="b2b_st4_d">Airport meeting, hotels, guides, transport and 24/7 support throughout the trip.</p>
+                </div>
+            </div>
+            <a href="about#press" class="mt-12 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border-l-4 border-gold p-6 md:p-8 shadow-sm hover:shadow-xl transition group" data-aos="fade-up">
+                <div class="flex items-start gap-4">
+                    <i data-lucide="newspaper" class="w-8 h-8 text-gold flex-shrink-0"></i>
+                    <div>
+                        <div class="font-serif text-xl md:text-2xl font-bold text-teal-900 mb-1" data-i18n="b2b_tr_t">Covered by national media</div>
+                        <p class="text-teal-900/70 text-sm" data-i18n="b2b_tr_d">UzA, UzDaily, Kazinform, Caspian Post and the Tourism Committee of Uzbekistan wrote about the summit we co-organized.</p>
+                    </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-sm font-bold text-gold whitespace-nowrap"><span data-i18n="b2b_tr_link">See publications</span><i data-lucide="arrow-right" class="w-4 h-4 transition group-hover:translate-x-1"></i></span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ЗАЯВКА -->
+    <section id="b2b-form" class="py-16 md:py-24 px-6 bg-white border-t border-teal-900/10 scroll-mt-24">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
+            <div class="lg:col-span-2" data-aos="fade-right">
+                <div class="text-xs font-bold tracking-widest text-gold uppercase mb-3" data-i18n="b2b_f_k">Partnership Request</div>
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-teal-900 mb-6" data-i18n="b2b_f_t">Let&#39;s Work Together</h2>
+                <p class="text-teal-900/70 font-light mb-8 leading-relaxed" data-i18n="b2b_f_d">Fill in the form and our partnership manager will contact you within one business day. Or write to us directly on WhatsApp, Telegram or email.</p>
+                <div class="bg-cream p-6 space-y-3 text-sm">
+                    <div class="font-bold text-teal-900" data-i18n="b2b_contacts">Direct contacts</div>
+                    <a href="https://wa.me/998931815191" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-gold transition"><i data-lucide="message-circle" class="w-4 h-4 text-gold"></i>WhatsApp: +998 93 181 51 91</a>
+                    <a href="https://t.me/+998931849144" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-gold transition"><i data-lucide="send" class="w-4 h-4 text-gold"></i>Telegram: +998 93 184 91 44</a>
+                    <a href="mailto:info@tgstraveluz.com" class="flex items-center gap-2 hover:text-gold transition"><i data-lucide="mail" class="w-4 h-4 text-gold"></i>info@tgstraveluz.com</a>
+                    <div class="flex items-center gap-2 text-teal-900/70"><i data-lucide="clock" class="w-4 h-4 text-gold"></i><span data-i18n="b2b_hours">Mon–Fri 10:00–18:00 (Tashkent, GMT+5) &#183; weekends online</span></div>
+                </div>
+            </div>
+            <div class="lg:col-span-3" data-aos="fade-left">
+                <form data-tgs-form="true" class="space-y-6 md:space-y-7">
+                    <input type="hidden" name="Request type" value="B2B partnership">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="text" name="Company" required placeholder="Company name" data-i18n-placeholder="b2b_f_company" class="w-full bg-transparent border-b border-teal-900/30 py-3 text-teal-900 placeholder-teal-900/40 focus:border-gold transition">
+                        <input type="text" name="Country" required placeholder="Country" data-i18n-placeholder="b2b_f_country" class="w-full bg-transparent border-b border-teal-900/30 py-3 text-teal-900 placeholder-teal-900/40 focus:border-gold transition">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="text" name="Name" required placeholder="Contact person" data-i18n-placeholder="b2b_f_name" class="w-full bg-transparent border-b border-teal-900/30 py-3 text-teal-900 placeholder-teal-900/40 focus:border-gold transition">
+                        <input type="email" name="Email" required placeholder="Email" data-i18n-placeholder="b2b_f_email" class="w-full bg-transparent border-b border-teal-900/30 py-3 text-teal-900 placeholder-teal-900/40 focus:border-gold transition">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="tel" name="Phone" placeholder="Phone / WhatsApp" data-i18n-placeholder="b2b_f_phone" class="w-full bg-transparent border-b border-teal-900/30 py-3 text-teal-900 placeholder-teal-900/40 focus:border-gold transition">
+                        <select name="Business type" aria-label="Type of business" class="w-full bg-transparent border-b border-teal-900/30 py-3 text-teal-900 placeholder-teal-900/40 focus:border-gold transition cursor-pointer">
+                            <option value="Tour operator" data-i18n="b2b_f_t1">Tour operator</option>
+                            <option value="Travel agency" data-i18n="b2b_f_t2">Travel agency</option>
+                            <option value="MICE / event agency" data-i18n="b2b_f_t3">MICE / event agency</option>
+                            <option value="Other" data-i18n="b2b_f_t4">Other</option>
+                        </select>
+                    </div>
+                    <textarea name="Message" required rows="3" placeholder="Which destinations, dates and group sizes are you interested in?" data-i18n-placeholder="b2b_f_msg" class="w-full bg-transparent border-b border-teal-900/30 py-3 text-teal-900 placeholder-teal-900/40 focus:border-gold transition resize-none"></textarea>
+                    <button type="submit" class="bg-teal-900 text-cream px-10 py-4 font-medium tracking-wide hover:bg-gold transition duration-300 w-full sm:w-auto" data-i18n="b2b_f_submit">Send Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <!-- FOOTER -->
+    <footer class="bg-teal-900 text-cream pt-16 md:pt-20 pb-8 md:pb-10 px-6 border-t border-cream/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-12 border-b border-cream/10 pb-10 md:pb-12">
+            <div class="md:col-span-1">
+                <div class="font-serif text-2xl md:text-3xl font-bold tracking-tight mb-4 md:mb-6 text-gold">TGS</div>
+                <p class="text-cream/60 font-light text-sm mb-6" data-i18n="footer_desc">TGS Travel is a travel expert providing 5-star group & private tours in Europe and Asia. We sell not tours but emotions.</p>
+                <div class="flex items-center space-x-4 text-cream/60">
+                    <a href="https://instagram.com/tgs.travel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="https://t.me/tgs_travel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="send" class="w-5 h-5"></i></a>
+                    <a href="https://facebook.com/tgstravel" target="_blank" class="hover:text-gold transition transform hover:scale-110"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-4 md:mb-6 text-cream" data-i18n="footer_nav">Navigation</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light">
+                    <li><a href="/" class="hover:text-gold transition" data-i18n="nav_home">Home</a></li>
+                    <li><a href="uzbekistan-tours" class="hover:text-gold transition" data-i18n="footer_uzbekistan_tours">Uzbekistan Tours</a></li>
+                    <li><a href="about" class="hover:text-gold transition" data-i18n="about_us">About Us</a></li>
+                    <li><a href="partners" class="hover:text-gold transition" data-i18n="nav_partners">For Tour Operators</a></li>
+                    <li><a href="blog" class="hover:text-gold transition" data-i18n="nav_blog">Blog</a></li>
+                    <li><a href="/#contact" class="hover:text-gold transition" data-i18n="nav_contacts">Contacts</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-4 md:mb-6 text-cream" data-i18n="footer_popular">Popular Tours</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light">
+                    <li><a href="tour?t=orient-journey" class="hover:text-gold transition" data-i18n="footer_tour_orient">Orient Journey</a></li>
+                    <li><a href="tour?t=echoes-silk-road" class="hover:text-gold transition" data-i18n="footer_tour_silk">Echoes of the Silk Road</a></li>
+                    <li><a href="tour?t=3stan" class="hover:text-gold transition" data-i18n="footer_tour_3stan">3Stan Tour</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif text-lg mb-4 md:mb-6 text-cream" data-i18n="footer_hours">Working Hours</h4>
+                <ul class="space-y-3 text-sm text-cream/60 font-light mb-6">
+                    <li data-i18n="footer_mon_fri">Monday - Friday: 10 AM - 6 PM</li>
+                    <li data-i18n="footer_sat">Saturday – Sunday: online only</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto text-center text-cream/40 text-xs mt-8" data-i18n="footer_rights">
+            © 2026 TGS Travel. All rights reserved.
+        </div>
+    </footer>
+    <!-- ПЕРЕВОДЫ СТРАНИЦЫ «ДЛЯ ТУРОПЕРАТОРОВ» (5 ЯЗЫКОВ) -->
+    <script>
+        window.PAGE_TRANSLATIONS = {
+            en: {
+                page_title: "For Tour Operators & Travel Agencies | TGS Travel",
+                b2b_kicker: "B2B · Destination Management Company",
+                b2b_h1: "Your Partner on the Ground in Uzbekistan & Central Asia",
+                b2b_sub: "We help tour operators and travel agencies worldwide sell Uzbekistan, Central Asia and the Caucasus — with net rates, ready-made programs and a local team that takes care of everything on the spot.",
+                b2b_cta: "Become a Partner",
+                b2b_cta2: "Message us on WhatsApp",
+                b2b_s1l: "on the market since",
+                b2b_s2l: "countries we operate",
+                b2b_s3l: "travelers a year",
+                b2b_s4l: "support for your groups",
+                b2b_why_k: "Why TGS Travel",
+                b2b_why_t: "Why Partners Choose Us",
+                b2b_w1_t: "Local Experts Since 2013",
+                b2b_w1_d: "Our team is based in Tashkent and knows every route, hotel and guide personally — no middlemen between you and the destination.",
+                b2b_w2_t: "Net Rates & Fair Terms",
+                b2b_w2_d: "Competitive net prices for groups and FIT, transparent quotes and a flexible commission model for your agency.",
+                b2b_w3_t: "Your Brand, Our Service",
+                b2b_w3_d: "We work white-label: your clients see your brand, while we handle the logistics behind the scenes.",
+                b2b_w4_t: "Fast, Clear Quotes",
+                b2b_w4_d: "Send a request and get a detailed program with prices, usually within one business day.",
+                b2b_w5_t: "24/7 On-the-Ground Support",
+                b2b_w5_d: "A dedicated manager and round-the-clock assistance while your travelers are in the region.",
+                b2b_w6_t: "Trusted by the State Tourism Body",
+                b2b_w6_d: "In 2026 we co-organized the International Ecotourism Summit in Tashkent together with the Tourism Committee of Uzbekistan.",
+                b2b_sv_k: "What We Offer",
+                b2b_sv_t: "Everything Your Clients Need",
+                b2b_sv1: "Group and individual (FIT) tours",
+                b2b_sv2: "MICE, incentives and corporate events",
+                b2b_sv3: "Hotels at contracted rates",
+                b2b_sv4: "Private transport and high-speed train tickets",
+                b2b_sv5: "Domestic flights and airport transfers",
+                b2b_sv6: "Visa support and invitation letters",
+                b2b_sv7: "Multi-country routes: Central Asia, the Caucasus and Turkey",
+                b2b_sv8: "Professional local guides",
+                b2b_sv9: "Familiarization trips for your team",
+                b2b_dest_t: "Destinations we operate",
+                b2b_st_k: "How It Works",
+                b2b_st_t: "Start Working With Us in 4 Steps",
+                b2b_st1_t: "Send a Request",
+                b2b_st1_d: "Tell us about your group: dates, number of travelers, budget and interests.",
+                b2b_st2_t: "Get a Program & Net Price",
+                b2b_st2_d: "We prepare a detailed itinerary with net rates that you can adjust and resell.",
+                b2b_st3_t: "Sell Under Your Brand",
+                b2b_st3_d: "Offer the tour to your clients — we can provide descriptions and photos.",
+                b2b_st4_t: "We Take Care of the Rest",
+                b2b_st4_d: "Airport meeting, hotels, guides, transport and 24/7 support throughout the trip.",
+                b2b_tr_t: "Covered by national media",
+                b2b_tr_d: "UzA, UzDaily, Kazinform, Caspian Post and the Tourism Committee of Uzbekistan wrote about the summit we co-organized.",
+                b2b_tr_link: "See publications",
+                b2b_f_k: "Partnership Request",
+                b2b_f_t: "Let's Work Together",
+                b2b_f_d: "Fill in the form and our partnership manager will contact you within one business day. Or write to us directly on WhatsApp, Telegram or email.",
+                b2b_f_company: "Company name",
+                b2b_f_country: "Country",
+                b2b_f_name: "Contact person",
+                b2b_f_email: "Email",
+                b2b_f_phone: "Phone / WhatsApp",
+                b2b_f_type: "Type of business",
+                b2b_f_t1: "Tour operator",
+                b2b_f_t2: "Travel agency",
+                b2b_f_t3: "MICE / event agency",
+                b2b_f_t4: "Other",
+                b2b_f_msg: "Which destinations, dates and group sizes are you interested in?",
+                b2b_f_submit: "Send Request",
+                b2b_contacts: "Direct contacts",
+                b2b_hours: "Mon–Fri 10:00–18:00 (Tashkent, GMT+5) · weekends online"
+            },
+            ru: {
+                page_title: "Для туроператоров и турагентств | TGS Travel",
+                b2b_kicker: "B2B · Принимающая компания (DMC)",
+                b2b_h1: "Ваш надёжный партнёр в Узбекистане и Центральной Азии",
+                b2b_sub: "Помогаем туроператорам и турагентствам из разных стран продавать Узбекистан, Центральную Азию и Кавказ: нетто-цены, готовые программы и местная команда, которая берёт на себя всё на месте.",
+                b2b_cta: "Стать партнёром",
+                b2b_cta2: "Написать в WhatsApp",
+                b2b_s1l: "на рынке с",
+                b2b_s2l: "стран в работе",
+                b2b_s3l: "путешественников в год",
+                b2b_s4l: "поддержка ваших групп",
+                b2b_why_k: "Почему TGS Travel",
+                b2b_why_t: "Почему партнёры выбирают нас",
+                b2b_w1_t: "Местные эксперты с 2013 года",
+                b2b_w1_d: "Наша команда работает в Ташкенте и лично знает каждый маршрут, отель и гида — без посредников между вами и направлением.",
+                b2b_w2_t: "Нетто-цены и честные условия",
+                b2b_w2_d: "Конкурентные нетто-цены для групп и индивидуальных туристов, прозрачные расчёты и гибкая комиссия для вашего агентства.",
+                b2b_w3_t: "Ваш бренд — наш сервис",
+                b2b_w3_d: "Работаем под вашим брендом: клиенты видят ваше агентство, а всю логистику мы берём на себя.",
+                b2b_w4_t: "Быстрые и понятные расчёты",
+                b2b_w4_d: "Пришлите запрос — подробную программу с ценами обычно готовим в течение одного рабочего дня.",
+                b2b_w5_t: "Поддержка на месте 24/7",
+                b2b_w5_d: "Персональный менеджер и круглосуточная помощь, пока ваши туристы находятся в регионе.",
+                b2b_w6_t: "Нам доверяет государственный орган по туризму",
+                b2b_w6_d: "В 2026 году мы вместе с Комитетом по туризму Узбекистана провели в Ташкенте Международный саммит по экотуризму.",
+                b2b_sv_k: "Что мы предлагаем",
+                b2b_sv_t: "Всё, что нужно вашим клиентам",
+                b2b_sv1: "Групповые и индивидуальные туры",
+                b2b_sv2: "MICE, инсентив-туры и корпоративные мероприятия",
+                b2b_sv3: "Отели по контрактным ценам",
+                b2b_sv4: "Транспорт и билеты на скоростные поезда",
+                b2b_sv5: "Внутренние перелёты и трансферы",
+                b2b_sv6: "Визовая поддержка и приглашения",
+                b2b_sv7: "Маршруты по нескольким странам: Центральная Азия, Кавказ и Турция",
+                b2b_sv8: "Профессиональные местные гиды",
+                b2b_sv9: "Ознакомительные туры для вашей команды",
+                b2b_dest_t: "Направления, с которыми работаем",
+                b2b_st_k: "Как мы работаем",
+                b2b_st_t: "Начните работать с нами за 4 шага",
+                b2b_st1_t: "Отправьте запрос",
+                b2b_st1_d: "Расскажите о группе: даты, количество туристов, бюджет и пожелания.",
+                b2b_st2_t: "Получите программу и нетто-цену",
+                b2b_st2_d: "Готовим подробную программу с нетто-ценами, которую вы можете изменить и перепродать.",
+                b2b_st3_t: "Продавайте под своим брендом",
+                b2b_st3_d: "Предлагайте тур своим клиентам — мы поделимся описаниями и фотографиями.",
+                b2b_st4_t: "Остальное мы берём на себя",
+                b2b_st4_d: "Встреча в аэропорту, отели, гиды, транспорт и поддержка 24/7 на протяжении всей поездки.",
+                b2b_tr_t: "О нас писали национальные СМИ",
+                b2b_tr_d: "UzA, UzDaily, Kazinform, Caspian Post и Комитет по туризму Узбекистана писали о саммите, соорганизатором которого мы выступили.",
+                b2b_tr_link: "Смотреть публикации",
+                b2b_f_k: "Заявка на сотрудничество",
+                b2b_f_t: "Давайте работать вместе",
+                b2b_f_d: "Заполните форму — менеджер по работе с партнёрами свяжется с вами в течение одного рабочего дня. Или напишите нам напрямую в WhatsApp, Telegram или на почту.",
+                b2b_f_company: "Название компании",
+                b2b_f_country: "Страна",
+                b2b_f_name: "Контактное лицо",
+                b2b_f_email: "Email",
+                b2b_f_phone: "Телефон / WhatsApp",
+                b2b_f_type: "Тип компании",
+                b2b_f_t1: "Туроператор",
+                b2b_f_t2: "Турагентство",
+                b2b_f_t3: "MICE / ивент-агентство",
+                b2b_f_t4: "Другое",
+                b2b_f_msg: "Какие направления, даты и размеры групп вас интересуют?",
+                b2b_f_submit: "Отправить заявку",
+                b2b_contacts: "Прямые контакты",
+                b2b_hours: "Пн–Пт 10:00–18:00 (Ташкент, GMT+5) · в выходные онлайн"
+            },
+            fr: {
+                page_title: "Pour les tour-opérateurs et agences | TGS Travel",
+                b2b_kicker: "B2B · Réceptif local (DMC)",
+                b2b_h1: "Votre partenaire sur place en Ouzbékistan et en Asie centrale",
+                b2b_sub: "Nous aidons les tour-opérateurs et agences du monde entier à vendre l'Ouzbékistan, l'Asie centrale et le Caucase : tarifs nets, programmes prêts à l'emploi et une équipe locale qui s'occupe de tout sur place.",
+                b2b_cta: "Devenir partenaire",
+                b2b_cta2: "Écrire sur WhatsApp",
+                b2b_s1l: "sur le marché depuis",
+                b2b_s2l: "pays couverts",
+                b2b_s3l: "voyageurs par an",
+                b2b_s4l: "assistance pour vos groupes",
+                b2b_why_k: "Pourquoi TGS Travel",
+                b2b_why_t: "Pourquoi nos partenaires nous choisissent",
+                b2b_w1_t: "Experts locaux depuis 2013",
+                b2b_w1_d: "Notre équipe est basée à Tachkent et connaît personnellement chaque itinéraire, hôtel et guide — sans intermédiaire entre vous et la destination.",
+                b2b_w2_t: "Tarifs nets et conditions équitables",
+                b2b_w2_d: "Des prix nets compétitifs pour les groupes et individuels, des devis transparents et une commission flexible pour votre agence.",
+                b2b_w3_t: "Votre marque, notre service",
+                b2b_w3_d: "Nous travaillons en marque blanche : vos clients voient votre marque, nous gérons la logistique en coulisses.",
+                b2b_w4_t: "Devis rapides et clairs",
+                b2b_w4_d: "Envoyez une demande et recevez un programme détaillé avec les prix, généralement sous un jour ouvré.",
+                b2b_w5_t: "Assistance sur place 24h/24",
+                b2b_w5_d: "Un responsable dédié et une assistance permanente pendant tout le séjour de vos voyageurs.",
+                b2b_w6_t: "Partenaire de l'organisme public du tourisme",
+                b2b_w6_d: "En 2026, nous avons co-organisé à Tachkent le Sommet international sur l'écotourisme avec le Comité du tourisme d'Ouzbékistan.",
+                b2b_sv_k: "Nos services",
+                b2b_sv_t: "Tout ce dont vos clients ont besoin",
+                b2b_sv1: "Circuits de groupe et individuels",
+                b2b_sv2: "MICE, voyages incentive et événements d'entreprise",
+                b2b_sv3: "Hôtels à tarifs contractuels",
+                b2b_sv4: "Transport privé et billets de train à grande vitesse",
+                b2b_sv5: "Vols intérieurs et transferts aéroport",
+                b2b_sv6: "Assistance visa et lettres d'invitation",
+                b2b_sv7: "Circuits multi-pays : Asie centrale, Caucase et Turquie",
+                b2b_sv8: "Guides locaux professionnels",
+                b2b_sv9: "Voyages de familiarisation pour votre équipe",
+                b2b_dest_t: "Destinations couvertes",
+                b2b_st_k: "Comment ça marche",
+                b2b_st_t: "Travaillez avec nous en 4 étapes",
+                b2b_st1_t: "Envoyez une demande",
+                b2b_st1_d: "Parlez-nous de votre groupe : dates, nombre de voyageurs, budget et centres d'intérêt.",
+                b2b_st2_t: "Recevez un programme et un prix net",
+                b2b_st2_d: "Nous préparons un itinéraire détaillé avec des tarifs nets que vous pouvez adapter et revendre.",
+                b2b_st3_t: "Vendez sous votre marque",
+                b2b_st3_d: "Proposez le circuit à vos clients — nous pouvons fournir descriptifs et photos.",
+                b2b_st4_t: "Nous nous occupons du reste",
+                b2b_st4_d: "Accueil à l'aéroport, hôtels, guides, transport et assistance 24h/24 pendant tout le voyage.",
+                b2b_tr_t: "Relayé par les médias nationaux",
+                b2b_tr_d: "UzA, UzDaily, Kazinform, Caspian Post et le Comité du tourisme d'Ouzbékistan ont parlé du sommet que nous avons co-organisé.",
+                b2b_tr_link: "Voir les publications",
+                b2b_f_k: "Demande de partenariat",
+                b2b_f_t: "Travaillons ensemble",
+                b2b_f_d: "Remplissez le formulaire : notre responsable partenariats vous contactera sous un jour ouvré. Vous pouvez aussi nous écrire sur WhatsApp, Telegram ou par e-mail.",
+                b2b_f_company: "Nom de l'entreprise",
+                b2b_f_country: "Pays",
+                b2b_f_name: "Personne de contact",
+                b2b_f_email: "E-mail",
+                b2b_f_phone: "Téléphone / WhatsApp",
+                b2b_f_type: "Type d'activité",
+                b2b_f_t1: "Tour-opérateur",
+                b2b_f_t2: "Agence de voyages",
+                b2b_f_t3: "Agence MICE / événementiel",
+                b2b_f_t4: "Autre",
+                b2b_f_msg: "Quelles destinations, dates et tailles de groupe vous intéressent ?",
+                b2b_f_submit: "Envoyer la demande",
+                b2b_contacts: "Contacts directs",
+                b2b_hours: "Lun–Ven 10h00–18h00 (Tachkent, GMT+5) · le week-end en ligne"
+            },
+            de: {
+                page_title: "Für Reiseveranstalter & Reisebüros | TGS Travel",
+                b2b_kicker: "B2B · Incoming-Agentur (DMC)",
+                b2b_h1: "Ihr Partner vor Ort in Usbekistan und Zentralasien",
+                b2b_sub: "Wir unterstützen Reiseveranstalter und Reisebüros weltweit beim Verkauf von Usbekistan, Zentralasien und dem Kaukasus — mit Nettopreisen, fertigen Programmen und einem lokalen Team, das sich vor Ort um alles kümmert.",
+                b2b_cta: "Partner werden",
+                b2b_cta2: "Per WhatsApp schreiben",
+                b2b_s1l: "am Markt seit",
+                b2b_s2l: "Länder im Programm",
+                b2b_s3l: "Reisende pro Jahr",
+                b2b_s4l: "Betreuung Ihrer Gruppen",
+                b2b_why_k: "Warum TGS Travel",
+                b2b_why_t: "Warum Partner uns wählen",
+                b2b_w1_t: "Lokale Experten seit 2013",
+                b2b_w1_d: "Unser Team sitzt in Taschkent und kennt jede Route, jedes Hotel und jeden Reiseleiter persönlich — ohne Zwischenhändler zwischen Ihnen und dem Reiseziel.",
+                b2b_w2_t: "Nettopreise und faire Konditionen",
+                b2b_w2_d: "Wettbewerbsfähige Nettopreise für Gruppen und Individualreisende, transparente Angebote und ein flexibles Provisionsmodell für Ihr Büro.",
+                b2b_w3_t: "Ihre Marke, unser Service",
+                b2b_w3_d: "Wir arbeiten als White-Label-Partner: Ihre Kunden sehen Ihre Marke, wir erledigen die Logistik im Hintergrund.",
+                b2b_w4_t: "Schnelle, klare Angebote",
+                b2b_w4_d: "Senden Sie eine Anfrage und erhalten Sie in der Regel innerhalb eines Werktags ein detailliertes Programm mit Preisen.",
+                b2b_w5_t: "24/7-Betreuung vor Ort",
+                b2b_w5_d: "Ein fester Ansprechpartner und Hilfe rund um die Uhr, solange Ihre Gäste in der Region sind.",
+                b2b_w6_t: "Partner der staatlichen Tourismusbehörde",
+                b2b_w6_d: "2026 haben wir gemeinsam mit dem Tourismuskomitee Usbekistans den Internationalen Ökotourismus-Gipfel in Taschkent ausgerichtet.",
+                b2b_sv_k: "Unsere Leistungen",
+                b2b_sv_t: "Alles, was Ihre Kunden brauchen",
+                b2b_sv1: "Gruppen- und Individualreisen",
+                b2b_sv2: "MICE, Incentive-Reisen und Firmenevents",
+                b2b_sv3: "Hotels zu Vertragspreisen",
+                b2b_sv4: "Private Transfers und Tickets für Schnellzüge",
+                b2b_sv5: "Inlandsflüge und Flughafentransfers",
+                b2b_sv6: "Visa-Unterstützung und Einladungsschreiben",
+                b2b_sv7: "Länderkombinationen: Zentralasien, Kaukasus und Türkei",
+                b2b_sv8: "Professionelle lokale Reiseleiter",
+                b2b_sv9: "Informationsreisen für Ihr Team",
+                b2b_dest_t: "Unsere Reiseziele",
+                b2b_st_k: "So funktioniert es",
+                b2b_st_t: "In 4 Schritten zur Zusammenarbeit",
+                b2b_st1_t: "Anfrage senden",
+                b2b_st1_d: "Erzählen Sie uns von Ihrer Gruppe: Termine, Teilnehmerzahl, Budget und Interessen.",
+                b2b_st2_t: "Programm und Nettopreis erhalten",
+                b2b_st2_d: "Wir erstellen einen detaillierten Reiseverlauf mit Nettopreisen, den Sie anpassen und weiterverkaufen können.",
+                b2b_st3_t: "Unter Ihrer Marke verkaufen",
+                b2b_st3_d: "Bieten Sie die Reise Ihren Kunden an — Beschreibungen und Fotos stellen wir gern bereit.",
+                b2b_st4_t: "Den Rest übernehmen wir",
+                b2b_st4_d: "Empfang am Flughafen, Hotels, Reiseleiter, Transport und 24/7-Betreuung während der gesamten Reise.",
+                b2b_tr_t: "Berichterstattung in nationalen Medien",
+                b2b_tr_d: "UzA, UzDaily, Kazinform, Caspian Post und das Tourismuskomitee Usbekistans berichteten über den von uns mitveranstalteten Gipfel.",
+                b2b_tr_link: "Zu den Artikeln",
+                b2b_f_k: "Partnerschaftsanfrage",
+                b2b_f_t: "Lassen Sie uns zusammenarbeiten",
+                b2b_f_d: "Füllen Sie das Formular aus — unser Partnermanager meldet sich innerhalb eines Werktags. Oder schreiben Sie uns direkt per WhatsApp, Telegram oder E-Mail.",
+                b2b_f_company: "Firmenname",
+                b2b_f_country: "Land",
+                b2b_f_name: "Ansprechpartner",
+                b2b_f_email: "E-Mail",
+                b2b_f_phone: "Telefon / WhatsApp",
+                b2b_f_type: "Art des Unternehmens",
+                b2b_f_t1: "Reiseveranstalter",
+                b2b_f_t2: "Reisebüro",
+                b2b_f_t3: "MICE- / Eventagentur",
+                b2b_f_t4: "Sonstiges",
+                b2b_f_msg: "Welche Reiseziele, Termine und Gruppengrößen interessieren Sie?",
+                b2b_f_submit: "Anfrage senden",
+                b2b_contacts: "Direkter Kontakt",
+                b2b_hours: "Mo–Fr 10:00–18:00 (Taschkent, GMT+5) · am Wochenende online"
+            },
+            tr: {
+                page_title: "Tur Operatörleri ve Acenteler İçin | TGS Travel",
+                b2b_kicker: "B2B · Karşılayıcı acente (DMC)",
+                b2b_h1: "Özbekistan ve Orta Asya'da sahadaki ortağınız",
+                b2b_sub: "Dünyanın dört bir yanındaki tur operatörlerinin ve acentelerin Özbekistan, Orta Asya ve Kafkasya'yı satmasına yardımcı oluyoruz: net fiyatlar, hazır programlar ve sahada her şeyle ilgilenen yerel bir ekip.",
+                b2b_cta: "Ortağımız olun",
+                b2b_cta2: "WhatsApp'tan yazın",
+                b2b_s1l: "yılından beri sektörde",
+                b2b_s2l: "ülkede hizmet",
+                b2b_s3l: "yıllık gezgin",
+                b2b_s4l: "gruplarınıza destek",
+                b2b_why_k: "Neden TGS Travel",
+                b2b_why_t: "Ortaklar neden bizi seçiyor",
+                b2b_w1_t: "2013'ten beri yerel uzmanlar",
+                b2b_w1_d: "Ekibimiz Taşkent'te ve her rotayı, oteli ve rehberi bizzat tanıyor — sizinle destinasyon arasında aracı yok.",
+                b2b_w2_t: "Net fiyatlar ve adil koşullar",
+                b2b_w2_d: "Gruplar ve bireysel gezginler için rekabetçi net fiyatlar, şeffaf teklifler ve acenteniz için esnek komisyon.",
+                b2b_w3_t: "Sizin markanız, bizim hizmetimiz",
+                b2b_w3_d: "Beyaz etiketle çalışıyoruz: müşterileriniz sizin markanızı görür, lojistiği perde arkasında biz yönetiriz.",
+                b2b_w4_t: "Hızlı ve net teklifler",
+                b2b_w4_d: "Talebinizi gönderin, fiyatlı ayrıntılı programı genellikle bir iş günü içinde hazırlayalım.",
+                b2b_w5_t: "Sahada 7/24 destek",
+                b2b_w5_d: "Gezginleriniz bölgedeyken size özel bir yönetici ve kesintisiz destek.",
+                b2b_w6_t: "Devletin turizm kurumunun güvendiği şirket",
+                b2b_w6_d: "2026'da Özbekistan Turizm Komitesi ile birlikte Taşkent'te Uluslararası Ekoturizm Zirvesi'ni düzenledik.",
+                b2b_sv_k: "Neler sunuyoruz",
+                b2b_sv_t: "Müşterilerinizin ihtiyaç duyduğu her şey",
+                b2b_sv1: "Grup ve bireysel turlar",
+                b2b_sv2: "MICE, teşvik gezileri ve kurumsal etkinlikler",
+                b2b_sv3: "Anlaşmalı fiyatlarla oteller",
+                b2b_sv4: "Özel ulaşım ve hızlı tren biletleri",
+                b2b_sv5: "İç hat uçuşları ve havalimanı transferleri",
+                b2b_sv6: "Vize desteği ve davet mektupları",
+                b2b_sv7: "Çok ülkeli rotalar: Orta Asya, Kafkasya ve Türkiye",
+                b2b_sv8: "Profesyonel yerel rehberler",
+                b2b_sv9: "Ekibiniz için tanıtım gezileri",
+                b2b_dest_t: "Hizmet verdiğimiz destinasyonlar",
+                b2b_st_k: "Nasıl çalışıyoruz",
+                b2b_st_t: "4 adımda birlikte çalışmaya başlayın",
+                b2b_st1_t: "Talebinizi gönderin",
+                b2b_st1_d: "Grubunuzu anlatın: tarihler, kişi sayısı, bütçe ve ilgi alanları.",
+                b2b_st2_t: "Program ve net fiyat alın",
+                b2b_st2_d: "Uyarlayıp yeniden satabileceğiniz net fiyatlı ayrıntılı bir program hazırlarız.",
+                b2b_st3_t: "Kendi markanızla satın",
+                b2b_st3_d: "Turu müşterilerinize sunun — açıklama ve fotoğrafları biz sağlayabiliriz.",
+                b2b_st4_t: "Gerisini biz hallederiz",
+                b2b_st4_d: "Havalimanında karşılama, oteller, rehberler, ulaşım ve yolculuk boyunca 7/24 destek.",
+                b2b_tr_t: "Ulusal medyada yer aldık",
+                b2b_tr_d: "UzA, UzDaily, Kazinform, Caspian Post ve Özbekistan Turizm Komitesi ortak düzenleyicisi olduğumuz zirveyi haberleştirdi.",
+                b2b_tr_link: "Haberleri görün",
+                b2b_f_k: "İş birliği talebi",
+                b2b_f_t: "Birlikte çalışalım",
+                b2b_f_d: "Formu doldurun, iş ortaklığı yöneticimiz bir iş günü içinde sizinle iletişime geçsin. Ya da bize doğrudan WhatsApp, Telegram veya e-postayla yazın.",
+                b2b_f_company: "Şirket adı",
+                b2b_f_country: "Ülke",
+                b2b_f_name: "İletişim kişisi",
+                b2b_f_email: "E-posta",
+                b2b_f_phone: "Telefon / WhatsApp",
+                b2b_f_type: "Şirket türü",
+                b2b_f_t1: "Tur operatörü",
+                b2b_f_t2: "Seyahat acentesi",
+                b2b_f_t3: "MICE / etkinlik ajansı",
+                b2b_f_t4: "Diğer",
+                b2b_f_msg: "Hangi destinasyonlar, tarihler ve grup büyüklükleri ilginizi çekiyor?",
+                b2b_f_submit: "Talebi gönder",
+                b2b_contacts: "Doğrudan iletişim",
+                b2b_hours: "Pzt–Cum 10:00–18:00 (Taşkent, GMT+5) · hafta sonu çevrimiçi"
+            }
+        };
+    </script>
+    <script src="lang.js?v=10"></script>
+    <script>lucide.createIcons();</script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, easing: 'ease-in-out-quad', once: true });
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileContactLink = document.getElementById('mobile-contact-link');
+        function toggleMobileMenu() { if (mobileMenu) { mobileMenu.classList.toggle('mobile-menu-open'); document.body.classList.toggle('overflow-hidden'); } }
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', toggleMobileMenu);
+        if (mobileContactLink) mobileContactLink.addEventListener('click', toggleMobileMenu);
+    </script>
+</body>
+</html>
