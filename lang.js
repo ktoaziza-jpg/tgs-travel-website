@@ -580,7 +580,7 @@ window.TGS_COMMON_TRANSLATIONS = {
     // ── База данных: кабинет клиента и туры из админки (js/tgs-core.js) ──
     if (!window.TGS && !document.querySelector('script[src^="js/tgs-core.js"]')) {
         const core = document.createElement("script");
-        core.src = "js/tgs-core.js?v=10";
+        core.src = "js/tgs-core.js?v=11";
         document.head.appendChild(core);
     }
 })();

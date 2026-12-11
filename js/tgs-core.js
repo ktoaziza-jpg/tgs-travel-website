@@ -481,8 +481,8 @@
                 m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
                 m[i].l = 1 * new Date();
                 const k = e.createElement(t); k.async = 1; k.src = r; e.head.appendChild(k);
-            })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-            window.ym(Number(ym), "init", { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true });
+            })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=" + ym, "ym");
+            window.ym(Number(ym), "init", { ssr: true, webvisor: true, clickmap: true, ecommerce: "dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
         }
         // Цели: клики по WhatsApp / Telegram / почте / телефону и отправка форм
         const goal = (name) => {
