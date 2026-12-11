@@ -264,6 +264,21 @@
         });
     }
 
+    // ── Значок «Tourist Friendly» (tourist.com) в подвале, под соцсетями ──
+    function mountTouristBadge() {
+        const desc = document.querySelector('footer [data-i18n="footer_desc"]');
+        if (!desc || document.querySelector(".tgs-tourist-badge")) return;
+        const l = window.tgsLang || document.documentElement.lang || "en";
+        const bl = ["en", "de", "fr", "tr"].indexOf(l) !== -1 ? l : "en";
+        const a = document.createElement("a");
+        a.className = "tgs-tourist-badge inline-block mt-6 opacity-90 hover:opacity-100 transition";
+        a.href = "https://tourist.com/p/125291?s=website";
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.innerHTML = '<img src="https://badge.tourist.com/badge/125291.svg?variant=award&theme=light&msg=discount&lang=' + bl + '&v=2" width="132" height="156" loading="lazy" alt="Tourist Friendly 2026 – verified partner on Tourist.com" style="border:0;width:100px;max-width:100%;height:auto">';
+        desc.parentNode.appendChild(a);
+    }
+
     function mountQuickContacts() {
         if (document.getElementById("tgs-quick") || /\/admin(\.html)?$/.test(location.pathname)) return;
         const box = document.createElement("div");
@@ -440,6 +455,7 @@
 
     function init() {
         mountA11y();
+        mountTouristBadge();
         mountCurrencySelect();
         mountQuickContacts();
         fixSocialIcons();
