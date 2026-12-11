@@ -133,7 +133,7 @@
     TGS.LANGS = LANGS;
 
     TGS.ready = (async () => {
-        if (!window.TGS_CONFIG) await loadScript("js/tgs-config.js");
+        if (!window.TGS_CONFIG) await loadScript("js/tgs-config.js?v=2");
         const cfg = window.TGS_CONFIG || {};
         if (!cfg.SUPABASE_KEY || cfg.SUPABASE_KEY.indexOf("sb_") !== 0 && cfg.SUPABASE_KEY.indexOf("eyJ") !== 0) {
             console.warn("TGS: Supabase key is not configured (js/tgs-config.js)");
@@ -463,7 +463,7 @@
     async function mountAnalytics() {
         if (window.__tgsAnalytics || /\/admin(\.html)?$/.test(location.pathname) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
         window.__tgsAnalytics = true;
-        if (!window.TGS_CONFIG) { try { await loadScript("js/tgs-config.js"); } catch (e) { return; } }
+        if (!window.TGS_CONFIG) { try { await loadScript("js/tgs-config.js?v=2"); } catch (e) { return; } }
         const cfg = window.TGS_CONFIG || {};
         const ga = String(cfg.GA_ID || "").trim(), ym = String(cfg.YM_ID || "").trim();
         if (/^G-[A-Z0-9]+$/i.test(ga)) {
